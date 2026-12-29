@@ -129,11 +129,8 @@ svg { display: block; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 ::selection { background: var(--primary-soft); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--text-3); }
-.nowrap { white-space: nowrap; }
 .icon { width: 16px; height: 16px; flex: none; }
-.icon-18 { width: 18px; height: 18px; }
 
 /* CPAMC leaves plugin iframes full bleed. Match .main-content and
    PluginViewSwitch; the upper right area belongs to the host's floating bar. */
@@ -150,7 +147,6 @@ svg { display: block; }
 .brand h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
 .summary-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; color: var(--text-2); font-size: 13px; }
 .live-state { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
-.live-state::after { content: '·'; color: var(--text-3); margin-left: 3px; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 .live-state.stale .live-dot { background: var(--warning); }
 .live-state.stale { color: var(--warning); }
@@ -174,7 +170,6 @@ svg { display: block; }
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); border-color: var(--border); color: var(--text); }
-.org-icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; width: 16px; height: 16px; }
 .text-btn { width: auto; min-width: 36px; padding: 0 8px; font-size: 11.5px; font-weight: 650; letter-spacing: .02em; }
 
 .main { width: 100%; padding-top: 20px; outline: none; }
@@ -195,12 +190,9 @@ svg { display: block; }
 .btn:disabled { opacity: .5; }
 .btn.primary { background: var(--primary-solid); border-color: var(--primary-solid); color: var(--on-primary); }
 .btn.primary:hover:not(:disabled) { background: var(--primary-solid-hover); border-color: var(--primary-solid-hover); }
-.btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
-.btn.ghost:hover:not(:disabled) { background: var(--surface-subtle); color: var(--text); }
 .btn.danger { color: var(--danger); border-color: var(--danger-border); background: transparent; }
 .btn.danger:hover:not(:disabled) { background: var(--danger-bg); border-color: var(--danger-border); }
 .btn.small { min-height: 28px; padding: 4px 9px; font-size: 12px; border-radius: 7px; }
-.btn.icon-only { width: 30px; min-height: 28px; padding: 0; }
 .btn svg, .btn-icon svg { width: 15px; height: 15px; }
 .btn-icon { display: inline-grid; place-items: center; width: 15px; height: 15px; flex: none; }
 .btn .btn-spinner { display: none; }
@@ -221,7 +213,6 @@ svg { display: block; }
 }
 .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .card-title { font-size: 17px; font-weight: 700; letter-spacing: -.005em; line-height: 1.35; }
-.card-desc { margin-top: 3px; color: var(--text-3); font-size: 11.5px; line-height: 1.55; }
 .card-link { border: 0; background: transparent; padding: 2px 0; color: var(--primary); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .card-link:hover { text-decoration: underline; }
 .card-link svg { width: 13px; height: 13px; }
@@ -238,21 +229,18 @@ svg { display: block; }
 .badge.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
 .badge.neutral { background: var(--neutral-bg); border-color: var(--border); color: var(--text-3); }
 .badge.plain { white-space: normal; border-radius: 6px; }
-.note-inline { display: inline-flex; align-items: center; gap: 5px; color: var(--text-3); font-size: 11.5px; }
 
 .notice-stack { display: flex; flex-direction: column; gap: 8px; }
 .notice {
-  display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+  display: flex; align-items: center; gap: 9px; padding: 10px 12px;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
   color: var(--text-2); font-size: 12px; line-height: 1.55;
 }
 .notice svg { width: 15px; height: 15px; margin-top: 2px; color: var(--text-3); }
 .notice strong { display: block; color: var(--text); font-weight: 620; margin-bottom: 1px; }
-.notice .notice-copy { min-width: 0; }
 .notice.warn { background: var(--warning-bg); border-color: var(--warning-border); }
 .notice.warn svg { color: var(--warning); }
 .notice.warn strong { color: var(--warning); }
-.notice.warn .notice-copy span { color: var(--text-2); }
 .notice.info { background: var(--info-bg); border-color: var(--primary-border); }
 .notice.info svg { color: var(--primary); }
 .notice.info strong { color: var(--primary); }
@@ -260,36 +248,13 @@ svg { display: block; }
 .notice.danger svg { color: var(--danger); }
 .notice.danger strong { color: var(--danger); }
 .notice.neutral { background: var(--surface-subtle); }
-.notice .retry-link { margin-left: 6px; }
 
 /* Overview */
-.summary-card { overflow: hidden; }
-.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.summary-cell { padding: 15px 18px 16px; min-width: 0; border-left: 1px solid var(--border); }
-.summary-cell:first-child { border-left: 0; }
-.summary-label { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 12px; font-weight: 600; }
-.summary-label svg { width: 13px; height: 13px; }
-.summary-value { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 7px; font-size: 17px; font-weight: 680; line-height: 1.3; letter-spacing: -.015em; }
-.summary-value .badge { font-size: 11.5px; padding: 3px 9px; }
-.summary-sub { margin-top: 5px; color: var(--text-3); font-size: 11.5px; line-height: 1.5; }
-.summary-sub strong { color: var(--text-2); font-weight: 570; }
-.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.stat-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 15px 16px 14px; }
-.stat-info { min-width: 0; }
-.stat-label { color: var(--text-2); font-size: 12px; font-weight: 590; }
-.stat-value { margin-top: 6px; font-size: 26px; font-weight: 680; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.stat-sub { margin-top: 5px; color: var(--text-3); font-size: 11px; line-height: 1.5; }
-.stat-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--surface-subtle); color: var(--text-2); border: 1px solid var(--border); }
-.stat-icon svg { width: 15px; height: 15px; }
-.stat-card.attention .stat-icon { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning); }
-.stat-card.exhausted .stat-icon { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
-.stat-card.good .stat-icon { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
 
 .overview-panels { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
-.chart-card, .dist-card, .recent-card { padding: 16px 17px 14px; }
+.chart-card, .dist-card{ padding: 16px 17px 14px; }
 .chart-card { display: flex; flex-direction: column; min-height: 308px; }
 .chart-area { flex: 1; min-height: 220px; margin-top: 10px; display: flex; flex-direction: column; justify-content: center; }
-.chart-footnote { margin-top: 4px; color: var(--text-3); font-size: 10.5px; }
 .chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; margin-top: 6px; color: var(--text-3); font-size: 11px; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .legend-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--chart-1); flex: none; }
@@ -302,23 +267,7 @@ svg { display: block; }
 .dist-val .sub { color: var(--text-3); font-weight: 450; font-size: 10.5px; margin-left: 3px; }
 .dist-track { height: 5px; margin-top: 5px; border-radius: 99px; background: var(--surface-subtle); overflow: hidden; }
 .dist-bar { height: 100%; border-radius: 99px; min-width: 3px; background: var(--chart-1); transition: width .3s ease; }
-.dist-bar.c1 { background: var(--chart-2); }
-.dist-bar.c2 { background: var(--chart-3); }
-.dist-bar.c3 { background: var(--chart-4); }
-.dist-bar.c4 { background: var(--chart-5); }
-.dist-bar.c5 { background: var(--text-4); }
-
-.insight-card { display: flex; gap: 18px; align-items: flex-start; padding: 14px 17px; background: var(--surface-subtle); box-shadow: none; }
-.insight-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); }
-.insight-icon svg { width: 15px; height: 15px; }
-.insight-main { min-width: 0; flex: 1; }
-.insight-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 650; }
-.insight-title span { color: var(--text-3); font-size: 11px; font-weight: 450; }
-.formula-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin-top: 5px; font-size: 12px; color: var(--text-2); }
 .formula { font-family: var(--mono); font-size: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; white-space: normal; }
-.insight-notes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 7px; color: var(--text-3); font-size: 11px; line-height: 1.55; }
-.insight-notes span { position: relative; padding-left: 10px; }
-.insight-notes span::before { content: ""; position: absolute; left: 0; top: .65em; width: 3px; height: 3px; border-radius: 50%; background: var(--text-4); }
 
 /* Data tables */
 .table-card { overflow: hidden; }
@@ -345,7 +294,6 @@ svg { display: block; }
 .select-box select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 .select-chevron { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 13px; height: 13px; color: var(--text-3); pointer-events: none; }
 .select-chevron svg { width: 13px; height: 13px; }
-.toolbar-hint { color: var(--text-3); font-size: 11px; white-space: nowrap; }
 .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .result-count { color: var(--text-3); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .table-scroll { overflow: auto; max-height: min(70vh, 760px); background: var(--surface); }
@@ -363,9 +311,7 @@ svg { display: block; }
 .data-table td { color: var(--text-2); }
 .data-table td.strong, .data-table td .strong { color: var(--text); font-weight: 590; }
 .data-table .cell-sub { display: block; margin-top: 2px; color: var(--text-3); font-size: 10.5px; line-height: 1.45; }
-.data-table .cell-main { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .data-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.data-table th.center, .data-table td.center { text-align: center; }
 .data-table th.right, .data-table td.right { text-align: right; }
 .th-sort {
   display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent;
@@ -382,7 +328,7 @@ th[aria-sort="none"] .sort-both, th:not([aria-sort]) .sort-both { display: block
 th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { display: none; }
 .col-check { width: 38px; min-width: 38px; padding-left: 14px !important; padding-right: 2px !important; }
 .col-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; accent-color: var(--primary); cursor: pointer; vertical-align: middle; }
-.accounts-table { min-width: 1600px; }
+.accounts-table { min-width: 960px; }
 .accounts-table .col-check { position: sticky; left: 0; z-index: 2; background: var(--surface); }
 .accounts-table thead .col-check { z-index: 7; background: var(--surface-subtle); }
 .accounts-table .col-name {
@@ -418,15 +364,9 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .rank { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; padding: 2px 6px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text-2); background: var(--surface-subtle); border: 1px solid var(--border); white-space: nowrap; }
 .rank.first { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
 .reason-cell { width: 228px; min-width: 200px; max-width: 260px; line-height: 1.5; }
-.reason-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-2); font-size: 11.5px; }
-.reason-text.plain { display: block; color: var(--text); }
-.reason-empty { color: var(--text-4); }
 .time-cell { min-width: 92px; font-size: 11.5px; white-space: nowrap; }
 .time-main { color: var(--text-2); }
 .time-main.due { color: var(--warning); font-weight: 600; }
-.time-sub { display: block; margin-top: 2px; color: var(--text-3); font-size: 10.5px; }
-.failure-badge { display: inline-flex; align-items: center; gap: 4px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--danger); font-size: 11px; }
-.row-actions { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .row-action { display: inline-grid; place-items: center; width: 27px; height: 27px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text-3); padding: 0; }
 .row-action:hover:not(:disabled) { background: var(--surface); border-color: var(--border); color: var(--text); }
 .row-action:disabled { opacity: .45; }
@@ -441,21 +381,14 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .table-empty p { max-width: 430px; font-size: 12px; line-height: 1.6; }
 .table-empty .btn { margin-top: 5px; }
 .scroll-hint { display: none; padding: 8px 14px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 10.5px; }
-.table-card.has-overflow .scroll-hint, .recent-card.has-overflow .scroll-hint { display: block; }
+.table-card.has-overflow .scroll-hint{ display: block; }
 
 /* History */
-.history-table { min-width: 1240px; }
+.history-table { min-width: 820px; }
 .history-table thead th { white-space: normal; vertical-align: bottom; line-height: 1.35; }
 .history-table .reason-cell { width: 188px; min-width: 140px; max-width: 220px; }
-.history-table .account-ref { display: inline-block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
 .history-table .model-cell { min-width: 120px; max-width: 210px; color: var(--text); font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
-.account-ref { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; color: var(--text); font-size: 11.5px; font-weight: 560; max-width: 190px; overflow-wrap: anywhere; }
-.account-ref.recommended { color: var(--primary); }
 .account-ref-muted { color: var(--text-4); font-weight: 450; font-style: normal; }
-.actual-cell { min-width: 130px; max-width: 210px; }
-.actual-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.mismatch { display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px; border-radius: 4px; background: var(--warning-bg); color: var(--warning); font-size: 10px; font-weight: 600; white-space: nowrap; }
-.mismatch svg { width: 10px; height: 10px; }
 .affinity-yield { color: var(--warning); font-weight: 570; }
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--border); }
 .pagination-info { color: var(--text-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
@@ -464,15 +397,8 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .page-number.current { background: var(--primary-soft); color: var(--primary); font-weight: 650; }
 
 /* Settings */
-.runtime-context { display: flex; flex-direction: column; gap: 8px; }
-.runtime-context .notice { background: var(--surface); }
 .settings-form { display: flex; flex-direction: column; gap: 14px; }
 .settings-section { padding: 18px 19px 19px; }
-.settings-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-.settings-section-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 670; letter-spacing: -.005em; }
-.settings-section-title .sec-icon { display: grid; place-items: center; width: 20px; height: 20px; color: var(--primary); }
-.settings-section-title .sec-icon svg { width: 16px; height: 16px; }
-.settings-section-desc { margin-top: 4px; color: var(--text-3); font-size: 11.5px; line-height: 1.55; max-width: 680px; }
 .settings-section-body { margin-top: 15px; }
 .mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mode-card {
@@ -485,22 +411,15 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .mode-card.is-disabled { opacity: .5; cursor: not-allowed; }
 .mode-card input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .mode-card:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
-.mode-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
 .mode-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text-2); }
 .mode-icon svg { width: 14px; height: 14px; }
 .mode-card.is-selected .mode-icon { background: var(--surface); border-color: var(--primary-border); color: var(--primary); }
-.mode-radio { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--surface); position: relative; flex: none; }
-.mode-card.is-selected .mode-radio { border-color: var(--primary); }
-.mode-card.is-selected .mode-radio::after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--primary); }
 .mode-name { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; font-weight: 650; color: var(--text); }
 .mode-name span { color: var(--text-3); font-size: 11px; font-weight: 500; }
 .mode-desc { color: var(--text-2); font-size: 11.5px; line-height: 1.55; }
-.mode-hint { display: flex; align-items: flex-start; gap: 6px; margin-top: 9px; color: var(--text-3); font-size: 11px; line-height: 1.55; }
-.mode-hint svg { width: 13px; height: 13px; flex: none; margin-top: 1px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
 .field { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .field label { display: flex; align-items: center; gap: 6px; color: var(--text); font-size: 12px; font-weight: 590; }
-.field .field-help { color: var(--text-3); font-size: 11px; line-height: 1.5; }
 .input-wrap { position: relative; display: flex; align-items: center; }
 .input-wrap input[type="number"] {
   width: 100%; height: 32px; padding: 0 55px 0 10px; border: 1px solid var(--border); border-radius: 8px;
@@ -513,10 +432,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .input-unit { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 11px; pointer-events: none; }
 .field-error { min-height: 0; color: var(--danger); font-size: 11px; line-height: 1.45; }
 .field-error:empty { display: none; }
-.field.switch-field { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-raised); grid-column: 1 / -1; }
-.field.switch-field .switch-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.switch-field .switch-label { font-size: 12px; font-weight: 600; color: var(--text); }
-.switch-field .field-help { color: var(--text-3); font-size: 11px; line-height: 1.5; }
 .switch { position: relative; display: inline-flex; flex: none; width: 36px; height: 21px; margin-top: 1px; }
 .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
 .switch-track { position: absolute; inset: 0; border-radius: 99px; background: var(--neutral-bg); border: 1px solid var(--border-strong); transition: background .15s ease, border-color .15s ease; }
@@ -525,16 +440,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .switch input:checked + .switch-track::after { transform: translateX(15px); background: #fff; }
 .switch input:focus-visible + .switch-track { outline: 2px solid var(--primary); outline-offset: 2px; }
 .field.is-disabled { opacity: .58; }
-.settings-note { display: flex; align-items: flex-start; gap: 7px; margin-top: 11px; color: var(--text-3); font-size: 11px; line-height: 1.55; }
-.settings-note svg { width: 14px; height: 14px; margin-top: 1px; flex: none; }
-.action-list { display: flex; flex-direction: column; }
-.action-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-top: 1px solid var(--border); }
-.action-row:first-child { border-top: 0; padding-top: 0; }
-.action-row:last-child { padding-bottom: 0; }
-.action-copy { min-width: 0; }
-.action-copy strong { display: block; color: var(--text); font-size: 12px; font-weight: 610; }
-.action-copy p { margin-top: 3px; color: var(--text-3); font-size: 11px; line-height: 1.55; max-width: 620px; }
-.action-row .btn { flex: none; }
 .savebar {
   position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   padding: 10px 12px 10px 15px; border: 1px solid var(--border); border-radius: 11px;
@@ -562,7 +467,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .drawer-shell.open .drawer { transform: none; opacity: 1; }
 .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 17px 17px 13px 19px; border-bottom: 1px solid var(--border); flex: none; }
 .drawer-head-text { min-width: 0; }
-.drawer-eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 10.5px; font-weight: 600; letter-spacing: .035em; text-transform: uppercase; margin-bottom: 4px; }
 .drawer-head h2 { font-size: 19px; line-height: 1.3; font-weight: 690; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .drawer-subtitle { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; color: var(--text-3); font-size: 11.5px; }
 .drawer-body { flex: 1; overflow: auto; padding: 16px 19px 18px; display: flex; flex-direction: column; gap: 14px; }
@@ -579,7 +483,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .window-card .meter { width: 100%; height: 5px; margin-top: 8px; }
 .window-reset { display: flex; flex-direction: column; gap: 1px; margin-top: 9px; color: var(--text-2); font-size: 11px; line-height: 1.5; }
 .window-reset small { color: var(--text-3); font-size: 10.5px; }
-.window-empty-note { margin-top: 6px; color: var(--text-3); font-size: 10.5px; line-height: 1.5; }
 .drawer-callout { display: flex; align-items: flex-start; gap: 8px; padding: 10px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-subtle); color: var(--text-2); font-size: 11.5px; line-height: 1.55; }
 .drawer-callout svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--primary); }
 .drawer-callout strong { display: block; color: var(--text); font-size: 11.5px; font-weight: 620; margin-bottom: 1px; }
@@ -589,7 +492,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .drawer-formula p { color: var(--text-3); font-size: 10.5px; line-height: 1.55; }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border-top: 1px solid var(--border); }
 .fact { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-bottom: 1px solid var(--border); min-width: 0; }
-.fact.wide { grid-column: 1 / -1; }
 .fact dt { color: var(--text-3); font-size: 10.5px; }
 .fact dd { margin: 0; color: var(--text-2); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .fact dd.mono { font-family: var(--mono); font-size: 10.5px; }
@@ -598,7 +500,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .drawer-chart-empty, .inline-error { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 150px; padding: 16px; text-align: center; color: var(--text-3); font-size: 11.5px; line-height: 1.55; }
 .drawer-chart-empty svg { width: 20px; height: 20px; color: var(--text-4); }
 .inline-error { min-height: 120px; color: var(--danger); }
-.drawer-footnote { color: var(--text-3); font-size: 10.5px; line-height: 1.55; }
 
 /* Chart */
 .chart-shell { position: relative; width: 100%; outline: none; touch-action: pan-y; }
@@ -621,7 +522,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .chart-tip-val { font-weight: 650; font-variant-numeric: tabular-nums; }
 .tip-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; background: var(--chart-1); }
 .tip-dot.s1 { background: var(--chart-2); }
-.chart-caption { margin-top: 4px; color: var(--text-3); font-size: 10.5px; text-align: right; }
 
 /* Confirm dialog */
 .confirm-dialog {
@@ -642,7 +542,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .confirm-dialog .btn.danger-solid:hover:not(:disabled) { filter: brightness(1.05); }
 
 /* Toasts */
-.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 160; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; max-width: min(360px, calc(100vw - 36px)); pointer-events: none; }
+.toasts { position: fixed; right: 18px; bottom: 84px; z-index: 160; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; max-width: min(360px, calc(100vw - 36px)); pointer-events: none; }
 .toast { display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-raised); box-shadow: 0 8px 24px rgba(22,22,26,.14); color: var(--text); font-size: 12px; line-height: 1.5; pointer-events: auto; animation: toast-in .18s ease-out; overflow-wrap: anywhere; }
 .toast svg { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--success); }
 .toast.error svg { color: var(--danger); }
@@ -666,12 +566,94 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 .global-error .error-actions { display: flex; align-items: center; gap: 7px; }
 .global-error.auth { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
 
+/* Tooltip */
+.tip { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: transparent; color: var(--text-3); font: 600 10.5px/1 var(--font); letter-spacing: 0; cursor: help; vertical-align: middle; position: relative; }
+.tip::after { content: ""; position: absolute; inset: -6px; } /* larger touch target */
+.tip:hover, .tip:focus-visible { border-color: var(--primary); color: var(--primary); }
+.tooltip { position: fixed; inset: auto; margin: 0; max-width: min(290px, calc(100vw - 16px)); padding: 8px 11px; border: 0; border-radius: 8px; background: #25262b; color: #f6f6f8; font-size: 12.5px; line-height: 1.55; box-shadow: var(--shadow-float); pointer-events: none; overflow-wrap: anywhere; }
+[data-theme="dark"] .tooltip { background: #eceef2; color: #1b1c20; }
+
+/* Overview */
+.card-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hero { display: flex; align-items: center; gap: 18px 36px; flex-wrap: wrap; padding: 20px 22px; }
+.hero-main { flex: 1 1 280px; min-width: 0; }
+.hero h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 1.3; }
+.hero p { margin-top: 4px; color: var(--text-2); font-size: 13.5px; }
+.hero-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-4); flex: none; }
+.hero.ok .hero-dot { background: var(--success); }
+.hero.info .hero-dot { background: var(--primary); }
+.hero.warn { border-color: var(--warning-border); }
+.hero.warn .hero-dot { background: var(--warning); }
+.hero-facts { display: flex; gap: 28px; margin: 0; }
+.hero-facts dt { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 12px; }
+.hero-facts dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 15px 20px 16px; border-left: 1px solid var(--border); min-width: 0; }
+.stat:first-child { border-left: 0; }
+.stat-label { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12.5px; }
+.stat-value { margin-top: 5px; font-size: 26px; font-weight: 680; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-value small { color: var(--text-3); font-size: 15px; font-weight: 500; }
+.stat.danger .stat-value { color: var(--danger); }
+.stat.warn .stat-value { color: var(--warning); }
+.table-card > .card-head { padding: 15px 17px 12px; }
+.cell-sub.differs { color: var(--warning); }
+
+/* Accounts */
+.data-table th .tip { margin-left: 5px; }
+.accounts-table .score { margin-left: 8px; color: var(--text-3); font-weight: 500; }
+.quota-top { justify-content: space-between; }
+.quota-reset { color: var(--text-3); font-size: 11.5px; white-space: nowrap; }
+.quota-reset.due { color: var(--warning); }
+.quota-cell .meter { width: 100%; }
+
+/* Settings */
+.settings-form > .savebar[hidden] { display: none; }
+.mode-card { flex-direction: row; align-items: flex-start; gap: 8px; }
+.mode-card > label { display: flex; gap: 11px; flex: 1; min-width: 0; cursor: pointer; }
+.mode-card > label::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.mode-card .tip { z-index: 1; }
+.mode-copy { display: grid; gap: 2px; min-width: 0; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 13px 0; border-top: 1px solid var(--border); }
+.settings-section-body > .setting-row:first-child { padding-top: 0; border-top: 0; }
+.settings-section-body > .setting-row:last-child { padding-bottom: 0; }
+.setting-copy { display: grid; gap: 1px; min-width: 0; }
+.setting-copy.inline { display: flex; align-items: center; gap: 7px; }
+.setting-copy label, .setting-copy strong { font-size: 13.5px; font-weight: 600; }
+.setting-copy span { color: var(--text-3); font-size: 12.5px; }
+.setting-control { display: flex; align-items: center; gap: 16px; }
+.inline-number { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 12.5px; white-space: nowrap; }
+.inline-number .input-wrap { width: 84px; }
+.inline-number .input-wrap input[type="number"] { padding-right: 26px; }
+.inline-number.is-disabled { opacity: .5; }
+.segmented { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: var(--tab-track); max-width: 100%; }
+.segmented label { position: relative; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segmented span { display: block; padding: 5px 13px; border-radius: 6px; color: var(--text-2); font-size: 12.5px; white-space: nowrap; }
+.segmented input:checked + span { background: var(--surface-raised); color: var(--text); font-weight: 650; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.segmented input:focus-visible + span { outline: 2px solid var(--primary); }
+.field-label { display: flex; align-items: center; gap: 6px; }
+.advanced > summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
+.advanced > summary::-webkit-details-marker, .drawer-more > summary::-webkit-details-marker { display: none; }
+details[open] > summary > .icon { transform: rotate(180deg); }
+.advanced h3 { margin: 20px 0 10px; color: var(--text-3); font-size: 12.5px; font-weight: 600; }
+.advanced h3:first-child { margin-top: 0; }
+.advanced .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.advanced .setting-row { margin-top: 20px; }
+.scenario-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.scenario-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; }
+.scenario-list li > div { min-width: 0; }
+.scenario-list strong { display: block; font-size: 13px; font-weight: 600; }
+.scenario-list span { color: var(--text-3); font-size: 12.5px; }
+
+/* Drawer */
+.drawer-section-title { justify-content: flex-start; }
+.drawer-formula { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.score-big { font-size: 18px; font-variant-numeric: tabular-nums; }
+.drawer-more > summary { display: flex; align-items: center; gap: 6px; padding: 4px 0 10px; color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer; list-style: none; }
+.fact dt { display: flex; align-items: center; gap: 5px; }
+
 /* Responsive */
 @media (max-width: 1180px) {
-  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .summary-cell:nth-child(3) { border-left: 0; }
-  .summary-cell:nth-child(n+3) { border-top: 1px solid var(--border); }
-  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1020px) {
   .overview-panels { grid-template-columns: minmax(0, 1fr); }
@@ -684,13 +666,10 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   .topbar { gap: 14px; }
   .tabs { max-width: 100%; }
   .tab { padding: 0 10px; }
-  .toolbar-hint { display: none; }
   .mode-grid { grid-template-columns: minmax(0, 1fr); }
   .mode-card { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
-  .mode-top { grid-column: 1 / -1; margin-bottom: 0; }
   .mode-icon { display: none; }
   .mode-name { grid-column: 1; }
-  .mode-radio { grid-column: 2; grid-row: 2; align-self: center; }
   .mode-desc { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
@@ -705,15 +684,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   #header-refresh { margin-left: 0; }
   .main { padding-top: 16px; }
   .embedded .drawer-head { padding-top: 70px; }
-  .summary-cell { padding: 12px 13px 13px; }
-  .summary-value { font-size: 15.5px; }
-  .stat-grid { gap: 9px; }
-  .stat-card { padding: 12px 12px 11px; }
-  .stat-value { font-size: 23px; }
-  .stat-icon { width: 27px; height: 27px; }
-  .chart-card, .dist-card, .recent-card { padding: 13px 12px 11px; }
-  .insight-card { padding: 12px; gap: 10px; }
-  .insight-icon { display: none; }
+  .chart-card, .dist-card{ padding: 13px 12px 11px; }
   .table-toolbar { padding: 10px; gap: 7px; }
   .search-box { max-width: none; flex: 1 1 100%; }
   .select-box { flex: 1 1 auto; min-width: 0; }
@@ -722,8 +693,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   .toolbar-actions .result-count { margin-right: auto; }
   .form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .settings-section { padding: 15px 13px 16px; }
-  .action-row { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .action-row .btn { align-self: flex-start; }
   .savebar { bottom: 6px; padding: 9px 10px; }
   .save-actions { margin-left: 0; flex: 1 1 100%; }
   .save-actions .btn { flex: 1; }
@@ -733,18 +702,25 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   .drawer-head { padding: 14px 14px 11px 15px; }
   .drawer-body { padding: 13px 15px 16px; }
   .drawer-foot { padding: 10px 14px; }
-  .toasts { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
+  .toasts { right: 10px; bottom: 116px; max-width: calc(100vw - 20px); }
   .pagination { padding: 9px 10px; }
 }
 @media (max-width: 420px) {
   .tab { font-size: 11px; }
-  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .summary-cell { min-height: 92px; }
-  .summary-sub { font-size: 10.5px; }
-  .stat-label { font-size: 11px; }
-  .stat-sub { font-size: 10.5px; }
-  .page-heading .btn { padding: 5px 9px; }
   .btn { font-size: 12px; padding: 6px 10px; }
+}
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .mode-grid, .scenario-list, .advanced .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .hero { padding: 16px; }
+  .stat { padding: 12px 14px; }
+  .segmented { display: flex; width: 100%; }
+  .segmented label { flex: 1; text-align: center; }
+  .segmented span { padding: 6px 4px; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -759,7 +735,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
         <h1 id="brand-title">Codex 额度调度</h1>
         <div class="summary-line">
           <span id="live-state" class="live-state" hidden><span class="live-dot" aria-hidden="true"></span><span id="live-state-text"></span></span>
-          <span id="brand-sub"></span>
         </div>
       </div>
       <nav id="tabs" class="tabs" role="tablist" aria-label="Codex Pace" hidden>
@@ -799,7 +774,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
         <section id="page-overview" class="page" role="tabpanel" aria-labelledby="tab-overview"></section>
 
         <section id="page-accounts" class="page" role="tabpanel" aria-labelledby="tab-accounts" hidden>
-          <div id="accounts-notice" class="notice-stack" hidden></div>
           <div class="card table-card">
             <div class="table-toolbar" role="search">
               <label class="search-box" for="accounts-search">
@@ -814,7 +788,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
                 <select id="accounts-tier" aria-label="按优先级筛选"></select>
                 <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
               </div>
-              <span class="toolbar-hint" id="accounts-hint"></span>
               <div class="toolbar-actions">
                 <span id="accounts-count" class="result-count"></span>
                 <button id="btn-refresh-selected" class="btn secondary" type="button" data-refresh-button data-action="refresh-selected" hidden>
@@ -839,10 +812,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
                 <input id="history-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型、账号或原因" aria-label="搜索调度历史">
               </label>
               <div class="select-box">
-                <select id="history-mode" aria-label="按调度模式筛选"></select>
-                <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
-              </div>
-              <div class="select-box">
                 <select id="history-outcome" aria-label="按调度结果筛选"></select>
                 <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
               </div>
@@ -857,7 +826,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
         </section>
 
         <section id="page-settings" class="page" role="tabpanel" aria-labelledby="tab-settings" hidden>
-          <div id="settings-context" class="runtime-context"></div>
+          <div id="settings-context" class="notice-stack"></div>
           <div id="settings-root"></div>
         </section>
       </div>
@@ -869,7 +838,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
       <header class="drawer-head">
         <div class="drawer-head-text">
-          <span id="drawer-eyebrow" class="drawer-eyebrow"></span>
           <h2 id="drawer-title"></h2>
           <p id="drawer-subtitle" class="drawer-subtitle"></p>
         </div>
@@ -897,6 +865,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     </div>
   </dialog>
 
+  <div id="tooltip" class="tooltip" role="tooltip" popover="manual"></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
   <script>(function () {
   'use strict';
@@ -934,29 +903,38 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
 
   var I18N = {
     zh: {
-      appName: 'Codex 额度调度', brandSub: 'CPA · Codex Pace', skip: '跳到主要内容',
-      navOverview: '调度概览', navAccounts: '账号队列', navHistory: '调度历史', navSettings: '设置',
-      switchLang: '切换语言', switchTheme: '切换主题', syncOk: '已同步', syncStale: '同步延迟',
-      boot: '正在读取调度状态…', retry: '重试', close: '关闭',
-      fatalAuthMissingTitle: '需要 CPAMC 管理凭据',
-      fatalAuthMissingDesc: 'Codex Pace 通过 CPA 管理接口读取状态与保存设置。请确认已在 CPAMC 登录并勾选“记住密码”，然后重试。',
-      fatalAuthInvalidTitle: '管理凭据已失效',
-      fatalAuthInvalidDesc: 'CPAMC 保存的管理凭据未能通过 CPA 验证。请在 CPAMC 重新登录并确认勾选“记住密码”，然后重试。',
+      appName: 'Codex 额度调度',
+      skip: '跳到主要内容',
+      navOverview: '概览',
+      navAccounts: '账号',
+      navHistory: '记录',
+      navSettings: '设置',
+      switchLang: '切换语言',
+      switchTheme: '切换主题',
+      syncOk: '已同步',
+      syncStale: '同步延迟',
+      boot: '正在读取调度状态…',
+      retry: '重试',
+      close: '关闭',
+      fatalAuthMissingTitle: '需要管理密钥',
+      fatalAuthMissingDesc: '在 CPAMC 登录时勾选“记住密码”，或在下面输入管理密钥。',
+      fatalAuthInvalidTitle: '管理密钥已失效',
+      fatalAuthInvalidDesc: '请重新登录 CPAMC，或在下面输入管理密钥。',
       fatalForbiddenTitle: '没有管理访问权限',
       fatalForbiddenDesc: '当前 CPAMC 管理凭据无权访问 Codex Pace 接口。请检查 CPA 的管理鉴权配置。',
-      fatalNotFoundTitle: '调度接口尚未就绪',
-      fatalNotFoundDesc: 'CPA 没有提供 Codex Pace 的管理接口。请确认插件已启用、版本匹配且已完成加载。',
+      fatalNotFoundTitle: '插件还没准备好',
+      fatalNotFoundDesc: '请确认插件已启用，且版本与 CPA 匹配。',
       fatalNetworkTitle: '无法连接 CPA',
-      fatalNetworkDesc: '无法从当前页面访问 CPA 管理接口。请检查服务状态、网络与页面来源。',
+      fatalNetworkDesc: '请检查 CPA 是否在运行，以及网络是否正常。',
       fatalTimeoutTitle: '请求超时',
       fatalTimeoutDesc: 'CPA 在预期时间内没有响应，请稍后重试。',
       fatalBadResponseTitle: '响应格式异常',
       fatalBadResponseDesc: 'CPA 返回了无法识别的数据。请确认插件版本与 CPA 版本匹配。',
       fatalGenericTitle: '无法读取调度状态',
       fatalGenericDesc: '加载 Codex Pace 状态时发生错误。请稍后重试。',
-      fatalAuthNote: '也可以只在当前页面输入管理密钥。插件不会将密钥写入浏览器存储、数据库或日志。',
-      fatalGenericNote: '无需修改 CPA 核心源码或认证文件；如果问题持续出现，请检查 CPA 日志中的 cpa-codex-pace 输出。',
-      globalErrorTitle: '同步中断', globalErrorStale: '当前显示的是上次成功同步的数据。',
+      fatalAuthNote: '密钥只在当前页面使用，不会保存。',
+      globalErrorTitle: '同步中断',
+      globalErrorStale: '当前显示的是上次成功同步的数据。',
       errAuthMissing: '未找到 CPAMC 管理凭据，请登录并勾选“记住密码”后重试。',
       errAuthInvalid: '管理凭据已失效，请重新登录 CPAMC。',
       errForbidden: '当前凭据没有管理访问权限。',
@@ -964,145 +942,343 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       errNetwork: '无法连接 CPA，请检查服务与网络。',
       errTimeout: '请求超时，请稍后重试。',
       errBadResponse: 'CPA 返回了无法识别的响应。',
-      errServerNoDetail: '请求失败，请稍后重试。', errServerDetail: '请求失败：{detail}',
-      overviewTitle: '调度概览', overviewSubtitle: '在不跨越 CPA 原生优先级的前提下，让额度在重置前更从容地用完。',
-      refreshAll: '刷新全部额度', refreshSelected: '刷新所选 ({n})', refreshOne: '刷新额度',
-      refreshSuccess: '已提交额度刷新请求', refreshFailed: '额度刷新请求失败',
-      roleScheduler: 'Scheduler 角色', roleAdvisor: '绑定顾问角色', roleUnknown: '未知角色',
-      summaryMode: '当前工作模式', summaryModeSub: '插件配置值',
-      summaryEffective: '实际生效', summaryStrategy: 'CPA 原生策略', summaryStrategySub: '可用性筛选与回退由 CPA 负责',
-      summaryAffinity: '会话亲和性', summaryAffinitySubOnAdvisor: '仅新建或替换绑定时咨询', summaryAffinitySubOnScheduler: 'Pace 不抢占原生绑定', summaryAffinitySubOff: '未启用原生绑定', summaryAffinitySubUnknown: '兼容性尚未确认',
-      modeNative: 'Native', modeObserve: 'Observe', modePace: 'Pace', modeUnknown: '未知模式',
-      modeNativeTag: '原生', modeObserveTag: '观察（默认）', modePaceTag: '实际调度',
-      modeNativeDesc: '不干预路由，完全遵循 CPA 原生策略与亲和性。',
-      modeObserveDesc: '计算并记录推荐账号、排名与原因，但不改变实际选择。',
-      modePaceDesc: '在 CPA 最高可用优先级层内，按剩余额度与重置时间选择账号。',
-      strategyRR: '轮询', strategyFill: '优先填充', strategyWeighted: '加权轮询', strategyUnknown: '未知策略',
-      affinityOn: '已开启', affinityOff: '未开启', affinityUnknown: '未知',
-      rtNativeDesc: '不干预路由，完全遵循 CPA 原生策略与亲和性。',
-      rtObserveDesc: '给出推荐账号与原因，但不改变实际选择；实际路由仍由 CPA 决定。',
-      rtPaceDesc: '仅对 CPA 已完成可用性及优先级约束的候选执行 Pace 排序选择。',
-      rtAdvisorPace: '新绑定生效', rtAdvisorPaceDesc: '仅影响新建或替换的原生会话绑定；已有会话始终由 CPA 保持。',
-      rtAdvisorObserveDesc: '仅向新建或替换的原生会话绑定给出建议，不改变实际选择；已有会话始终由 CPA 保持。',
-      rtYield: '交还原生', rtObserve: '仅观察', rtPace: 'Pace 生效', rtNoEffect: '未生效', rtUnknown: '兼容性未知',
-      rtSchedulerAffinityOnPace: '检测到原生会话亲和性已开启。为避免抢占或迁移已有会话，Pace 交还 CPA 原生选择。',
-      rtSchedulerAffinityOnObserve: '原生会话亲和性已开启。实际选择交还 CPA；观察记录仅用于评估，不会改变路由。',
-      rtSchedulerAffinityUnknownPace: '无法确认宿主亲和性状态。为避免干扰可能的原生绑定，Pace 交还 CPA 原生选择。',
-      rtSchedulerAffinityUnknownObserve: '无法确认宿主亲和性状态。实际选择交还 CPA；观察记录仅用于评估。',
-      rtAdvisorNoAffinity: '原生会话亲和性未开启或无法确认。宿主不会调用会话绑定顾问，Pace 无法实际接管；请将插件角色改为 Scheduler。',
-      rtAdvisorNoAffinityObserve: '原生会话亲和性未开启或无法确认。宿主不会调用会话绑定顾问，观察模式也无法产生绑定建议；请将角色改为 Scheduler。',
-      rtUnknownDesc: '无法识别插件接入角色，交还 CPA 原生调度。',
-      compatAlertTitle: '兼容性保护生效',
-      observeNoticeTitle: '观察模式', observeNotice: '当前不会改变实际路由。推荐账号与排名用于评估，实际选择仍由 CPA 决定。',
-      storageErrorTitle: '持久化暂不可用', storageErrorDesc: '当前可继续读取内存快照，但设置、历史或刷新状态可能无法保存。',
-      refreshDisabledTitle: '主动额度刷新未启用', refreshDisabledDesc: '未检测到可用的管理访问配置。额度仍从业务响应与本地缓存更新。',
-      droppedText: '有 {n} 条记录因采样或上限未保留。',
-      statAvailable: '可用账号', statAvailableSub: '未被耗尽、冷却或禁用', statTotalAccounts: '共 {n} 个账号',
-      statExhausted: '额度耗尽', statExhaustedSub: '5h {short} · 周额度 {long}', statExhaustedNone: '当前没有耗尽账号',
-      statStale: '数据过期', statStaleSub: '未知 {unknown} · 刷新失败 {failed}', statStaleNone: '额度数据均在有效期内',
-      statReset: '即将重置', statResetSub: '1 小时内至少一个窗口重置', statResetNearest: '最近 {duration}后', statResetNone: '未来 1 小时无窗口重置',
-      trendTitle: '长窗口额度趋势', trendDesc: '按小时汇总的观测均值，不是账号额度总和。', trendEmpty: '暂无额度趋势', trendEmptyHint: '后台刷新或业务响应更新后，这里会出现真实观测值。',
-      trendAria: '额度趋势图，共 {n} 个数据点', trendPoint: '数据点 {i} / {n}', trendLatest: '最近观测 {time} · 周额度 {pct}',
-      distributionTitle: '调度分布', distributionDesc: '基于保留的采样记录，仅统计实际执行。', distributionEmpty: '暂无调度分布', distributionEmptyHint: '产生实际调度记录后，这里会显示各账号的真实执行次数。',
-      distributionCount: '{n} 次', distributionPercent: '{p}%', distributionUnknown: '未知账号', distributionTotal: '共 {n} 次实际调度',
-      formulaTitle: 'Pace 分数如何计算', formulaSub: '仅在最高可用优先级层内排序',
-      formulaEquation: 'pace = 剩余额度% ÷ max(距重置小时, {min} 小时)',
-      formulaExample: '当前最小时间分母为 {min} 小时。例：周额度剩余 30%、距重置 2 小时 → 30 ÷ 2 = 15。',
-      formulaNote1: '先尊重宿主候选、可用性与 CPA priority；低优先级账号的 Pace 再高也不会越层。',
-      formulaNote2: '5h 低于保护阈值只在同层内降低倾向；确认耗尽才会在重置前排除。',
-      formulaNote3: '数据未知或过期时回退 CPA 原生策略，不会被当作耗尽。',
-      recentTitle: '最近调度与回退', recentDesc: '只记录调度元数据，不记录请求内容、Prompt 或令牌。', viewAll: '查看全部历史',
-      recentEmpty: '还没有调度记录', recentEmptyHint: '当 CPA 通过插件选择账号时，这里会出现推荐、实际结果与依据。',
-      recentCols: ['时间', '模式', '模型', '推荐 → 实际', '选择依据与回退', '耗时'], recentCandidates: '{n} 个候选 · 最高层 priority {p}', recentScrollHint: '左右滑动查看完整调度记录。',
-      hostActualMissing: '宿主未提供', recommendedShort: '推荐', actualShort: '实际',
-      accountsTitle: '账号队列', accountsSubtitle: '查看每个 Codex 账号的额度窗口、同层 Pace 排名与选择原因；不会修改认证文件 priority。',
-      searchAccounts: '搜索账号、订阅或标识', filterStatusAria: '按状态筛选', filterTierAria: '按优先级筛选',
-      statusAll: '全部状态', statusAvailable: '可参与调度', filterTierAll: '全部 CPA priority', tierOption: 'priority {p}',
-      sortHint: '点击列头排序', displayCount: '显示 {shown} / {total}', scrollHint: '表格可左右滑动查看全部列。点击账号名称查看详情。',
-      accountCols: ['账号名称', '订阅类型', 'CPA priority', '5h 剩余', '5h 重置时间', '周额度剩余', '周额度重置时间', 'Pace 分数', '调度排名', '可用性状态', '数据来源', '数据更新时间', '下次刷新时间', '选择或跳过原因', '操作'],
-      sortBy: '点击排序', detailsFor: '查看 {name} 的详情', refreshOneAria: '刷新 {name} 的额度', selectAccountAria: '选择 {name}', selectAllAria: '选择当前列表全部账号',
-      emptyFilteredTitle: '没有匹配的账号', emptyFilteredText: '尝试清除搜索词或调整筛选条件。', clearFilters: '清除筛选',
-      emptyAccountsTitle: '尚未发现 Codex 账号', emptyAccountsText: 'CPA 中还没有可调度的 Codex 认证文件，或插件尚未完成名册同步。已发现的账号会在这里显示真实额度数据。',
-      retryLoad: '重新加载', rankLabel: '排名 {rank}', rankUnranked: '—',
-      drawerDetailsEyebrow: '账号详情', refreshDrawer: '刷新此账号额度',
-      drawerMissingTitle: '该账号已不在当前队列', drawerMissingText: '账号可能已被重命名、删除或替换。关闭详情后刷新列表以查看最新状态。',
-      windowShortLabel: '5h 窗口', windowLongLabel: '周额度', noData: '暂无数据', windowUnknownNote: '缺少窗口数据不等于额度耗尽。',
-      windowEnded: '窗口重置时间已过', windowUnknownReset: '重置时间未知', windowDue: '等待窗口刷新', windowResetsIn: '距重置 {duration}', windowResetAtLabel: '重置时间',
-      drawerWhy: '选择或跳过原因', drawerWhyHint: '在最高可用优先级层内判断', drawerPaceTitle: 'Pace 分数计算', drawerPaceHint: '仅作同层排序依据',
-      drawerBaseFormula: '基础值 = {remaining}% ÷ max({hours} h, {min} h) = {base}',
-      drawerScoreMatches: '与当前 Pace 分数一致。', drawerScoreDiff: '最终分数 {score} 可能已包含 5h 低额度保护等调整，以调度分数为准。',
-      drawerScoreUnavailable: '缺少周额度剩余或重置信息，暂无法套用基础公式。', drawerFormulaResetDue: '窗口重置时间已过，正在等待新窗口证据；此时不重新计算 Pace，下一次刷新后会更新。',
-      drawerFormulaNote: '越接近重置且剩余越多，Pace 通常越高；仅在同一优先级层内比较。',
-      factSource: '数据来源', factStatus: '可用性状态', factPriority: 'CPA priority', factRank: '调度排名', factScore: 'Pace 分数', factConfidence: '数据可信度', factUpdated: '上次更新', factNextRefresh: '下次刷新', factFailure: '最近失败原因', factSelected: '采样中的实际执行次数', factKey: '内部标识',
-      noneRecorded: '无记录', selectedCount: '{n} 次', confidenceHigh: '高', confidenceMedium: '中', confidenceLow: '低', confidenceUnknown: '未知',
-      drawerHistoryTitle: '额度历史', drawerHistoryDesc: '真实观测值 · 按时间升序', drawerHistoryLoading: '正在读取额度历史…', drawerHistoryEmpty: '暂无历史观测记录', drawerHistoryEmptyHint: '等待后台刷新或业务响应更新后，这里会出现额度趋势。',
-      drawerHistoryError: '无法加载额度历史', drawerFootnote: '账号始终受 CPA 可用性、冷却与原生会话亲和性约束；插件只提供选择建议或排序。',
-      historyTitle: '调度历史', historySubtitle: '最近 {n} 条采样记录 · 保留 {days} 天 · 记录上限 {max} 条 · 不记录请求内容、Prompt、Token 或敏感会话标识。',
-      searchHistory: '搜索模型、账号或原因', filterModeAria: '按调度模式筛选', filterOutcomeAria: '按调度结果筛选',
-      historyModeAll: '全部模式', outcomeAll: '全部结果', outcomeObserve: '观察模式', outcomePace: 'Pace 决策', outcomeFallback: '发生回退', outcomeAffinity: '因亲和性让行', outcomeNative: 'Native / 其他',
-      historyCount: '共 {n} 条', historyCols: ['调度时间', '模型', '候选数量', '最高可用优先级', '推荐账号', '实际账号', '调度模式', '选择依据', '回退原因', '因亲和性放弃接管', '调度耗时'],
-      historyEmptyTitle: '暂无符合条件的调度记录', historyScrollHint: '表格可左右滑动查看全部列。', historyEmptyFilteredText: '尝试调整搜索词或筛选条件。', historyEmptyText: '产生调度记录后，这里会展示模型、候选数、推荐账号、实际账号、依据与耗时。',
-      clearHistoryFilters: '清除筛选', affinityYieldYes: '是', affinityYieldNo: '否', mismatchKnown: '与推荐不同', mismatchTip: '实际账号与推荐账号不同', fallbackGeneric: '已回退 CPA 原生调度',
-      pageInfo: '第 {from}–{to} 条，共 {total} 条', pageNumber: '第 {page} / {pages} 页', prevPage: '上一页', nextPage: '下一页',
-      settingsTitle: '设置', settingsSubtitle: '调整 Pace 的工作方式、额度刷新与记录保留策略。所有更改只影响本插件。',
-      settingsContextTitle: '当前生效',
-      save: '保存设置', saving: '正在保存…', discard: '放弃更改', allSaved: '所有更改已保存', unsaved: '有未保存的更改', invalidSummary: '无法保存：请检查标红的输入项', savingSummary: '正在保存更改…', saveSuccess: '设置已保存', saveFailed: '保存设置失败',
-      secMode: '工作模式', secModeDesc: '选择插件如何参与 Codex 调度。观察模式用于评估，确认后再切换到 Pace。', modeHint: '接入角色由 CPAMC 的插件配置 role 决定；切换角色请修改配置并重载插件。',
-      secRefresh: '额度刷新', secRefreshDesc: '额度优先来自业务响应和缓存；后台主动查询复用 CPA 管理能力，不在调度热路径访问远程接口。',
-      secSchedule: '调度参数', secScheduleDesc: '这些参数作用于候选过滤后的同层排序与同级近似分流，不会改变 CPA priority。',
-      secRecord: '历史与采样', secRecordDesc: '控制调度记录的采样、上限与保留时间。历史只包含调度元数据。',
-      secActions: '恢复与清理', secActionsDesc: '快速恢复 CPA 原生调度，或清理插件保存的历史数据。',
-      fieldRefreshMinutes: '后台刷新间隔', helpRefreshMinutes: '正常状态下两次额度查询的间隔。',
-      fieldIdleMinutes: '空闲期刷新间隔', helpIdleMinutes: '长时间无业务流量时降低查询频率。',
-      fieldTtlMinutes: '额度数据有效期', helpTtlMinutes: '超过有效期后快照标记为过期，并倾向于回退原生策略。',
-      fieldResetDelaySeconds: '重置后复查延迟', helpResetDelaySeconds: '到达 reset_at 后等待多久再确认新窗口。',
-      fieldConcurrency: '最大刷新并发', helpConcurrency: '每次批量刷新同时查询的账号数。',
-      fieldActiveMinutes: '活跃期窗口', helpActiveMinutes: '最近多少分钟内有过业务流量视为活跃。',
-      fieldStartupRefresh: '启动后立即刷新全部', helpStartupRefresh: '开启后插件加载完成即查询所有账号额度；关闭可减少启动流量。',
-      fieldProtect: '5h 低额度保护', helpProtect: '5h 剩余低于阈值时，仅在同优先级层内降低选择倾向，不跨越优先级。',
-      fieldThreshold: '5h 保护阈值', helpThreshold: '5h 剩余低于该比例时触发同层降权；不表示账号耗尽。',
-      fieldMinimumHours: '最小 Pace 时间分母', helpMinimumHours: '公式中距重置小时数的下限，避免临近重置时分母趋近于零。',
-      fieldTiePercent: '近似同分阈值', helpTiePercent: '同层 Pace 分数差距在该比例内视为近似同分，参与公平轮转。',
-      fieldRetentionDays: '记录保留天数', helpRetentionDays: '超过保留期的调度历史和额度趋势会被清理。',
-      fieldSamplePercent: '调度记录采样率', helpSamplePercent: '按比例记录调度事件；100% 表示全部记录。',
-      fieldMaxRecords: '记录条数上限', helpMaxRecords: '达到上限后优先清理更旧的记录。',
-      unitMinutes: '分钟', unitSeconds: '秒', unitAccounts: '个', unitPercent: '%', unitHours: '小时', unitDays: '天', unitRecords: '条',
-      restoreTitle: '恢复原生调度', restoreText: '将工作模式设为 Native，立即停止 Pace 实际选择，交还 CPA 原生策略。不会修改账号、priority 或会话亲和性配置。', restoreButton: '恢复原生调度',
-      clearTitle: '清空调度历史', clearText: '清空调度记录与额度趋势，不修改配置、认证文件或当前额度快照。', clearButton: '清理历史数据',
-      clearSuccess: '调度历史已清理', clearFailed: '清理历史失败', restoreSuccess: '已恢复 CPA 原生调度',
-      confirmCancel: '取消', restoreConfirmTitle: '恢复 CPA 原生调度？', restoreConfirmMessage: '保存后工作模式将设为 Native，Pace 不再改变路由。账号、priority、会话亲和性和其他设置保持不变。', restoreConfirmDirty: '保存后工作模式将设为 Native。当前尚未保存的其他设置更改会被丢弃；账号与 CPA 配置不会被修改。', restoreConfirmAction: '恢复原生调度',
-      clearConfirmTitle: '清空调度历史？', clearConfirmMessage: '将清空调度记录与额度趋势，此操作无法恢复。配置、认证文件和额度快照不受影响。', clearConfirmAction: '确认清理',
-      errNumber: '请输入数值。', errInteger: '请输入整数。', errRange: '请输入 {min}–{max} 之间的数值。', errSaveInvalid: '请先修正标红的输入项。',
-      resetDue: '等待窗口刷新', resetDueTitle: '重置时间已过，等待新窗口证据', resetIn: '{duration}后', inDuration: '{duration}后', aboutDuration: '约 {duration}后', justNow: '刚刚', minutesAgo: '{n} 分钟前', hoursAgo: '{n} 小时前', daysAgo: '{n} 天前', dueSoon: '即将刷新', dueNow: '已到刷新时间', durationUnderMinute: '不到 1 分钟', durationDays: '{d} 天 {h} 小时', durationHours: '{h} 小时 {m} 分钟', durationMinutes: '{m} 分钟',
-      statusFresh: '数据新鲜', statusAging: '数据渐旧', statusStale: '数据过期', statusUnknown: '数据未知', statusExhaustedShort: '5h 已耗尽', statusExhaustedLong: '周额度已耗尽', statusCooldown: '冷却中', statusDisabled: '已禁用', statusRefreshFailed: '刷新失败',
-      srcResponse: '业务响应', srcBackground: '后台刷新', srcManual: '手动刷新', srcCache: '本地缓存', srcHost: 'CPA 宿主', srcUnknown: '未知来源',
-      rHighestPace: '同层中 Pace 分数最高', rTieRotation: '近似同分，同层公平轮转', rShortProtected: '5h 低额度保护，同层倾向降低', rLowerPriority: '低于当前最高可用优先级', rExhaustedShort: '5h 窗口已耗尽，等待重置', rExhaustedLong: '周额度已耗尽，等待重置', rCooldown: 'CPA 原生冷却中', rDisabled: '认证文件已禁用', rUnknownData: '额度数据未知，交还 CPA 原生策略', rStaleData: '额度数据过期，交还 CPA 原生策略', rRefreshFailed: '额度刷新失败，沿用上次有效快照', rSelected: '已选为本次调度账号', rNotSelected: '同层已有更合适的账号',
-      eNative: 'Native 模式，不干预路由', eObserve: '观察模式，不改变实际选择', eSessionAffinity: '原生会话亲和性保护，交还原生选择', ePinned: '指定认证文件，保持原账号', eSingleCandidate: '唯一候选，保持原账号', eNoCandidate: '无可用候选，遵循宿主行为', eAllExhausted: '候选额度均已耗尽，回退原生策略', eUncertain: '额度数据不足，回退原生策略', ePluginError: '插件内部错误，回退原生策略', eTied: '同分轮转', eModePace: 'Pace 模式选择', eFallback: '回退 CPA 原生调度'
+      errServerNoDetail: '请求失败，请稍后重试。',
+      errServerDetail: '请求失败：{detail}',
+      refreshAll: '刷新额度',
+      refreshSelected: '刷新所选 ({n})',
+      refreshOne: '刷新额度',
+      refreshSuccess: '已提交额度刷新请求',
+      refreshFailed: '额度刷新请求失败',
+      summaryStrategy: 'CPA 选号方式',
+      summaryAffinity: '会话亲和',
+      modeNative: '关闭',
+      modeObserve: '只观察',
+      modePace: '智能调度',
+      modeUnknown: '未知模式',
+      modeNativeDesc: '完全由 CPA 选号',
+      modeObserveDesc: '只给建议，不影响选号',
+      modePaceDesc: '优先用掉快要重置的额度',
+      strategyRR: '轮询',
+      strategyFill: '优先填充',
+      strategyWeighted: '加权轮询',
+      strategyUnknown: '未知策略',
+      affinityOn: '已开启',
+      affinityOff: '未开启',
+      affinityUnknown: '未知',
+      rtNativeDesc: '所有请求都由 CPA 选号。',
+      rtObserveDesc: '只给建议，请求仍由 CPA 选号。',
+      rtPaceDesc: '优先使用快要重置的额度。',
+      rtAdvisorPace: '智能调度中',
+      rtAdvisorPaceDesc: '新会话由 Pace 推荐账号，已有会话保持不变。',
+      rtAdvisorObserveDesc: '只为新会话给出建议，不影响选号。',
+      rtYield: '暂由 CPA 选号',
+      rtObserve: '正在观察',
+      rtPace: '智能调度中',
+      rtNoEffect: '当前未生效',
+      rtUnknown: '状态未知',
+      rtSchedulerAffinityOnPace: 'CPA 开启了会话亲和，需要把插件的 role 改为 advisor 才能调度。',
+      rtSchedulerAffinityOnObserve: 'CPA 开启了会话亲和，正式启用前需要把插件的 role 改为 advisor。',
+      rtSchedulerAffinityUnknownPace: '还不确定 CPA 是否开启了会话亲和，收到请求后会自动判断。',
+      rtSchedulerAffinityUnknownObserve: '还不确定 CPA 是否开启了会话亲和，收到请求后会自动判断。',
+      rtAdvisorNoAffinity: 'CPA 没有开启会话亲和，请把插件的 role 改为 scheduler。',
+      rtAdvisorNoAffinityObserve: 'CPA 没有开启会话亲和，请把插件的 role 改为 scheduler。',
+      rtUnknownDesc: '无法识别插件的 role，请求由 CPA 选号。',
+      storageErrorTitle: '数据无法保存',
+      storageErrorDesc: '当前额度仍可查看，但设置和记录可能丢失。请检查数据目录是否可写。',
+      refreshDisabledTitle: '主动刷新未开启',
+      refreshDisabledDesc: '额度只会随业务请求更新。要主动查询，请为 CPA 配置 PACE_MANAGEMENT_KEY_FILE。',
+      droppedText: '{n} 条记录未保存',
+      statAvailable: '可用账号',
+      statExhausted: '已耗尽',
+      statStale: '数据不准',
+      statReset: '即将重置',
+      trendTitle: '周额度趋势',
+      trendDesc: '各账号剩余周额度的每小时平均值，不是总和。',
+      trendEmpty: '数据还不够画趋势',
+      trendAria: '额度趋势图，共 {n} 个数据点',
+      trendPoint: '数据点 {i} / {n}',
+      trendLatest: '最近一次：剩余 {pct}',
+      distributionTitle: '账号使用分布',
+      distributionDesc: '已记录的实际调用次数，不含只有推荐的记录。',
+      distributionEmpty: '还没有调用记录',
+      distributionCount: '{n} 次',
+      distributionUnknown: '未知账号',
+      recentTitle: '最近调度',
+      recentDesc: '只记录调度信息，不保存请求内容、提示词或令牌。',
+      viewAll: '全部记录',
+      recentEmpty: '还没有调度记录',
+      recentEmptyHint: '有 Codex 请求经过后会显示在这里。',
+      recentCandidates: '{n} 个候选，优先级 {p}',
+      searchAccounts: '搜索账号',
+      filterStatusAria: '按状态筛选',
+      filterTierAria: '按优先级筛选',
+      statusAll: '全部状态',
+      statusAvailable: '可用',
+      filterTierAll: '全部优先级',
+      tierOption: '优先级 {p}',
+      displayCount: '{shown} / {total}',
+      scrollHint: '左右滑动查看更多',
+      detailsFor: '查看 {name} 的详情',
+      refreshOneAria: '刷新 {name} 的额度',
+      selectAccountAria: '选择 {name}',
+      selectAllAria: '选择当前列表全部账号',
+      emptyFilteredTitle: '没有匹配的账号',
+      clearFilters: '清除筛选',
+      emptyAccountsTitle: '还没有 Codex 账号',
+      emptyAccountsText: '在 CPA 添加认证文件后会自动出现。',
+      retryLoad: '重新加载',
+      refreshDrawer: '刷新额度',
+      drawerMissingTitle: '这个账号已不存在',
+      windowShortLabel: '5 小时额度',
+      windowLongLabel: '周额度',
+      noData: '暂无数据',
+      windowUnknownNote: '没有数据不代表已用完，可以刷新试试。',
+      windowEnded: '窗口重置时间已过',
+      windowUnknownReset: '重置时间未知',
+      windowResetsIn: '距重置 {duration}',
+      drawerBaseFormula: '{remaining}% ÷ {hours} 小时',
+      drawerScoreDiff: '5 小时额度偏低等保护会降低排序。',
+      drawerScoreUnavailable: '缺少周额度数据，暂时不能排序。',
+      factConfidence: '可信度',
+      factUpdated: '更新时间',
+      factNextRefresh: '下次刷新',
+      factFailure: '上次刷新失败',
+      factSelected: '实际使用',
+      factKey: '内部标识',
+      noneRecorded: '暂无说明',
+      selectedCount: '{n} 次',
+      confidenceHigh: '高',
+      confidenceMedium: '中',
+      confidenceLow: '低',
+      confidenceUnknown: '未知',
+      drawerHistoryTitle: '额度变化',
+      drawerHistoryLoading: '正在读取额度历史…',
+      drawerHistoryEmpty: '还没有历史数据',
+      drawerHistoryError: '无法加载额度历史',
+      searchHistory: '搜索模型、账号或原因',
+      filterOutcomeAria: '按调度结果筛选',
+      outcomeAll: '全部结果',
+      outcomeObserve: '只观察',
+      outcomePace: '智能调度',
+      outcomeFallback: '交还 CPA',
+      outcomeAffinity: '因会话亲和让行',
+      outcomeNative: '关闭',
+      historyCount: '共 {n} 条',
+      historyEmptyTitle: '没有匹配的记录',
+      historyScrollHint: '左右滑动查看更多',
+      fallbackGeneric: '已回退 CPA 原生调度',
+      pageInfo: '第 {from}–{to} 条，共 {total} 条',
+      pageNumber: '第 {page} / {pages} 页',
+      prevPage: '上一页',
+      nextPage: '下一页',
+      save: '保存',
+      saving: '正在保存…',
+      discard: '放弃更改',
+      allSaved: '所有更改已保存',
+      unsaved: '有未保存的更改',
+      invalidSummary: '请检查标红的输入项',
+      savingSummary: '正在保存更改…',
+      saveSuccess: '设置已保存',
+      secMode: '工作模式',
+      secRefresh: '刷新',
+      secSchedule: '排序',
+      secRecord: '记录',
+      fieldRefreshMinutes: '刷新间隔',
+      helpRefreshMinutes: '有请求时，多久查询一次额度。',
+      fieldIdleMinutes: '空闲时间隔',
+      helpIdleMinutes: '没有请求时，多久查询一次额度。',
+      fieldTtlMinutes: '数据有效期',
+      helpTtlMinutes: '超过后不再用于调度。不要短于空闲时间隔，否则数据会经常过期。',
+      fieldResetDelaySeconds: '重置后等待',
+      helpResetDelaySeconds: '额度重置后，等多久再去确认。',
+      fieldConcurrency: '同时刷新',
+      helpConcurrency: '一次最多查询几个账号。',
+      fieldActiveMinutes: '多久算空闲',
+      helpActiveMinutes: '超过这么久没有请求，就按空闲间隔刷新。',
+      fieldStartupRefresh: '启动后刷新一次',
+      helpStartupRefresh: 'CPA 重启后马上更新所有账号',
+      fieldProtect: '保护 5 小时额度',
+      helpProtect: '快用完时少用这个账号',
+      fieldThreshold: '低于',
+      helpThreshold: '5 小时额度低于这个比例时开始保护。',
+      fieldMinimumHours: '最短重置时间',
+      helpMinimumHours: '避免快重置的账号分数过高。通常不用改。',
+      fieldTiePercent: '同分范围',
+      helpTiePercent: '分数相差不到这个比例时轮流使用。',
+      fieldRetentionDays: '保留时间',
+      helpRetentionDays: '更早的记录会自动删除。',
+      fieldSamplePercent: '记录比例',
+      helpSamplePercent: '请求很多时可以调低，不影响调度。',
+      fieldMaxRecords: '最多保留',
+      helpMaxRecords: '超出后先删除最早的记录。',
+      unitMinutes: '分钟',
+      unitSeconds: '秒',
+      unitAccounts: '个',
+      unitPercent: '%',
+      unitHours: '小时',
+      unitDays: '天',
+      unitRecords: '条',
+      clearTitle: '清空记录',
+      clearText: '删除调度记录和额度趋势，不影响设置和当前额度。',
+      clearButton: '清空',
+      clearSuccess: '记录已清空',
+      clearFailed: '清理历史失败',
+      confirmCancel: '取消',
+      clearConfirmTitle: '清空所有记录？',
+      clearConfirmMessage: '调度记录和额度趋势会被删除，无法恢复。',
+      clearConfirmAction: '清空',
+      errNumber: '请输入数值。',
+      errInteger: '请输入整数。',
+      errRange: '请输入 {min}–{max} 之间的数值。',
+      resetDue: '等待新额度',
+      resetDueTitle: '重置时间已过，等待新窗口证据',
+      resetIn: '{duration}后',
+      inDuration: '{duration}后',
+      justNow: '刚刚',
+      minutesAgo: '{n} 分钟前',
+      hoursAgo: '{n} 小时前',
+      daysAgo: '{n} 天前',
+      dueSoon: '即将刷新',
+      dueNow: '已到刷新时间',
+      durationUnderMinute: '不到 1 分钟',
+      durationDays: '{d} 天 {h} 小时',
+      durationHours: '{h} 小时 {m} 分钟',
+      durationMinutes: '{m} 分钟',
+      statusFresh: '正常',
+      statusAging: '稍旧',
+      statusStale: '已过期',
+      statusUnknown: '无数据',
+      statusExhaustedShort: '5 小时额度用完',
+      statusExhaustedLong: '周额度用完',
+      statusCooldown: '冷却中',
+      statusDisabled: '已停用',
+      statusRefreshFailed: '刷新失败',
+      srcResponse: '业务响应',
+      srcBackground: '后台刷新',
+      srcManual: '手动刷新',
+      srcCache: '本地缓存',
+      srcHost: 'CPA 宿主',
+      srcUnknown: '未知来源',
+      rHighestPace: '最先推荐',
+      rTieRotation: '分数接近，轮流使用',
+      rShortProtected: '5 小时额度偏低，少用',
+      rLowerPriority: '优先级较低',
+      rExhaustedShort: '等待 5 小时额度重置',
+      rExhaustedLong: '等待周额度重置',
+      rCooldown: '冷却中',
+      rDisabled: '已停用',
+      rUnknownData: '还没有额度数据',
+      rStaleData: '额度数据已过期',
+      rRefreshFailed: '沿用上次数据',
+      rSelected: '已选用',
+      rNotSelected: '有更合适的账号',
+      eNative: 'Pace 已关闭',
+      eObserve: '只观察',
+      eSessionAffinity: '会话亲和，由 CPA 选号',
+      ePinned: '请求指定了账号',
+      eSingleCandidate: '只有一个可用账号',
+      eNoCandidate: '没有可用账号',
+      eAllExhausted: '额度都已用完，由 CPA 选号',
+      eUncertain: '额度数据不足，由 CPA 选号',
+      ePluginError: 'Pace 出错，由 CPA 选号',
+      eTied: '分数接近，轮流使用',
+      eModePace: '按推荐顺序选用',
+      eFallback: '由 CPA 选号',
+      tipStrategy: 'Pace 不接管时，CPA 按这个方式选账号。',
+      tipAffinity: '开启后，同一会话会固定使用同一个账号。这是 CPA 的功能，Pace 不会改动已有会话。',
+      changeMode: '切换模式',
+      tipObserve: '适合刚装好的时候。先跑一两天，在“记录”里看看推荐是否合理。',
+      tipPace: '只在 CPA 优先级最高的可用账号里挑选，不会越级。额度数据不全时自动交还给 CPA。',
+      tipNative: 'Pace 不再参与选号，也不给建议。账号、优先级和其他设置都不变。',
+      rtRosterStale: '账号列表还没同步，稍后会自动恢复。',
+      rtWaiting: '等待第一个新会话',
+      rtWaitingDesc: '收到新会话后就能确认是否生效。',
+      droppedTip: '因采样比例、写入繁忙或存储问题没有保存，不影响选号。',
+      tipAvailable: '没有耗尽、冷却或停用的账号。',
+      tipExhausted: '5 小时额度用完 {short} 个，周额度用完 {long} 个。重置后自动恢复。',
+      tipStale: '过期 {stale} 个，未知 {unknown} 个，刷新失败 {failed} 个。数据不准时由 CPA 选号。',
+      tipReset: '1 小时内有额度窗口重置的账号。',
+      colTime: '时间',
+      colModel: '模型',
+      colAccount: '账号',
+      colMode: '模式',
+      colReason: '原因',
+      colLatency: '耗时',
+      tipEventAccount: '实际使用的账号。CPA 没有回传时，显示 Pace 推荐的账号。',
+      tipLatency: 'Pace 做决定花的时间，不是请求耗时。',
+      eventOnlyRecommended: '仅推荐',
+      eventRecommended: '推荐的是 {name}',
+      colRank: '推荐顺序',
+      tipRank: '剩余周额度 ÷ 距重置小时数，分数越高越先用。例：剩 30%、2 小时后重置，得 15 分。小时数最少按 {min} 计算。',
+      colStatus: '状态',
+      tipStatus: '下方小字是被推荐或跳过的原因。',
+      colPriority: '优先级',
+      tipPriority: '来自 CPA 认证文件，这里不能修改。始终先用优先级高的账号。',
+      tipShort: '剩余比例。快用完时会少用这个账号。',
+      tipLong: '剩余比例，推荐顺序主要看它。',
+      resetShort: '{duration}重置',
+      moreInfo: '更多信息',
+      tipConfidence: '数据越新越可信。过期后不再用于调度。',
+      secQuota: '额度',
+      frequency: '刷新频率',
+      tipFrequency: '省查询：每 60 分钟；均衡：每 30 分钟；勤刷新：每 10 分钟。空闲时会自动放慢。',
+      freqEco: '省查询',
+      freqBalanced: '均衡（推荐）',
+      freqFast: '勤刷新',
+      freqCustom: '自定义',
+      advanced: '高级设置',
+      secScenario: '常见情况',
+      tipScenario: '点“套用”只会填好上面的选项，保存后才生效。',
+      sceneNew: '刚装好，不确定靠不靠谱',
+      sceneNewDo: '用“只观察”跑一两天',
+      sceneReady: '推荐看着合理，想正式用',
+      sceneReadyDo: '切换到“智能调度”',
+      sceneWaste: '总有额度没用完就重置',
+      sceneWasteDo: '智能调度 + 勤刷新',
+      sceneMany: '账号很多，想少查几次',
+      sceneManyDo: '刷新频率用“省查询”',
+      sceneAffinity: 'CPA 开启了会话亲和',
+      sceneAffinityDo: '把插件的 role 改为 advisor',
+      sceneTrouble: '选号不对劲，先停掉',
+      sceneTroubleDo: '关闭 Pace，全部交给 CPA',
+      tipRole: '在 CPAMC 的 插件 → Codex Pace → 设置 里修改 role，这里不能改。',
+      apply: '套用',
+      applied: '已选用',
+      scenarioFilled: '已填好，保存后生效'
     },
     en: {
-      appName: 'Codex Pace', brandSub: 'CPA · Codex Pace', skip: 'Skip to main content',
-      navOverview: 'Overview', navAccounts: 'Account queue', navHistory: 'Schedule history', navSettings: 'Settings',
-      switchLang: 'Switch language', switchTheme: 'Switch color theme', syncOk: 'Synced', syncStale: 'Sync delayed',
-      boot: 'Reading scheduling state…', retry: 'Retry', close: 'Close',
-      fatalAuthMissingTitle: 'CPAMC management access required',
-      fatalAuthMissingDesc: 'Codex Pace uses the CPA management API to read state and save settings. Sign in to CPAMC with “Remember password” enabled, then retry.',
-      fatalAuthInvalidTitle: 'Management credentials expired',
-      fatalAuthInvalidDesc: 'CPAMC\u0027s saved management credentials were rejected by CPA. Sign in to CPAMC again with “Remember password” enabled, then retry.',
+      appName: 'Codex Pace',
+      skip: 'Skip to main content',
+      navOverview: 'Overview',
+      navAccounts: 'Accounts',
+      navHistory: 'History',
+      navSettings: 'Settings',
+      switchLang: 'Switch language',
+      switchTheme: 'Switch color theme',
+      syncOk: 'Synced',
+      syncStale: 'Sync delayed',
+      boot: 'Reading scheduling state…',
+      retry: 'Retry',
+      close: 'Close',
+      fatalAuthMissingTitle: 'Management key required',
+      fatalAuthMissingDesc: 'Sign in to CPAMC with “Remember password”, or enter the management key below.',
+      fatalAuthInvalidTitle: 'Management key expired',
+      fatalAuthInvalidDesc: 'Sign in to CPAMC again, or enter the management key below.',
       fatalForbiddenTitle: 'Management access denied',
       fatalForbiddenDesc: 'The current CPAMC management credentials cannot access the Codex Pace API. Check the CPA management authentication configuration.',
-      fatalNotFoundTitle: 'Scheduling API not available',
-      fatalNotFoundDesc: 'CPA did not expose the Codex Pace management API. Make sure the plugin is enabled, has a matching version, and finished loading.',
+      fatalNotFoundTitle: 'Plugin not ready',
+      fatalNotFoundDesc: 'Check that the plugin is enabled and matches your CPA version.',
       fatalNetworkTitle: 'Cannot reach CPA',
-      fatalNetworkDesc: 'The CPA management API is unreachable from this page. Check the server, network, and page origin.',
+      fatalNetworkDesc: 'Check that CPA is running and reachable.',
       fatalTimeoutTitle: 'Request timed out',
       fatalTimeoutDesc: 'CPA did not respond in time. Try again shortly.',
       fatalBadResponseTitle: 'Unexpected response',
       fatalBadResponseDesc: 'CPA returned data that could not be read. Make sure the plugin and CPA versions match.',
       fatalGenericTitle: 'Unable to read scheduling state',
       fatalGenericDesc: 'An error occurred while loading Codex Pace state. Try again shortly.',
-      fatalAuthNote: 'You can also enter a key for this page only. The plugin never writes it to browser storage, the database or logs.',
-      fatalGenericNote: 'No CPA core changes or auth-file edits are needed. If the problem persists, check the CPA log for cpa-codex-pace output.',
-      globalErrorTitle: 'Sync interrupted', globalErrorStale: 'Showing data from the last successful sync.',
+      fatalAuthNote: 'The key is used on this page only and never saved.',
+      globalErrorTitle: 'Sync interrupted',
+      globalErrorStale: 'Showing data from the last successful sync.',
       errAuthMissing: 'No CPAMC management credential found. Sign in with “Remember password” enabled, then retry.',
       errAuthInvalid: 'Management credentials expired. Sign in to CPAMC again.',
       errForbidden: 'These credentials do not have management access.',
@@ -1110,120 +1286,309 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       errNetwork: 'Cannot reach CPA. Check the server and network.',
       errTimeout: 'The request timed out. Try again shortly.',
       errBadResponse: 'CPA returned an unreadable response.',
-      errServerNoDetail: 'The request failed. Try again shortly.', errServerDetail: 'Request failed: {detail}',
-      overviewTitle: 'Scheduling overview', overviewSubtitle: 'Use subscription quota more evenly before it resets, without crossing CPA\u0027s native priority tiers.',
-      refreshAll: 'Refresh all quotas', refreshSelected: 'Refresh selected ({n})', refreshOne: 'Refresh quota',
-      refreshSuccess: 'Quota refresh requested', refreshFailed: 'Quota refresh request failed',
-      roleScheduler: 'Scheduler role', roleAdvisor: 'Binding advisor role', roleUnknown: 'Unknown role',
-      summaryMode: 'Working mode', summaryModeSub: 'Plugin configuration',
-      summaryEffective: 'Effective behavior', summaryStrategy: 'CPA native strategy', summaryStrategySub: 'Eligibility filtering and fallback stay in CPA',
-      summaryAffinity: 'Session affinity', summaryAffinitySubOnAdvisor: 'Consulted for new or replaced bindings', summaryAffinitySubOnScheduler: 'Pace never overrides native bindings', summaryAffinitySubOff: 'Native bindings disabled', summaryAffinitySubUnknown: 'Compatibility not confirmed',
-      modeNative: 'Native', modeObserve: 'Observe', modePace: 'Pace', modeUnknown: 'Unknown mode',
-      modeNativeTag: 'Native', modeObserveTag: 'Observe (default)', modePaceTag: 'Active scheduling',
-      modeNativeDesc: 'Leave routing untouched and follow CPA native strategy and affinity completely.',
-      modeObserveDesc: 'Calculate and record recommendations, ranks, and reasons without changing the actual choice.',
-      modePaceDesc: 'Pick within CPA\u0027s highest available priority tier using remaining quota and reset time.',
-      strategyRR: 'Round-robin', strategyFill: 'Fill-first', strategyWeighted: 'Weighted round-robin', strategyUnknown: 'Unknown strategy',
-      affinityOn: 'Enabled', affinityOff: 'Disabled', affinityUnknown: 'Unknown',
-      rtNativeDesc: 'Leave routing untouched and follow CPA native strategy and affinity completely.',
-      rtObserveDesc: 'Recommend accounts and explain why without changing the actual selection; CPA still routes requests.',
-      rtPaceDesc: 'Ranks only the candidates CPA has already filtered for availability and priority.',
-      rtAdvisorPace: 'Applied to new bindings', rtAdvisorPaceDesc: 'Only new or replaced native session bindings are advised. Established sessions always stay with CPA\u0027s binding.',
-      rtAdvisorObserveDesc: 'Only advises new or replaced native session bindings without changing the actual choice. Established sessions stay native.',
-      rtYield: 'Deferred to native', rtObserve: 'Observe only', rtPace: 'Pace active', rtNoEffect: 'Not in effect', rtUnknown: 'Compatibility unknown',
-      rtSchedulerAffinityOnPace: 'Native session affinity is enabled. To avoid taking over or migrating established sessions, Pace defers to CPA native selection.',
-      rtSchedulerAffinityOnObserve: 'Native session affinity is enabled. CPA keeps the actual choice; observation records are for evaluation only and never change routing.',
-      rtSchedulerAffinityUnknownPace: 'The host affinity status cannot be confirmed. To avoid interfering with possible native bindings, Pace defers to CPA native selection.',
-      rtSchedulerAffinityUnknownObserve: 'The host affinity status cannot be confirmed. CPA keeps the actual choice; observation records are for evaluation only.',
-      rtAdvisorNoAffinity: 'Native session affinity is off or unknown. The host will not call a binding advisor, so Pace cannot take effect. Switch the plugin role to Scheduler.',
-      rtAdvisorNoAffinityObserve: 'Native session affinity is off or unknown. The host will not call a binding advisor, so observation cannot produce binding advice either. Switch the role to Scheduler.',
-      rtUnknownDesc: 'The plugin role is not recognized. CPA native scheduling remains in control.',
-      compatAlertTitle: 'Compatibility protection active',
-      observeNoticeTitle: 'Observe mode', observeNotice: 'Actual routing is not changed. Recommended accounts and ranks are for evaluation only; CPA still decides.',
-      storageErrorTitle: 'Persistence unavailable', storageErrorDesc: 'In-memory snapshots remain readable, but settings, history, or refresh status may not be saved.',
-      refreshDisabledTitle: 'Active quota refresh is off', refreshDisabledDesc: 'No usable management access configuration was detected. Quotas still update from business responses and local cache.',
-      droppedText: '{n} records were not retained due to sampling or the record cap.',
-      statAvailable: 'Available accounts', statAvailableSub: 'Not exhausted, cooling down, or disabled', statTotalAccounts: '{n} accounts in total',
-      statExhausted: 'Quota exhausted', statExhaustedSub: '5h {short} · weekly {long}', statExhaustedNone: 'No account is exhausted',
-      statStale: 'Stale data', statStaleSub: 'Unknown {unknown} · refresh failed {failed}', statStaleNone: 'All quota data is within its validity period',
-      statReset: 'Resetting soon', statResetSub: 'At least one window resets within an hour', statResetNearest: 'Nearest in {duration}', statResetNone: 'No window resets in the next hour',
-      trendTitle: 'Long-window quota trend', trendDesc: 'Hourly mean of observations, not a sum of account quotas.', trendEmpty: 'No quota trend yet', trendEmptyHint: 'Real observations will appear as background refreshes and business responses update quota data.',
-      trendAria: 'Quota trend chart with {n} data points', trendPoint: 'Data point {i} / {n}', trendLatest: 'Latest observation {time} · weekly quota {pct}',
-      distributionTitle: 'Schedule distribution', distributionDesc: 'Counts actual executions from retained sampled records.', distributionEmpty: 'No schedule distribution yet', distributionEmptyHint: 'Once actual selections are recorded, each account\u0027s real execution count appears here.',
-      distributionCount: '{n} runs', distributionPercent: '{p}%', distributionUnknown: 'Unknown account', distributionTotal: '{n} actual selections',
-      formulaTitle: 'How Pace is calculated', formulaSub: 'Ranked only inside the highest available tier',
-      formulaEquation: 'pace = remaining% ÷ max(hours to reset, {min} h)',
-      formulaExample: 'The minimum time denominator is {min} h. Example: 30% weekly left with 2 h to reset → 30 ÷ 2 = 15.',
-      formulaNote1: 'Host candidates, availability, and CPA priority come first; a lower-tier account never moves up, however high its Pace.',
-      formulaNote2: 'Low 5h quota only lowers preference within the same tier; it is excluded before reset only when confirmed exhausted.',
-      formulaNote3: 'Unknown or stale data falls back to CPA native policy and is never treated as exhausted.',
-      recentTitle: 'Recent schedules and fallbacks', recentDesc: 'Only scheduling metadata is recorded; request content, prompts, and tokens are never stored.', viewAll: 'View full history',
-      recentEmpty: 'No schedule records yet', recentEmptyHint: 'When CPA selects an account through the plugin, recommendations, actual results, and reasons appear here.',
-      recentCols: ['Time', 'Mode', 'Model', 'Recommended → actual', 'Basis and fallback', 'Latency'], recentCandidates: '{n} candidates · top priority {p}', recentScrollHint: 'Scroll horizontally to see the full schedule record.',
-      hostActualMissing: 'Not reported by host', recommendedShort: 'Rec.', actualShort: 'Actual',
-      accountsTitle: 'Account queue', accountsSubtitle: 'Inspect every Codex account\u0027s quota windows, same-tier Pace rank, and selection reason. Auth-file priority is never edited here.',
-      searchAccounts: 'Search account, plan, or ID', filterStatusAria: 'Filter by status', filterTierAria: 'Filter by priority',
-      statusAll: 'All statuses', statusAvailable: 'Schedulable', filterTierAll: 'All CPA priorities', tierOption: 'priority {p}',
-      sortHint: 'Click a column heading to sort', displayCount: 'Showing {shown} of {total}', scrollHint: 'Scroll horizontally to see every column. Open an account name for details.',
-      accountCols: ['Account', 'Plan', 'CPA priority', '5h remaining', '5h resets', 'Weekly remaining', 'Weekly resets', 'Pace score', 'Schedule rank', 'Availability', 'Source', 'Data updated', 'Next refresh', 'Selected / skipped because', 'Actions'],
-      sortBy: 'sort', detailsFor: 'View details for {name}', refreshOneAria: 'Refresh quota for {name}', selectAccountAria: 'Select {name}', selectAllAria: 'Select all visible accounts',
-      emptyFilteredTitle: 'No accounts match', emptyFilteredText: 'Try clearing the search or adjusting the filters.', clearFilters: 'Clear filters',
-      emptyAccountsTitle: 'No Codex accounts found yet', emptyAccountsText: 'There are no schedulable Codex auth files in CPA yet, or the plugin has not finished syncing its roster. Real quota data will appear here once accounts are discovered.',
-      retryLoad: 'Reload', rankLabel: 'Rank {rank}', rankUnranked: '—',
-      drawerDetailsEyebrow: 'Account details', refreshDrawer: 'Refresh this account',
-      drawerMissingTitle: 'This account is no longer in the queue', drawerMissingText: 'It may have been renamed, removed, or replaced. Close details and reload the list to see the latest state.',
-      windowShortLabel: '5h window', windowLongLabel: 'Weekly quota', noData: 'No data', windowUnknownNote: 'Missing window data does not mean exhausted.',
-      windowEnded: 'Reset time has passed', windowUnknownReset: 'Reset time unknown', windowDue: 'Awaiting the new window', windowResetsIn: 'Resets in {duration}', windowResetAtLabel: 'Reset time',
-      drawerWhy: 'Why selected or skipped', drawerWhyHint: 'Judged inside the highest available tier', drawerPaceTitle: 'Pace score calculation', drawerPaceHint: 'Used only to rank within a tier',
-      drawerBaseFormula: 'Base value = {remaining}% ÷ max({hours} h, {min} h) = {base}',
-      drawerScoreMatches: 'Matches the current Pace score.', drawerScoreDiff: 'The final score {score} may include 5h low-quota protection or other adjustments. The scheduling score is authoritative.',
-      drawerScoreUnavailable: 'Weekly remaining quota or reset information is missing, so the base formula cannot be applied.', drawerFormulaResetDue: 'The window reset time has passed and new-window evidence is pending. Pace is not recalculated until the next refresh.',
-      drawerFormulaNote: 'Closer resets and more remaining quota usually raise Pace. Scores are compared only within one priority tier.',
-      factSource: 'Data source', factStatus: 'Availability', factPriority: 'CPA priority', factRank: 'Schedule rank', factScore: 'Pace score', factConfidence: 'Data confidence', factUpdated: 'Last updated', factNextRefresh: 'Next refresh', factFailure: 'Last failure', factSelected: 'Actual runs in sampled records', factKey: 'Internal ID',
-      noneRecorded: 'None recorded', selectedCount: '{n} runs', confidenceHigh: 'High', confidenceMedium: 'Medium', confidenceLow: 'Low', confidenceUnknown: 'Unknown',
-      drawerHistoryTitle: 'Quota history', drawerHistoryDesc: 'Real observations · ascending time', drawerHistoryLoading: 'Loading quota history…', drawerHistoryEmpty: 'No quota observations yet', drawerHistoryEmptyHint: 'Trends will appear after background refreshes or business responses update quota data.',
-      drawerHistoryError: 'Could not load quota history', drawerFootnote: 'CPA availability, cooldown, and native session affinity always constrain the account. The plugin only advises or ranks candidates.',
-      historyTitle: 'Schedule history', historySubtitle: 'Latest {n} sampled records · retained {days} days · cap {max} records · request content, prompts, tokens, and sensitive session IDs are never stored.',
-      searchHistory: 'Search model, account, or reason', filterModeAria: 'Filter by scheduling mode', filterOutcomeAria: 'Filter by outcome',
-      historyModeAll: 'All modes', outcomeAll: 'All outcomes', outcomeObserve: 'Observe mode', outcomePace: 'Pace decisions', outcomeFallback: 'Fallback occurred', outcomeAffinity: 'Yielded to affinity', outcomeNative: 'Native / other',
-      historyCount: '{n} records', historyCols: ['Scheduled at', 'Model', 'Candidates', 'Top available priority', 'Recommended', 'Actual', 'Mode', 'Basis', 'Fallback reason', 'Yielded to session affinity', 'Scheduling latency'],
-      historyEmptyTitle: 'No matching schedule records', historyScrollHint: 'Scroll horizontally to see every column.', historyEmptyFilteredText: 'Try adjusting the search or filters.', historyEmptyText: 'Once schedules are recorded, the model, candidate count, recommended and actual accounts, reasons, and latency appear here.',
-      clearHistoryFilters: 'Clear filters', affinityYieldYes: 'Yes', affinityYieldNo: 'No', mismatchKnown: 'Differs', mismatchTip: 'Actual account differs from the recommendation', fallbackGeneric: 'Fell back to CPA native scheduling',
-      pageInfo: '{from}–{to} of {total}', pageNumber: 'Page {page} of {pages}', prevPage: 'Previous', nextPage: 'Next',
-      settingsTitle: 'Settings', settingsSubtitle: 'Tune how Pace works, refreshes quota, and retains records. All changes affect this plugin only.',
-      settingsContextTitle: 'Currently effective',
-      save: 'Save settings', saving: 'Saving…', discard: 'Discard changes', allSaved: 'All changes saved', unsaved: 'Unsaved changes', invalidSummary: 'Cannot save: fix the highlighted fields', savingSummary: 'Saving changes…', saveSuccess: 'Settings saved', saveFailed: 'Could not save settings',
-      secMode: 'Working mode', secModeDesc: 'Choose how the plugin participates in Codex scheduling. Use Observe to evaluate before switching to Pace.', modeHint: 'The integration role comes from the CPAMC plugin configuration key “role”. Change it there and reload the plugin.',
-      secRefresh: 'Quota refresh', secRefreshDesc: 'Quota data comes from business responses and cache first. Background queries reuse CPA management capabilities and never run on the scheduling hot path.',
-      secSchedule: 'Scheduling parameters', secScheduleDesc: 'These tune same-tier ranking and tie spreading after candidate filtering. They never change CPA priority.',
-      secRecord: 'History and sampling', secRecordDesc: 'Control sampling, cap, and retention for schedule records. History stores scheduling metadata only.',
-      secActions: 'Restore and cleanup', secActionsDesc: 'Return to CPA native scheduling quickly, or clear history saved by the plugin.',
-      fieldRefreshMinutes: 'Background refresh interval', helpRefreshMinutes: 'Time between normal quota queries.',
-      fieldIdleMinutes: 'Idle refresh interval', helpIdleMinutes: 'Query less often during long periods without business traffic.',
-      fieldTtlMinutes: 'Quota data validity', helpTtlMinutes: 'Older snapshots are marked stale and favor native fallback.',
-      fieldResetDelaySeconds: 'Post-reset recheck delay', helpResetDelaySeconds: 'How long to wait after reset_at before confirming the new window.',
-      fieldConcurrency: 'Maximum refresh concurrency', helpConcurrency: 'Accounts queried at the same time during a batch refresh.',
-      fieldActiveMinutes: 'Active-period window', helpActiveMinutes: 'Business traffic within this many minutes marks the plugin active.',
-      fieldStartupRefresh: 'Refresh all immediately on startup', helpStartupRefresh: 'Query every account after load. Turn off to reduce startup traffic.',
-      fieldProtect: '5h low-quota protection', helpProtect: 'When 5h remaining is below the threshold, reduce preference inside the same priority tier only.',
-      fieldThreshold: '5h protection threshold', helpThreshold: 'Below this percentage, preference is reduced within the tier. It does not mean exhausted.',
-      fieldMinimumHours: 'Minimum Pace time denominator', helpMinimumHours: 'Lower bound for hours to reset in the formula, avoiding a near-zero denominator.',
-      fieldTiePercent: 'Near-tie threshold', helpTiePercent: 'Same-tier Pace scores within this percentage are treated as tied for fair rotation.',
-      fieldRetentionDays: 'Record retention days', helpRetentionDays: 'Schedule history and quota trends older than this are cleaned up.',
-      fieldSamplePercent: 'Schedule record sampling', helpSamplePercent: 'Share of schedule events recorded. 100% records everything.',
-      fieldMaxRecords: 'Record cap', helpMaxRecords: 'Once the cap is reached, older records are removed first.',
-      unitMinutes: 'min', unitSeconds: 'sec', unitAccounts: 'accounts', unitPercent: '%', unitHours: 'h', unitDays: 'days', unitRecords: 'records',
-      restoreTitle: 'Restore native scheduling', restoreText: 'Set the working mode to Native to stop active Pace selection immediately and return routing to CPA. Account priority, auth files, and session affinity are untouched.', restoreButton: 'Restore native scheduling',
-      clearTitle: 'Clear schedule history', clearText: 'Clear schedule records and quota trends without changing configuration, auth files, or current quota snapshots.', clearButton: 'Clear history data',
-      clearSuccess: 'Schedule history cleared', clearFailed: 'Could not clear history', restoreSuccess: 'CPA native scheduling restored',
-      confirmCancel: 'Cancel', restoreConfirmTitle: 'Restore CPA native scheduling?', restoreConfirmMessage: 'Saving sets the working mode to Native. Pace will no longer change routing. Accounts, priority, session affinity, and other settings stay as they are.', restoreConfirmDirty: 'Saving sets the working mode to Native. Other unsaved setting changes will be discarded; accounts and CPA configuration are untouched.', restoreConfirmAction: 'Restore native scheduling',
-      clearConfirmTitle: 'Clear schedule history?', clearConfirmMessage: 'Schedule records and quota trends will be cleared. This cannot be undone. Configuration, auth files, and quota snapshots are not affected.', clearConfirmAction: 'Clear history',
-      errNumber: 'Enter a number.', errInteger: 'Enter a whole number.', errRange: 'Enter a value from {min} to {max}.', errSaveInvalid: 'Fix the highlighted fields first.',
-      resetDue: 'Awaiting window refresh', resetDueTitle: 'Reset time has passed; waiting for new-window evidence', resetIn: 'in {duration}', inDuration: 'in {duration}', aboutDuration: 'in about {duration}', justNow: 'Just now', minutesAgo: '{n} min ago', hoursAgo: '{n} h ago', daysAgo: '{n} d ago', dueSoon: 'Due shortly', dueNow: 'Due now', durationUnderMinute: '<1 min', durationDays: '{d} d {h} h', durationHours: '{h} h {m} min', durationMinutes: '{m} min',
-      statusFresh: 'Fresh', statusAging: 'Aging', statusStale: 'Stale', statusUnknown: 'Unknown', statusExhaustedShort: '5h exhausted', statusExhaustedLong: 'Weekly exhausted', statusCooldown: 'Cooling down', statusDisabled: 'Disabled', statusRefreshFailed: 'Refresh failed',
-      srcResponse: 'Business response', srcBackground: 'Background refresh', srcManual: 'Manual refresh', srcCache: 'Local cache', srcHost: 'CPA host', srcUnknown: 'Unknown source',
-      rHighestPace: 'Highest Pace within the tier', rTieRotation: 'Near tie; fair rotation within the tier', rShortProtected: '5h low-quota protection lowers same-tier preference', rLowerPriority: 'Below the highest available priority', rExhaustedShort: '5h window exhausted; waiting for reset', rExhaustedLong: 'Weekly quota exhausted; waiting for reset', rCooldown: 'CPA native cooldown', rDisabled: 'Auth file disabled', rUnknownData: 'Quota data unknown; deferred to CPA native policy', rStaleData: 'Quota data stale; deferred to CPA native policy', rRefreshFailed: 'Quota refresh failed; using last valid snapshot', rSelected: 'Selected for this schedule', rNotSelected: 'A better same-tier account was available',
-      eNative: 'Native mode; routing untouched', eObserve: 'Observe mode; actual selection unchanged', eSessionAffinity: 'Native session-affinity protection; deferred to native selection', ePinned: 'Explicit auth file kept', eSingleCandidate: 'Only candidate kept', eNoCandidate: 'No available candidate; host behavior retained', eAllExhausted: 'All candidates exhausted; native fallback', eUncertain: 'Insufficient quota data; native fallback', ePluginError: 'Plugin error; native fallback', eTied: 'Tie rotation', eModePace: 'Pace mode selection', eFallback: 'Fallback to CPA native scheduling'
+      errServerNoDetail: 'The request failed. Try again shortly.',
+      errServerDetail: 'Request failed: {detail}',
+      refreshAll: 'Refresh quotas',
+      refreshSelected: 'Refresh selected ({n})',
+      refreshOne: 'Refresh quota',
+      refreshSuccess: 'Quota refresh requested',
+      refreshFailed: 'Quota refresh request failed',
+      summaryStrategy: 'CPA routing',
+      summaryAffinity: 'Session affinity',
+      modeNative: 'Off',
+      modeObserve: 'Observe',
+      modePace: 'Smart routing',
+      modeUnknown: 'Unknown mode',
+      modeNativeDesc: 'CPA picks every account',
+      modeObserveDesc: 'Suggests only, changes nothing',
+      modePaceDesc: 'Uses quota that resets soon first',
+      strategyRR: 'Round-robin',
+      strategyFill: 'Fill-first',
+      strategyWeighted: 'Weighted round-robin',
+      strategyUnknown: 'Unknown strategy',
+      affinityOn: 'Enabled',
+      affinityOff: 'Disabled',
+      affinityUnknown: 'Unknown',
+      rtNativeDesc: 'CPA picks the account for every request.',
+      rtObserveDesc: 'Suggestions only. CPA still picks the account.',
+      rtPaceDesc: 'Quota that resets soon is used first.',
+      rtAdvisorPace: 'Smart routing on',
+      rtAdvisorPaceDesc: 'Pace advises new sessions. Existing sessions stay put.',
+      rtAdvisorObserveDesc: 'Suggests accounts for new sessions without changing routing.',
+      rtYield: 'CPA is routing for now',
+      rtObserve: 'Observing',
+      rtPace: 'Smart routing on',
+      rtNoEffect: 'Not in effect',
+      rtUnknown: 'Unknown state',
+      rtSchedulerAffinityOnPace: 'Session affinity is on. Set the plugin role to advisor to enable routing.',
+      rtSchedulerAffinityOnObserve: 'Session affinity is on. Set the plugin role to advisor before enabling routing.',
+      rtSchedulerAffinityUnknownPace: 'Session affinity is not known yet. It is detected once requests arrive.',
+      rtSchedulerAffinityUnknownObserve: 'Session affinity is not known yet. It is detected once requests arrive.',
+      rtAdvisorNoAffinity: 'Session affinity is off. Set the plugin role to scheduler.',
+      rtAdvisorNoAffinityObserve: 'Session affinity is off. Set the plugin role to scheduler.',
+      rtUnknownDesc: 'Unrecognized plugin role. CPA routes requests.',
+      storageErrorTitle: 'Data cannot be saved',
+      storageErrorDesc: 'Current quotas remain visible, but settings and history may be lost. Check that the data directory is writable.',
+      refreshDisabledTitle: 'Active refresh is off',
+      refreshDisabledDesc: 'Quotas update only with business traffic. To query actively, configure PACE_MANAGEMENT_KEY_FILE for CPA.',
+      droppedText: '{n} records not kept',
+      statAvailable: 'Available',
+      statExhausted: 'Exhausted',
+      statStale: 'Outdated data',
+      statReset: 'Resetting soon',
+      trendTitle: 'Weekly quota trend',
+      trendDesc: 'Hourly average of weekly quota left across accounts, not a sum.',
+      trendEmpty: 'Not enough data for a trend yet',
+      trendAria: 'Quota trend chart with {n} data points',
+      trendPoint: 'Data point {i} / {n}',
+      trendLatest: 'Latest: {pct} left',
+      distributionTitle: 'Account usage',
+      distributionDesc: 'Recorded actual calls. Suggestions are not counted.',
+      distributionEmpty: 'No calls recorded yet',
+      distributionCount: '{n} calls',
+      distributionUnknown: 'Unknown account',
+      recentTitle: 'Recent activity',
+      recentDesc: 'Only routing details are recorded, never request content, prompts or tokens.',
+      viewAll: 'View all',
+      recentEmpty: 'No activity yet',
+      recentEmptyHint: 'Codex requests will show up here.',
+      recentCandidates: '{n} candidates at priority {p}',
+      searchAccounts: 'Search accounts',
+      filterStatusAria: 'Filter by status',
+      filterTierAria: 'Filter by priority',
+      statusAll: 'All statuses',
+      statusAvailable: 'Available',
+      filterTierAll: 'All priorities',
+      tierOption: 'Priority {p}',
+      displayCount: '{shown} / {total}',
+      scrollHint: 'Swipe to see more',
+      detailsFor: 'View details for {name}',
+      refreshOneAria: 'Refresh quota for {name}',
+      selectAccountAria: 'Select {name}',
+      selectAllAria: 'Select all visible accounts',
+      emptyFilteredTitle: 'No accounts match',
+      clearFilters: 'Clear filters',
+      emptyAccountsTitle: 'No Codex accounts yet',
+      emptyAccountsText: 'They appear once you add auth files in CPA.',
+      retryLoad: 'Reload',
+      refreshDrawer: 'Refresh quota',
+      drawerMissingTitle: 'This account no longer exists',
+      windowShortLabel: '5h quota',
+      windowLongLabel: 'Weekly quota',
+      noData: 'No data',
+      windowUnknownNote: 'No data does not mean exhausted. Try refreshing.',
+      windowEnded: 'Reset time has passed',
+      windowUnknownReset: 'Reset time unknown',
+      windowResetsIn: 'Resets in {duration}',
+      drawerBaseFormula: '{remaining}% ÷ {hours} h',
+      drawerScoreDiff: 'Protections such as low 5h quota lower the ranking.',
+      drawerScoreUnavailable: 'Weekly quota data is missing, so it cannot be ranked yet.',
+      factConfidence: 'Confidence',
+      factUpdated: 'Updated',
+      factNextRefresh: 'Next refresh',
+      factFailure: 'Last refresh failed',
+      factSelected: 'Used',
+      factKey: 'Internal ID',
+      noneRecorded: 'No details',
+      selectedCount: '{n} runs',
+      confidenceHigh: 'High',
+      confidenceMedium: 'Medium',
+      confidenceLow: 'Low',
+      confidenceUnknown: 'Unknown',
+      drawerHistoryTitle: 'Quota history',
+      drawerHistoryLoading: 'Loading quota history…',
+      drawerHistoryEmpty: 'No history yet',
+      drawerHistoryError: 'Could not load quota history',
+      searchHistory: 'Search model, account or reason',
+      filterOutcomeAria: 'Filter by outcome',
+      outcomeAll: 'All results',
+      outcomeObserve: 'Observe',
+      outcomePace: 'Smart routing',
+      outcomeFallback: 'Returned to CPA',
+      outcomeAffinity: 'Yielded to affinity',
+      outcomeNative: 'Off',
+      historyCount: '{n} records',
+      historyEmptyTitle: 'No matching records',
+      historyScrollHint: 'Swipe to see more',
+      fallbackGeneric: 'Fell back to CPA native scheduling',
+      pageInfo: '{from}–{to} of {total}',
+      pageNumber: 'Page {page} of {pages}',
+      prevPage: 'Previous',
+      nextPage: 'Next',
+      save: 'Save',
+      saving: 'Saving…',
+      discard: 'Discard',
+      allSaved: 'All changes saved',
+      unsaved: 'Unsaved changes',
+      invalidSummary: 'Check the highlighted fields',
+      savingSummary: 'Saving changes…',
+      saveSuccess: 'Settings saved',
+      secMode: 'Mode',
+      secRefresh: 'Refresh',
+      secSchedule: 'Ranking',
+      secRecord: 'Records',
+      fieldRefreshMinutes: 'Refresh interval',
+      helpRefreshMinutes: 'How often to query quota while there is traffic.',
+      fieldIdleMinutes: 'Idle interval',
+      helpIdleMinutes: 'How often to query quota without traffic.',
+      fieldTtlMinutes: 'Data validity',
+      helpTtlMinutes: 'Older data is not used for routing. Keep it no shorter than the idle interval.',
+      fieldResetDelaySeconds: 'Wait after reset',
+      helpResetDelaySeconds: 'How long to wait before confirming a reset.',
+      fieldConcurrency: 'Parallel refreshes',
+      helpConcurrency: 'Accounts queried at the same time.',
+      fieldActiveMinutes: 'Idle after',
+      helpActiveMinutes: 'Switches to the idle interval after this long without requests.',
+      fieldStartupRefresh: 'Refresh on startup',
+      helpStartupRefresh: 'Update every account right after CPA restarts',
+      fieldProtect: 'Protect 5h quota',
+      helpProtect: 'Use an account less when it runs low',
+      fieldThreshold: 'Below',
+      helpThreshold: 'Protection starts below this share of 5h quota.',
+      fieldMinimumHours: 'Minimum hours',
+      helpMinimumHours: 'Stops accounts about to reset from scoring too high. Rarely needs changing.',
+      fieldTiePercent: 'Tie range',
+      helpTiePercent: 'Accounts within this score gap take turns.',
+      fieldRetentionDays: 'Keep for',
+      helpRetentionDays: 'Older records are deleted automatically.',
+      fieldSamplePercent: 'Sampling',
+      helpSamplePercent: 'Lower it under heavy traffic. Routing is not affected.',
+      fieldMaxRecords: 'Keep at most',
+      helpMaxRecords: 'The oldest records are removed first.',
+      unitMinutes: 'min',
+      unitSeconds: 'sec',
+      unitAccounts: 'accounts',
+      unitPercent: '%',
+      unitHours: 'h',
+      unitDays: 'days',
+      unitRecords: 'records',
+      clearTitle: 'Clear history',
+      clearText: 'Deletes activity and quota trends. Settings and current quotas stay.',
+      clearButton: 'Clear',
+      clearSuccess: 'History cleared',
+      clearFailed: 'Could not clear history',
+      confirmCancel: 'Cancel',
+      clearConfirmTitle: 'Clear all history?',
+      clearConfirmMessage: 'Activity and quota trends will be deleted. This cannot be undone.',
+      clearConfirmAction: 'Clear',
+      errNumber: 'Enter a number.',
+      errInteger: 'Enter a whole number.',
+      errRange: 'Enter a value from {min} to {max}.',
+      resetDue: 'Awaiting new quota',
+      resetDueTitle: 'Reset time has passed; waiting for new-window evidence',
+      resetIn: 'in {duration}',
+      inDuration: 'in {duration}',
+      justNow: 'Just now',
+      minutesAgo: '{n} min ago',
+      hoursAgo: '{n} h ago',
+      daysAgo: '{n} d ago',
+      dueSoon: 'Due shortly',
+      dueNow: 'Due now',
+      durationUnderMinute: '<1 min',
+      durationDays: '{d} d {h} h',
+      durationHours: '{h} h {m} min',
+      durationMinutes: '{m} min',
+      statusFresh: 'OK',
+      statusAging: 'Aging',
+      statusStale: 'Outdated',
+      statusUnknown: 'No data',
+      statusExhaustedShort: '5h exhausted',
+      statusExhaustedLong: 'Weekly exhausted',
+      statusCooldown: 'Cooling down',
+      statusDisabled: 'Disabled',
+      statusRefreshFailed: 'Refresh failed',
+      srcResponse: 'Business response',
+      srcBackground: 'Background refresh',
+      srcManual: 'Manual refresh',
+      srcCache: 'Local cache',
+      srcHost: 'CPA host',
+      srcUnknown: 'Unknown source',
+      rHighestPace: 'Suggested first',
+      rTieRotation: 'Similar score, taking turns',
+      rShortProtected: '5h quota is low, used less',
+      rLowerPriority: 'Lower priority',
+      rExhaustedShort: 'Waiting for 5h reset',
+      rExhaustedLong: 'Waiting for weekly reset',
+      rCooldown: 'Cooling down',
+      rDisabled: 'Disabled',
+      rUnknownData: 'No quota data yet',
+      rStaleData: 'Quota data expired',
+      rRefreshFailed: 'Using previous data',
+      rSelected: 'Selected',
+      rNotSelected: 'A better account is available',
+      eNative: 'Pace is off',
+      eObserve: 'Observe only',
+      eSessionAffinity: 'Session affinity, CPA picks',
+      ePinned: 'Account set by request',
+      eSingleCandidate: 'Only one account available',
+      eNoCandidate: 'No account available',
+      eAllExhausted: 'All exhausted, CPA picks',
+      eUncertain: 'Not enough data, CPA picks',
+      ePluginError: 'Pace error, CPA picks',
+      eTied: 'Similar score, taking turns',
+      eModePace: 'Picked by rank',
+      eFallback: 'CPA picks',
+      tipStrategy: 'How CPA picks accounts when Pace is not in control.',
+      tipAffinity: 'Keeps a session on the same account. This belongs to CPA; Pace never moves existing sessions.',
+      changeMode: 'Change mode',
+      tipObserve: 'Best right after installing. Run it for a day or two, then check the suggestions in History.',
+      tipPace: 'Only picks among available accounts with the highest CPA priority. Falls back to CPA when quota data is incomplete.',
+      tipNative: 'Pace stops picking and suggesting. Accounts, priorities and other settings stay as they are.',
+      rtRosterStale: 'The account list is not synced yet. This recovers by itself.',
+      rtWaiting: 'Waiting for a new session',
+      rtWaitingDesc: 'Confirmed once a new session arrives.',
+      droppedTip: 'Skipped because of sampling, write pressure or storage issues. Routing is not affected.',
+      tipAvailable: 'Accounts that are not exhausted, cooling down or disabled.',
+      tipExhausted: '{short} out of 5h quota, {long} out of weekly quota. They recover after reset.',
+      tipStale: '{stale} stale, {unknown} unknown, {failed} failed to refresh. CPA routes when data is unreliable.',
+      tipReset: 'Accounts with a quota window resetting within an hour.',
+      colTime: 'Time',
+      colModel: 'Model',
+      colAccount: 'Account',
+      colMode: 'Mode',
+      colReason: 'Reason',
+      colLatency: 'Latency',
+      tipEventAccount: 'The account actually used. Shows the suggested one when CPA does not report it.',
+      tipLatency: 'Time Pace took to decide, not the request duration.',
+      eventOnlyRecommended: 'Suggested only',
+      eventRecommended: 'Suggested {name}',
+      colRank: 'Rank',
+      tipRank: 'Weekly quota left ÷ hours to reset. Higher goes first. Example: 30% left with 2 hours to go scores 15. Hours never count below {min}.',
+      colStatus: 'Status',
+      tipStatus: 'The small text says why it was suggested or skipped.',
+      colPriority: 'Priority',
+      tipPriority: 'Set in the CPA auth file and read-only here. Higher priority always goes first.',
+      tipShort: 'Quota left. The account is used less when this runs low.',
+      tipLong: 'Quota left. This drives the ranking.',
+      resetShort: 'resets {duration}',
+      moreInfo: 'More',
+      tipConfidence: 'Fresher data is more reliable. Expired data is not used for routing.',
+      secQuota: 'Quota',
+      frequency: 'Refresh frequency',
+      tipFrequency: 'Light: every 60 min. Balanced: every 30 min. Frequent: every 10 min. Slows down when idle.',
+      freqEco: 'Light',
+      freqBalanced: 'Balanced (recommended)',
+      freqFast: 'Frequent',
+      freqCustom: 'Custom',
+      advanced: 'Advanced',
+      secScenario: 'Common situations',
+      tipScenario: 'Apply only fills in the options above. Nothing changes until you save.',
+      sceneNew: 'Just installed',
+      sceneNewDo: 'Observe for a day or two',
+      sceneReady: 'Suggestions look right',
+      sceneReadyDo: 'Switch to Smart routing',
+      sceneWaste: 'Quota resets unused',
+      sceneWasteDo: 'Smart routing with frequent refresh',
+      sceneMany: 'Many accounts, fewer queries',
+      sceneManyDo: 'Use the Light frequency',
+      sceneAffinity: 'CPA session affinity is on',
+      sceneAffinityDo: 'Set the plugin role to advisor',
+      sceneTrouble: 'Routing looks wrong',
+      sceneTroubleDo: 'Turn Pace off and let CPA route',
+      tipRole: 'Change role under Plugins → Codex Pace → Settings in CPAMC. It cannot be changed here.',
+      apply: 'Apply',
+      applied: 'In use',
+      scenarioFilled: 'Filled in. Save to apply.'
     }
   };
 
@@ -1290,10 +1655,10 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     ui: {
       lang: 'zh', page: 'overview', theme: 'light',
       state: null, fatal: null, globalError: null, lastStateAt: 0, loading: false, refreshing: false,
-      saving: false, clearing: false, restoring: false, settingsInit: false, settingsDirty: false,
+      saving: false, clearing: false, settingsInit: false, settingsDirty: false,
       savedConfig: null, draft: null,
       accounts: { q: '', status: 'all', tier: 'all', sort: 'rank', dir: 'asc', selected: Object.create(null) },
-      history: { q: '', mode: 'all', outcome: 'all', page: 1 },
+      history: { q: '', outcome: 'all', page: 1 },
       drawer: { open: false, key: null, lastFocus: null, history: null, token: 0 },
       confirm: null
     }
@@ -1470,11 +1835,11 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (!raw) return '';
     var lower = raw.toLowerCase();
     var details = {
-      short_protection:['5h 低额度保护','5h protection'], burst_balance:['分散突发请求','Burst balancing'],
-      mixed_provider:['非纯 Codex 候选','Mixed providers'], unsafe_context:['无法确认路由上下文','Unknown routing context'],
-      incomplete_quota:['同层额度数据不完整','Incomplete quota in top tier'], storage_unavailable:['存储不可用','Storage unavailable'],
-      roster_unavailable:['账号列表未同步','Roster unavailable'], contention:['并发竞争，交还宿主','Concurrent selection; native fallback'],
-      websocket:['WebSocket 由宿主处理','WebSocket left to CPA'],child_session:['子会话由宿主处理','Child session left to CPA']
+      short_protection:['5 小时额度偏低，少用','5h quota is low, used less'], burst_balance:['分散突发请求','Burst balancing'],
+      mixed_provider:['候选里有非 Codex 账号','Mixed providers'], unsafe_context:['无法确认请求来源','Unknown request context'],
+      incomplete_quota:['部分账号缺少额度数据','Some accounts lack quota data'], storage_unavailable:['存储不可用','Storage unavailable'],
+      roster_unavailable:['账号列表未同步','Roster unavailable'], contention:['同时请求太多，由 CPA 选号','Too many at once, CPA picks'],
+      websocket:['WebSocket 由 CPA 处理','WebSocket left to CPA'],child_session:['子会话由 CPA 处理','Child session left to CPA']
     };
     if (Object.hasOwn(details,lower)) return details[lower][state.ui.lang === 'zh' ? 0 : 1];
     if (isEvent && EVENT_REASON_KEYS[lower]) return T(EVENT_REASON_KEYS[lower]);
@@ -1489,7 +1854,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     return mode ? mode : T('modeUnknown');
   }
   function modeBadge(mode) {
-    var tone = mode === 'pace' ? 'info' : (mode === 'observe' ? 'warn' : (mode === 'native' ? 'neutral' : 'neutral'));
+    var tone = mode === 'pace' ? 'info' : 'neutral';
     return '<span class="badge ' + tone + '">' + esc(modeLabel(mode)) + '</span>';
   }
   function strategyText(raw) {
@@ -1501,9 +1866,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     return asText(raw);
   }
   function affinityText(a) { return a === 'on' ? T('affinityOn') : (a === 'off' ? T('affinityOff') : T('affinityUnknown')); }
-  function affinityTone(a) { return a === 'on' ? 'info' : (a === 'off' ? 'neutral' : 'warn'); }
-  function roleText(r) { return r === 'scheduler' ? T('roleScheduler') : (r === 'advisor' ? T('roleAdvisor') : T('roleUnknown')); }
-  function roleIcon(r) { return r === 'advisor' ? 'link' : 'sliders'; }
   function planText(plan) {
     if (!plan) return '—';
     var map = { plus: 'Plus', pro: 'Pro', team: 'Team', business: 'Business', enterprise: 'Enterprise', edu: 'Edu', free: 'Free', basic: 'Basic' };
@@ -1528,7 +1890,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (mode === 'native') {
       return { label: modeLabel('native'), desc: T('rtNativeDesc'), tone: 'neutral', alert: false, observing: false };
     }
-    if (st.storage === 'error' || !st.rosterFresh) return {label:T('rtYield'),desc:st.storage==='error'?T('storageErrorTitle'):(state.ui.lang==='zh'?'账号列表未同步，暂用原生调度。':'Roster unavailable. Using native routing.'),tone:'warn',alert:true,observing:mode==='observe'};
+    if (st.storage === 'error' || !st.rosterFresh) return {label:T('rtYield'),desc:st.storage==='error'?T('storageErrorTitle'):(T('rtRosterStale')),tone:'warn',alert:true,observing:mode==='observe'};
     if (role === 'scheduler') {
       if (aff === 'on' || aff === 'unknown') {
         if (mode === 'observe') {
@@ -1539,7 +1901,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       if (mode === 'pace') return { label: T('rtPace'), desc: T('rtPaceDesc'), tone: 'ok', alert: false, observing: false };
       if (mode === 'observe') return { label: T('rtObserve'), desc: T('rtObserveDesc'), tone: 'info', alert: false, observing: true };
     } else if (role === 'advisor') {
-      if (aff === 'unknown') return {label:T('affinityUnknown'),desc:state.ui.lang==='zh'?'尚未收到原生绑定建议请求，无法确认亲和性。':'No binding invitations yet. Affinity not confirmed.',tone:'neutral',alert:false,observing:mode==='observe'};
+      if (aff === 'unknown') return {label:T('rtWaiting'),desc:T('rtWaitingDesc'),tone:'neutral',alert:false,observing:mode==='observe'};
       if (aff === 'on') {
         if (mode === 'pace') return { label: T('rtAdvisorPace'), desc: T('rtAdvisorPaceDesc'), tone: 'ok', alert: false, observing: false };
         if (mode === 'observe') return { label: T('rtObserve'), desc: T('rtAdvisorObserveDesc'), tone: 'info', alert: false, observing: true };
@@ -1750,7 +2112,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     document.documentElement.lang = state.ui.lang === 'zh' ? 'zh-CN' : 'en';
     document.title = state.ui.lang === 'zh' ? 'Codex 额度调度 · Codex Pace' : 'Codex Pace · Quota scheduling';
     $('brand-title').textContent = T('appName');
-    $('brand-sub').textContent = T('brandSub');
     $('lang-label').textContent = state.ui.lang === 'zh' ? 'EN' : '中文';
     var langBtn = $('btn-lang');
     langBtn.title = T('switchLang');
@@ -1953,6 +2314,51 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     Object.keys(sel).forEach(function (k) { if (!valid[k]) delete sel[k]; });
   }
 
+  // ---- Tooltips: one floating element, usable by hover, focus and tap ----
+  function tip(text) {
+    return '<button type="button" class="tip" data-tip="' + esc(text) + '" aria-label="' + esc(text) + '">?</button>';
+  }
+  var tipAnchor = null;
+  function hideTip() {
+    tipAnchor = null;
+    var box = $('tooltip');
+    if (box.matches(':popover-open')) box.hidePopover();
+  }
+  function showTip(anchor) {
+    var box = $('tooltip');
+    if (box.matches(':popover-open')) box.hidePopover();
+    tipAnchor = anchor;
+    box.textContent = anchor.getAttribute('data-tip');
+    box.showPopover(); // top layer, so it also works above the drawer
+    var a = anchor.getBoundingClientRect(), b = box.getBoundingClientRect();
+    var top = a.top - b.height - 8;
+    if (top < 8) top = a.bottom + 8;
+    box.style.top = top + 'px';
+    box.style.left = Math.max(8, Math.min(window.innerWidth - b.width - 8, a.left + a.width / 2 - b.width / 2)) + 'px';
+  }
+  function bindTips() {
+    var find = function (e) { return e.target.closest ? e.target.closest('[data-tip]') : null; };
+    ['pointerover', 'focusin', 'click'].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        var el = find(e);
+        if (el && el !== tipAnchor) showTip(el);
+        else if (!el && tipAnchor) hideTip();
+      });
+    });
+    document.addEventListener('scroll', hideTip, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !tipAnchor) return;
+      e.preventDefault(); e.stopPropagation(); hideTip();
+    }, true);
+    // Polling replaces the page content; follow the equivalent new element.
+    new MutationObserver(function () {
+      if (!tipAnchor || tipAnchor.isConnected) return;
+      var text = tipAnchor.getAttribute('data-tip');
+      var next = Array.prototype.find.call(document.querySelectorAll('[data-tip]'), function (el) { return el.getAttribute('data-tip') === text; });
+      if (next) showTip(next); else hideTip();
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   // ---- State loading & mutations ----
   var loadSeq = 0;
   function setPage(page) {
@@ -1975,8 +2381,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   function renderCurrentPage() {
     var st = state.ui.state;
     if (!st) return;
-    $('brand-sub').textContent = T(state.ui.page + 'Subtitle', {n:st.events.length,days:st.config.retentionDays,max:st.config.maxRecords});
-    $('header-refresh').hidden = !st.refreshEnabled || (state.ui.page !== 'overview' && state.ui.page !== 'settings');
+    $('header-refresh').hidden = !st.refreshEnabled || state.ui.page !== 'overview';
     if (state.ui.page === 'overview') renderOverview();
     else if (state.ui.page === 'accounts') { updateControlsLanguage(); renderAccountsTable(); updateOverflowHint($('accounts-table-root')); }
     else if (state.ui.page === 'history') { updateControlsLanguage(); renderHistoryTable(); updateOverflowHint($('history-table-root')); }
@@ -2042,13 +2447,13 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (!state.ui.fatal || view.hidden) return;
     var copy = fatalCopy(state.ui.fatal);
     var detail = state.ui.fatal.detail || (state.ui.fatal.status ? 'HTTP ' + state.ui.fatal.status : '');
-    var note = (copy.kind === 'auth_missing' || copy.kind === 'auth_invalid' || copy.kind === 'forbidden') ? T('fatalAuthNote') : T('fatalGenericNote');
+    var note = (copy.kind === 'auth_missing' || copy.kind === 'auth_invalid' || copy.kind === 'forbidden') ? T('fatalAuthNote') : '';
     view.innerHTML = '<div class="fatal-card" role="alert">' +
       '<div class="fatal-icon ' + ((copy.kind === 'auth_missing' || copy.kind === 'auth_invalid') ? 'auth' : '') + '">' + icon(copy.icon) + '</div>' +
       '<h1>' + esc(copy.title) + '</h1><p>' + esc(copy.desc) + '</p>' +
       (detail ? '<div class="fatal-detail">' + esc(detail) + '</div>' : '') +
       '<div class="fatal-actions"><button class="btn primary" type="button" data-action="retry-load">' + icon('refresh') + '<span>' + esc(T('retry')) + '</span></button></div>' +
-      '<p class="fatal-note">' + esc(note) + '</p></div>';
+      (note ? '<p class="fatal-note">' + esc(note) + '</p>' : '') + '</div>';
     if (copy.kind==='auth_missing' || copy.kind==='auth_invalid') {
       temporaryKey = '';
       var form = document.createElement('form');
@@ -2158,6 +2563,29 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       if (state.ui.drawer.open && state.ui.page === 'accounts') renderAccountsTable();
     });
   }
+  // One choice covers the related timing fields. Raw values stay under Advanced.
+  var FREQUENCIES = {
+    eco: { refreshMinutes: 60, idleMinutes: 360, ttlMinutes: 360, activeMinutes: 30 },
+    balanced: { refreshMinutes: 30, idleMinutes: 120, ttlMinutes: 120, activeMinutes: 30 },
+    fast: { refreshMinutes: 10, idleMinutes: 60, ttlMinutes: 60, activeMinutes: 30 }
+  };
+  // Common situations. They fill the form; nothing changes until it is saved.
+  var SCENARIOS = [
+    { key: 'New', patch: { mode: 'observe' } },
+    { key: 'Ready', patch: { mode: 'pace' } },
+    { key: 'Waste', patch: Object.assign({ mode: 'pace' }, FREQUENCIES.fast) },
+    { key: 'Many', patch: FREQUENCIES.eco },
+    { key: 'Affinity' },
+    { key: 'Trouble', patch: { mode: 'native' } }
+  ];
+  function matchesPatch(draft, patch) { return Object.keys(patch).every(function (k) { return draft[k] === patch[k]; }); }
+  function currentFrequency(draft) {
+    return Object.keys(FREQUENCIES).find(function (name) { return matchesPatch(draft, FREQUENCIES[name]); }) || 'custom';
+  }
+  function fillDraft(patch) {
+    Object.assign(state.ui.draft, patch);
+    syncSettingsInputs();
+  }
   function validateDraft() {
     var errors = {};
     FIELD_DEFS.forEach(function (f) {
@@ -2218,70 +2646,25 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       });
     });
   }
-  function restoreNative() {
-    if (state.ui.saving || state.ui.restoring) return;
-    var dirty = state.ui.settingsDirty;
-    showConfirm({ title: T('restoreConfirmTitle'), message: T(dirty ? T('restoreConfirmDirty') : T('restoreConfirmMessage')), confirmLabel: T('restoreConfirmAction'), info: true }).then(function (ok) {
-      if (!ok) return;
-      var payload = cloneConfig(state.ui.savedConfig || (state.ui.state && state.ui.state.config));
-      payload.mode = 'native';
-      state.ui.restoring = true;
-      state.ui.saving = true;
-      updateSavebar();
-      apiRequest('/settings', { method: 'PUT', body: payload }).then(function () {
-        state.ui.saving = false;
-        state.ui.restoring = false;
-        applyLocalSavedConfig(payload);
-        toast(T('restoreSuccess'), 'ok');
-        return loadState({ forceSettings: true });
-      }).catch(function (err) {
-        state.ui.saving = false;
-        state.ui.restoring = false;
-        updateSavebar();
-        toast(describeError(err), 'error');
-      });
-    });
-  }
 
   // ---- Runtime summary rendering ----
-  function noticeHtml(tone, iconName, title, text) {
-    return '<div class="notice ' + tone + '">' + icon(iconName) + '<div class="notice-copy">' +
-      (title ? '<strong>' + esc(title) + '</strong>' : '') + '<span>' + esc(text) + '</span></div></div>';
+  function noticeHtml(tone, iconName, title, help) {
+    return '<div class="notice ' + tone + '">' + icon(iconName) + '<span>' + esc(title) + '</span>' + (help ? tip(help) : '') + '</div>';
   }
-  function runtimeNoticesHtml(st, compact) {
-    var rt = runtimeSummary(st);
+  function runtimeNoticesHtml(st) {
     var html = '';
-    if (!rt) return html;
-    if (rt.alert) html += noticeHtml('warn', 'shield', compact ? '' : T('compatAlertTitle'), rt.desc);
-    if (rt.observing && compact && !rt.alert) html += noticeHtml('info', 'eye', '', T('observeNotice'));
-    if (!compact) {
-      if (st.storage === 'error') html += noticeHtml('warn', 'database', T('storageErrorTitle'), T('storageErrorDesc'));
-      if (!st.refreshEnabled) html += noticeHtml('neutral', 'info', T('refreshDisabledTitle'), T('refreshDisabledDesc'));
-    }
+    if (st.storage === 'error') html += noticeHtml('warn', 'database', T('storageErrorTitle'), T('storageErrorDesc'));
+    if (!st.refreshEnabled) html += noticeHtml('neutral', 'info', T('refreshDisabledTitle'), T('refreshDisabledDesc'));
     return html;
   }
   function renderRuntime() {
     var st = state.ui.state;
     if (!st) return;
-    var rt = runtimeSummary(st);
-    var live = $('live-state');
-    if (live) {
-      live.title = state.ui.lastStateAt ? fmtFull(Math.floor(state.ui.lastStateAt / 1000)) : '';
-    }
-    var accNotice = $('accounts-notice');
-    if (accNotice) {
-      var notice = runtimeNoticesHtml(st, true);
-      accNotice.innerHTML = notice;
-      accNotice.hidden = !notice;
-    }
-    var histNotice = $('history-notice');
-    if (histNotice) {
-      var hnote = '';
-      if (st.dropped > 0) hnote = noticeHtml('neutral', 'info', '', T('droppedText', { n: st.dropped }));
-      if (st.storage === 'error') hnote += noticeHtml('warn', 'database', T('storageErrorTitle'), T('storageErrorDesc'));
-      histNotice.innerHTML = hnote;
-      histNotice.hidden = !hnote;
-    }
+    $('live-state').title = state.ui.lastStateAt ? fmtFull(Math.floor(state.ui.lastStateAt / 1000)) : '';
+    var note = st.dropped > 0 ? noticeHtml('neutral', 'info', T('droppedText', { n: st.dropped }), T('droppedTip')) : '';
+    if (st.storage === 'error') note += noticeHtml('warn', 'database', T('storageErrorTitle'), T('storageErrorDesc'));
+    $('history-notice').innerHTML = note;
+    $('history-notice').hidden = !note;
     refreshSettingsContext();
   }
   function refreshSettingsContext() {
@@ -2289,11 +2672,9 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     var st = state.ui.state;
     if (!box || !st) return;
     var rt = runtimeSummary(st);
-    var html = noticeHtml(rt.tone === 'ok' ? 'info' : (rt.tone === 'warn' ? 'warn' : 'neutral'), roleIcon(st.role), T('settingsContextTitle') + ' · ' + roleText(st.role), rt.label + ' — ' + rt.desc);
-
-    if (st.storage === 'error') html += noticeHtml('warn', 'database', T('storageErrorTitle'), T('storageErrorDesc'));
-    if (!st.refreshEnabled) html += noticeHtml('neutral', 'info', T('refreshDisabledTitle'), T('refreshDisabledDesc'));
+    var html = (rt.alert && st.storage !== 'error' ? noticeHtml('warn', 'shield', rt.desc) : '') + runtimeNoticesHtml(st);
     box.innerHTML = html;
+    box.hidden = !html;
   }
 
   // ---- SVG line chart (no dependencies) ----
@@ -2457,99 +2838,77 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     });
     return counts;
   }
+  function cardHead(id, title, help, extra) {
+    return '<div class="card-head"><div class="card-title-row"><h2 id="' + id + '" class="card-title">' + esc(title) + '</h2>' + (help ? tip(help) : '') + '</div>' + (extra || '') + '</div>';
+  }
+  function emptyHtml(iconName, title, text, action) {
+    return '<div class="table-empty"><div class="table-empty-icon">' + icon(iconName) + '</div><strong>' + esc(title) + '</strong>' + (text ? '<p>' + esc(text) + '</p>' : '') + (action || '') + '</div>';
+  }
+  function statHtml(label, help, value, tone) {
+    return '<div class="stat ' + (tone || '') + '"><div class="stat-label">' + esc(label) + tip(help) + '</div><div class="stat-value">' + value + '</div></div>';
+  }
+  function eventTableHtml(events) {
+    var resolve = buildRefResolver();
+    return '<div class="table-scroll"><table class="data-table history-table"><caption class="sr-only">' + esc(T('navHistory')) + '</caption><thead><tr>' +
+      '<th scope="col">' + esc(T('colTime')) + '</th><th scope="col">' + esc(T('colModel')) + '</th>' +
+      '<th scope="col">' + esc(T('colAccount')) + tip(T('tipEventAccount')) + '</th>' +
+      '<th scope="col">' + esc(T('colMode')) + '</th><th scope="col">' + esc(T('colReason')) + '</th>' +
+      '<th scope="col" class="right">' + esc(T('colLatency')) + tip(T('tipLatency')) + '</th></tr></thead><tbody>' +
+      events.map(function (e) { return eventRowHtml(e, resolve); }).join('') + '</tbody></table></div>';
+  }
+  function eventRowHtml(e, resolve) {
+    var at = asTs(e.at), rec = asText(e.recommended), act = asText(e.actual);
+    var different = differentKnownAccounts(rec, act, resolve);
+    var note = !act ? (rec ? T('eventOnlyRecommended') : '') : (different ? T('eventRecommended', { name: rec }) : '');
+    var why = [];
+    [e.affinity === true ? T('eSessionAffinity') : '', eventFallbackText(e), eventReason(e)].forEach(function (x) { if (x && why.indexOf(x) === -1) why.push(x); });
+    var pool = asNum(e.count) != null ? T('recentCandidates', { n: asNum(e.count), p: asNum(e.priority) != null ? asNum(e.priority) : '—' }) : '';
+    return '<tr>' +
+      '<td class="time-cell"><span class="time-main" title="' + esc(fmtFull(at)) + '">' + esc(fmtAgo(at)) + '</span></td>' +
+      '<td class="model-cell">' + esc(asText(e.model) || '—') + '</td>' +
+      '<td><span class="strong">' + esc(act || rec || '—') + '</span>' + (note ? '<span class="cell-sub' + (different ? ' differs' : '') + '">' + esc(note) + '</span>' : '') + '</td>' +
+      '<td>' + modeBadge(asText(e.mode)) + '</td>' +
+      '<td class="reason-cell"' + (pool ? ' data-tip="' + esc(why.concat(pool).join(' · ')) + '"' : '') + '>' + esc(why[0] || '—') + '</td>' +
+      '<td class="num right">' + esc(fmtLatency(asNum(e.micros))) + '</td></tr>';
+  }
   function renderOverview() {
     var root = $('page-overview');
     var st = state.ui.state;
     if (!root || !st) return;
     var overviewFocus = captureFocus(root);
-    var rt = runtimeSummary(st);
-    var cfg = st.config;
-    var c = accountCounts(st);
-    var notices = runtimeNoticesHtml(st, false);
-    var strategy = strategyText(st.strategy);
-    var affinitySub = st.affinity === 'on' ? (st.role === 'advisor' ? T('summaryAffinitySubOnAdvisor') : T('summaryAffinitySubOnScheduler')) : (st.affinity === 'off' ? T('summaryAffinitySubOff') : T('summaryAffinitySubUnknown'));
-    var rtTone = rt.tone === 'ok' ? 'ok' : (rt.tone === 'warn' ? 'warn' : (rt.tone === 'info' ? 'info' : 'neutral'));
-    var html = '';
-    if (notices) html += '<div class="notice-stack">' + notices + '</div>';
-    html += '<section class="card summary-card" aria-label="' + esc(T('summaryMode')) + '"><div class="summary-grid">' +
-      '<div class="summary-cell"><div class="summary-label">' + icon('playback') + esc(T('summaryMode')) + '</div><div class="summary-value"><span class="badge ' + (cfg.mode === 'pace' ? 'info' : (cfg.mode === 'observe' ? 'warn' : 'neutral')) + '">' + esc(modeLabel(cfg.mode)) + '</span></div><div class="summary-sub">' + esc(cfg.mode === 'native' ? T('modeNativeTag') : (cfg.mode === 'observe' ? T('modeObserveTag') : T('modePaceTag'))) + '</div></div>' +
-      '<div class="summary-cell"><div class="summary-label">' + icon('gauge') + esc(T('summaryEffective')) + '</div><div class="summary-value"><span class="badge ' + rtTone + '"><span class="dot"></span>' + esc(rt.label) + '</span></div><div class="summary-sub">' + esc(roleText(st.role) + ' · ' + rt.desc) + '</div></div>' +
-      '<div class="summary-cell"><div class="summary-label">' + icon('sliders') + esc(T('summaryStrategy')) + '</div><div class="summary-value">' + esc(strategy) + '</div><div class="summary-sub">' + esc(T('summaryStrategySub')) + '</div></div>' +
-      '<div class="summary-cell"><div class="summary-label">' + icon('link') + esc(T('summaryAffinity')) + '</div><div class="summary-value"><span class="badge ' + affinityTone(st.affinity) + '"><span class="dot"></span>' + esc(affinityText(st.affinity)) + '</span></div><div class="summary-sub">' + esc(affinitySub) + '</div></div>' +
-      '</div></section>';
+    var rt = runtimeSummary(st), c = accountCounts(st);
+    var notices = runtimeNoticesHtml(st);
+    var html = notices ? '<div class="notice-stack">' + notices + '</div>' : '';
+    html += '<section class="card hero ' + rt.tone + '"><div class="hero-main"><h2><span class="hero-dot" aria-hidden="true"></span>' + esc(rt.label) + '</h2><p>' + esc(rt.desc) + '</p></div>' +
+      '<dl class="hero-facts"><div><dt>' + esc(T('summaryStrategy')) + tip(T('tipStrategy')) + '</dt><dd>' + esc(strategyText(st.strategy)) + '</dd></div>' +
+      '<div><dt>' + esc(T('summaryAffinity')) + tip(T('tipAffinity')) + '</dt><dd>' + esc(affinityText(st.affinity)) + '</dd></div></dl>' +
+      '<button class="btn" type="button" data-action="go-settings">' + esc(T('changeMode')) + '</button></section>';
 
-    // Stats
-    var exhaustedSub = (c.shortExhausted + c.longExhausted) > 0 ? T('statExhaustedSub', { short: c.shortExhausted, long: c.longExhausted }) : T('statExhaustedNone');
-    var staleAny = c.stale + c.unknown + c.refreshFailed;
-    var staleSub = staleAny > 0 ? T('statStaleSub', { unknown: c.unknown, failed: c.refreshFailed }) : T('statStaleNone');
-    var resetSub = c.resetsSoon > 0 ? T('statResetNearest', { duration: fmtDuration(Math.max(1, c.nearestReset - nowSec())) }) : T('statResetNone');
-    html += '<div class="stat-grid">' +
-      '<div class="card stat-card good"><div class="stat-info"><div class="stat-label">' + esc(T('statAvailable')) + '</div><div class="stat-value">' + c.available + '</div><div class="stat-sub">' + esc(T('statAvailableSub')) + ' · ' + esc(T('statTotalAccounts', { n: c.total })) + '</div></div><div class="stat-icon">' + icon('shieldCheck') + '</div></div>' +
-      '<div class="card stat-card exhausted"><div class="stat-info"><div class="stat-label">' + esc(T('statExhausted')) + '</div><div class="stat-value">' + (c.shortExhausted + c.longExhausted) + '</div><div class="stat-sub">' + esc(exhaustedSub) + '</div></div><div class="stat-icon">' + icon('slash') + '</div></div>' +
-      '<div class="card stat-card' + (staleAny > 0 ? ' attention' : '') + '"><div class="stat-info"><div class="stat-label">' + esc(T('statStale')) + '</div><div class="stat-value">' + c.stale + '</div><div class="stat-sub">' + esc(staleSub) + '</div></div><div class="stat-icon">' + icon(staleAny > 0 ? 'alerts' : 'database') + '</div></div>' +
-      '<div class="card stat-card"><div class="stat-info"><div class="stat-label">' + esc(T('statReset')) + '</div><div class="stat-value">' + c.resetsSoon + '</div><div class="stat-sub">' + esc(resetSub) + '</div></div><div class="stat-icon">' + icon('clock') + '</div></div>' +
-      '</div>';
+    var exhausted = c.shortExhausted + c.longExhausted, stale = c.stale + c.unknown + c.refreshFailed;
+    html += '<section class="card stats">' +
+      statHtml(T('statAvailable'), T('tipAvailable'), c.available + '<small> / ' + c.total + '</small>') +
+      statHtml(T('statExhausted'), T('tipExhausted', { short: c.shortExhausted, long: c.longExhausted }), exhausted, exhausted ? 'danger' : '') +
+      statHtml(T('statStale'), T('tipStale', { stale: c.stale, unknown: c.unknown, failed: c.refreshFailed }), stale, stale ? 'warn' : '') +
+      statHtml(T('statReset'), T('tipReset'), c.resetsSoon) + '</section>';
 
-    // Charts panels
-    html += '<div class="overview-panels">';
-    html += '<section class="card chart-card" aria-labelledby="trend-title"><div class="card-head"><div><h2 id="trend-title" class="card-title">' + esc(T('trendTitle')) + '</h2><p class="card-desc">' + esc(T('trendDesc')) + '</p></div></div><div id="overview-trend-chart" class="chart-area"></div></section>';
     var dist = st.distribution.slice().sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
     var distTotal = dist.reduce(function (sum, d) { return sum + d.count; }, 0);
-    var distHtml = '';
-    if (dist.length) {
-      var maxCount = dist[0].count || 1;
-      dist.forEach(function (d, i) {
-        var pct = distTotal > 0 ? Math.round((d.count / distTotal) * 1000) / 10 : 0;
-        var width = Math.max(2, (d.count / maxCount) * 100);
-        distHtml += '<div class="dist-row"><div class="dist-top"><span class="dist-name" title="' + esc(d.name || T('distributionUnknown')) + '">' + esc(d.name || T('distributionUnknown')) + '</span><span class="dist-val">' + esc(T('distributionCount', { n: d.count })) + '<span class="sub">' + esc(T('distributionPercent', { p: pct })) + '</span></span></div><div class="dist-track"><div class="dist-bar c' + (i % 6) + '" style="width:' + width.toFixed(1) + '%"></div></div></div>';
-      });
-      distHtml += '<div class="chart-footnote">' + esc(T('distributionTotal', { n: distTotal })) + '</div>';
-    } else {
-      distHtml = '<div class="table-empty" style="padding:32px 10px 28px"><div class="table-empty-icon">' + icon('list') + '</div><strong>' + esc(T('distributionEmpty')) + '</strong><p>' + esc(T('distributionEmptyHint')) + '</p></div>';
-    }
-    html += '<section class="card dist-card" aria-labelledby="dist-title"><div class="card-head"><div><h2 id="dist-title" class="card-title">' + esc(T('distributionTitle')) + '</h2><p class="card-desc">' + esc(T('distributionDesc')) + '</p></div></div><div class="dist-list">' + distHtml + '</div></section>';
-    html += '</div>';
+    var distHtml = dist.length ? '<div class="dist-list">' + dist.map(function (d) {
+      var pct = Math.round((d.count / distTotal) * 100), name = d.name || T('distributionUnknown');
+      return '<div class="dist-row"><div class="dist-top"><span class="dist-name" title="' + esc(name) + '">' + esc(name) + '</span><span class="dist-val">' + esc(T('distributionCount', { n: d.count })) + '<span class="sub">' + pct + '%</span></span></div><div class="dist-track"><div class="dist-bar" style="width:' + Math.max(2, pct) + '%"></div></div></div>';
+    }).join('') + '</div>' : emptyHtml('list', T('distributionEmpty'));
+    html += '<div class="overview-panels"><section class="card chart-card" aria-labelledby="trend-title">' + cardHead('trend-title', T('trendTitle'), T('trendDesc')) + '<div id="overview-trend-chart" class="chart-area"></div></section>' +
+      '<section class="card dist-card" aria-labelledby="dist-title">' + cardHead('dist-title', T('distributionTitle'), T('distributionDesc')) + distHtml + '</section></div>';
 
-    // Formula insight
-    html += '<section class="card insight-card" aria-labelledby="formula-title"><div class="insight-icon">' + icon('gauge') + '</div><div class="insight-main"><div class="insight-title" id="formula-title">' + esc(T('formulaTitle')) + '<span>' + esc(T('formulaSub')) + '</span></div>' +
-      '<div class="formula-line"><span class="formula">' + esc(T('formulaEquation', { min: cfg.minimumHours })) + '</span><span>' + esc(T('formulaExample', { min: cfg.minimumHours })) + '</span></div>' +
-      '<div class="insight-notes"><span>' + esc(T('formulaNote1')) + '</span><span>' + esc(T('formulaNote2')) + '</span><span>' + esc(T('formulaNote3')) + '</span></div></div></section>';
-
-    // Recent events
-    var events = st.events.slice().sort(function (a, b) { return (asNum(b.at) || 0) - (asNum(a.at) || 0); }).slice(0, 6);
-    html += '<section class="card recent-card" aria-labelledby="recent-title"><div class="card-head"><div><h2 id="recent-title" class="card-title">' + esc(T('recentTitle')) + '</h2><p class="card-desc">' + esc(T('recentDesc')) + '</p></div>' +
-      '<button class="card-link" type="button" data-action="go-history">' + esc(T('viewAll')) + icon('chevronRight') + '</button></div>';
-    if (events.length) {
-      html += '<div class="table-scroll plain" style="margin-top:10px"><table class="data-table" style="min-width:860px"><thead><tr>' + T('recentCols').map(function (cLabel) { return '<th scope="col">' + esc(cLabel) + '</th>'; }).join('') + '</tr></thead><tbody>';
-      events.forEach(function (e) { html += recentRowHtml(e); });
-      html += '</tbody></table></div><p class="scroll-hint">' + esc(T('recentScrollHint')) + '</p>';
-    } else {
-      html += '<div class="table-empty"><div class="table-empty-icon">' + icon('history') + '</div><strong>' + esc(T('recentEmpty')) + '</strong><p>' + esc(T('recentEmptyHint')) + '</p></div>';
-    }
-    html += '</section>';
+    var events = st.events.slice().sort(function (a, b) { return (asNum(b.at) || 0) - (asNum(a.at) || 0); }).slice(0, 5);
+    html += '<section class="card table-card" aria-labelledby="recent-title">' + cardHead('recent-title', T('recentTitle'), T('recentDesc'),
+      events.length ? '<button class="card-link" type="button" data-action="go-history">' + esc(T('viewAll')) + icon('chevronRight') + '</button>' : '') +
+      (events.length ? eventTableHtml(events) : emptyHtml('history', T('recentEmpty'), T('recentEmptyHint'))) + '</section>';
     root.innerHTML = html;
 
-    // Trend chart (real data only)
-    var chartEl = $('overview-trend-chart');
-    if (chartEl) {
-      var trend = st.trend;
-      if (trend.length) {
-        var latest = trend[trend.length - 1];
-        var ok = renderLineChart(chartEl, trend, [{ key: 'remaining', label: T('windowLongLabel') }], { area: true, height: 224, ariaLabel: T('trendAria', { n: trend.length }) + ' · ' + fmtPct(latest.remaining) });
-        if (ok) {
-          var note = document.createElement('div');
-          note.className = 'chart-footnote';
-          note.textContent = T('trendLatest', { time: fmtDateTime(latest.at), pct: fmtPct(latest.remaining) });
-          chartEl.appendChild(note);
-        }
-      }
-      if (!chartEl.querySelector('.chart-shell')) {
-        chartEl.innerHTML = '<div class="table-empty" style="padding:28px 12px"><div class="table-empty-icon">' + icon('trend') + '</div><strong>' + esc(T('trendEmpty')) + '</strong><p>' + esc(T('trendEmptyHint')) + '</p></div>';
-      }
-    }
-    var recentScroller = root.querySelector('.recent-card .table-scroll');
-    if (recentScroller) {
-      recentScroller.closest('.recent-card').classList.toggle('has-overflow', recentScroller.scrollWidth > recentScroller.clientWidth + 1);
+    var chartEl = $('overview-trend-chart'), trend = st.trend;
+    if (trend.length < 2 || !renderLineChart(chartEl, trend, [{ key: 'remaining', label: T('windowLongLabel') }], { area: true, height: 224, ariaLabel: T('trendAria', { n: trend.length }) })) {
+      chartEl.innerHTML = emptyHtml('trend', T('trendEmpty'), trend.length ? T('trendLatest', { pct: fmtPct(trend[0].remaining) }) : '');
     }
     restoreFocus(root, overviewFocus);
   }
@@ -2564,22 +2923,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     return '';
   }
   function eventReason(e) { return reasonText(e.reason, true); }
-  function recentRowHtml(e) {
-    var at = asTs(e.at);
-    var rec = asText(e.recommended), act = asText(e.actual);
-    var reason = eventReason(e);
-    var fb = eventFallbackText(e);
-    var actualHtml = act ? '<span class="strong">' + esc(act) + '</span>' : '<span class="account-ref-muted">' + esc(T('hostActualMissing')) + '</span>';
-    var mode = asText(e.mode);
-    return '<tr>' +
-      '<td class="time-cell"><span class="time-main" title="' + esc(fmtFull(at)) + '">' + esc(fmtDateTime(at)) + '</span></td>' +
-      '<td>' + modeBadge(mode) + '</td>' +
-      '<td><span class="model-cell">' + esc(asText(e.model) || '—') + '</span></td>' +
-      '<td><div class="cell-main"><span class="account-ref recommended">' + (rec ? esc(rec) : '—') + '</span>' + icon('arrowRight') + actualHtml + '</div>' +
-      (asNum(e.count) != null || asNum(e.priority) != null ? '<span class="cell-sub">' + esc(T('recentCandidates', { n: asNum(e.count) != null ? asNum(e.count) : '—', p: asNum(e.priority) != null ? asNum(e.priority) : '—' })) + '</span>' : '') + '</td>' +
-      '<td class="reason-cell">' + (reason ? '<span class="reason-text plain">' + esc(reason) + '</span>' : '') + (fb ? '<span class="cell-sub">' + esc(fb) + '</span>' : '') + (!reason && !fb ? '<span class="account-ref-muted">—</span>' : '') + '</td>' +
-      '<td class="num">' + esc(fmtLatency(asNum(e.micros))) + '</td></tr>';
-  }
 
   // ---- Accounts page ----
   var accountControlsSig = '';
@@ -2599,7 +2942,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     priorities.sort(function (a, b) { return b - a; });
     var tierSel = $('accounts-tier');
     if (state.ui.accounts.tier !== 'all' && priorities.indexOf(Number(state.ui.accounts.tier)) === -1) state.ui.accounts.tier = 'all';
-    if (state.ui.accounts.status === 'all' || statusFilters().indexOf(state.ui.accounts.status) === -1) state.ui.accounts.status = 'all';
+    if (statusFilters().indexOf(state.ui.accounts.status) === -1) state.ui.accounts.status = 'all';
     var sig = state.ui.lang + '|' + priorities.join(',');
     if (sig !== accountControlsSig) {
       accountControlsSig = sig;
@@ -2617,12 +2960,10 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
         tierSel.setAttribute('aria-label', T('filterTierAria'));
       }
     } else {
-      if (statusSel) statusSel.value = state.ui.accounts.status;
+      if ($('accounts-status')) $('accounts-status').value = state.ui.accounts.status;
       var stSel = $('accounts-tier');
       if (stSel) stSel.value = state.ui.accounts.tier;
     }
-    var hint = $('accounts-hint');
-    if (hint) hint.textContent = T('sortHint');
     var hint2 = $('accounts-scroll-hint');
     if (hint2) hint2.textContent = T('scrollHint');
     var search = $('accounts-search');
@@ -2703,66 +3044,41 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     });
     return sortAccounts(list, state.ui.accounts.sort, state.ui.accounts.dir);
   }
-  var ACCOUNT_COL_KEYS = ['name', 'plan', 'priority', 'shortRemaining', 'shortReset', 'longRemaining', 'longReset', 'score', 'rank', 'status', 'source', 'updated', 'next', 'reason', null];
-  function sortThHtml(label, key, id, extraClass) {
-    if (!key) return '<th scope="col" class="' + extraClass + '">' + esc(label) + '</th>';
-    var active = state.ui.accounts.sort === key;
+  var ACCOUNT_COLS = [
+    ['name', 'colAccount', ''], ['rank', 'colRank', 'tipRank'], ['shortRemaining', 'windowShortLabel', 'tipShort'], ['longRemaining', 'windowLongLabel', 'tipLong'],
+    ['status', 'colStatus', 'tipStatus'], ['priority', 'colPriority', 'tipPriority'], ['updated', 'factUpdated', '']
+  ];
+  function sortThHtml(col) {
+    var key = col[0], label = T(col[1]), active = state.ui.accounts.sort === key;
     var ariaSort = active ? (state.ui.accounts.dir === 'asc' ? 'ascending' : 'descending') : 'none';
-    return '<th scope="col" class="' + extraClass + '" aria-sort="' + ariaSort + '"><button class="th-sort" type="button" data-sort-key="' + esc(key) + '" aria-label="' + esc(label + ' — ' + T('sortBy')) + '">' + esc(label) +
-      '<span class="sort-icon" aria-hidden="true"><span class="sort-both">' + icon('sort') + '</span><span class="sort-up">' + icon('sortUp') + '</span><span class="sort-down">' + icon('sortDown') + '</span></span></button></th>';
+    return '<th scope="col" class="' + (key === 'name' ? 'col-name' : '') + '" aria-sort="' + ariaSort + '"><button class="th-sort" type="button" data-sort-key="' + esc(key) + '">' + esc(label) +
+      '<span class="sort-icon" aria-hidden="true"><span class="sort-both">' + icon('sort') + '</span><span class="sort-up">' + icon('sortUp') + '</span><span class="sort-down">' + icon('sortDown') + '</span></span></button>' + (col[2] ? tip(T(col[2], { min: state.ui.state.config.minimumHours })) : '') + '</th>';
   }
   function renderAccountsEmpty() {
-    var st = state.ui.state;
-    var total = st.accounts.length;
-    if (!total) {
-      return '<div class="table-empty"><div class="table-empty-icon">' + icon('accounts') + '</div><strong>' + esc(T('emptyAccountsTitle')) + '</strong><p>' + esc(T('emptyAccountsText')) + '</p><button class="btn" type="button" data-action="reload-state">' + icon('refresh') + '<span>' + esc(T('retryLoad')) + '</span></button></div>';
-    }
-    return '<div class="table-empty"><div class="table-empty-icon">' + icon('search') + '</div><strong>' + esc(T('emptyFilteredTitle')) + '</strong><p>' + esc(T('emptyFilteredText')) + '</p><button class="btn" type="button" data-action="clear-account-filters">' + esc(T('clearFilters')) + '</button></div>';
+    if (!state.ui.state.accounts.length) return emptyHtml('accounts', T('emptyAccountsTitle'), T('emptyAccountsText'), '<button class="btn" type="button" data-action="reload-state">' + icon('refresh') + '<span>' + esc(T('retryLoad')) + '</span></button>');
+    return emptyHtml('search', T('emptyFilteredTitle'), '', '<button class="btn" type="button" data-action="clear-account-filters">' + esc(T('clearFilters')) + '</button>');
   }
-  function windowRemainingCell(win, low) {
+  function windowCell(win, low) {
     var v = win ? win.remaining : null;
-    if (v == null) return '<span class="quota-pct muted">—</span><span class="cell-sub">' + esc(T('noData')) + '</span>';
-    var tone = toneFor(v, low, 30);
-    return '<div class="quota-top"><span class="quota-pct">' + esc(fmtPct(v)) + '</span></div>' + meter(v, tone, fmtPct(v));
-  }
-  function windowResetCell(win) {
-    if (!win) return '<span class="account-ref-muted">—</span>';
-    var ts = windowResetAt(win);
-    if (ts == null) return '<span class="account-ref-muted">—</span>';
+    if (v == null) return '<span class="account-ref-muted">' + esc(T('noData')) + '</span>';
     var r = fmtReset(win);
-    return '<div class="time-cell"><span class="time-main' + (r.due ? ' due' : '') + '" title="' + esc(r.title) + '">' + esc(r.text) + '</span><span class="time-sub">' + esc(fmtDateTime(ts)) + '</span></div>';
+    return '<div class="quota-top"><span class="quota-pct">' + esc(fmtPct(v)) + '</span><span class="quota-reset' + (r.due ? ' due' : '') + '" title="' + esc(r.title) + '">' + esc(r.text === '—' ? '' : r.due ? r.text : T('resetShort', { duration: r.text })) + '</span></div>' + meter(v, toneFor(v, low, 30), fmtPct(v));
   }
   function accountRowHtml(a, topPriority) {
     var cfg = state.ui.state.config;
     var selected = !!state.ui.accounts.selected[a.key];
     var reason = reasonText(a.reason, false);
-    var shortLow = cfg.protect ? cfg.threshold : 10;
-    var failureSub = '';
-    if (a.failure && a.failure !== a.reason) failureSub = '<span class="cell-sub failure-badge" title="' + esc(a.failure) + '">' + icon('warning') + esc(a.failure) + '</span>';
-    var next = fmtNext(a.next);
-    var prio = '<span class="prio' + (a.priority != null && a.priority === topPriority ? ' top' : '') + '">' + (a.priority != null ? esc(a.priority) : '—') + '</span>';
-    var rank = (a.rank != null && a.rank > 0) ? '<span class="rank' + (a.rank === 1 ? ' first' : '') + '">#' + esc(fmtScore(a.rank)) + '</span>' : '<span class="account-ref-muted">—</span>';
-    var upd = a.updated != null ? '<div class="time-cell"><span class="time-main" title="' + esc(fmtFull(a.updated)) + '">' + esc(fmtAgo(a.updated)) + '</span><span class="time-sub">' + esc(fmtDateTime(a.updated)) + '</span></div>' : '<span class="account-ref-muted">—</span>';
-    var nextHtml = a.next != null ? '<div class="time-cell"><span class="time-main" title="' + esc(next.title) + '">' + esc(next.text) + '</span><span class="time-sub">' + esc(fmtDateTime(a.next)) + '</span></div>' : '<span class="account-ref-muted">—</span>';
+    var ranked = a.rank != null && a.rank > 0;
     return '<tr class="' + (selected ? 'row-selected' : '') + '" data-row-key="' + esc(a.key) + '">' +
       '<td class="col-check"><input type="checkbox" data-account-check="' + esc(a.key) + '"' + (selected ? ' checked' : '') + ' aria-label="' + esc(T('selectAccountAria', { name: a.name })) + '"></td>' +
-      '<td class="col-name"><button class="account-link" type="button" data-action="open-account" data-key="' + esc(a.key) + '" title="' + esc(T('detailsFor', { name: a.name })) + '"><span class="link-name">' + esc(a.name) + '</span>' + icon('chevronRight') + '</button>' +
-      '<span class="cell-sub mono" title="' + esc(a.key) + '">' + esc(a.key.length > 14 ? a.key.slice(0, 12) + '…' : a.key) + '</span></td>' +
-      '<td><span class="plan-text">' + esc(planText(a.plan)) + '</span></td>' +
-      '<td>' + prio + '</td>' +
-      '<td class="quota-cell">' + windowRemainingCell(a.short, shortLow) + '</td>' +
-      '<td>' + windowResetCell(a.short) + '</td>' +
-      '<td class="quota-cell">' + windowRemainingCell(a.long, 10) + '</td>' +
-      '<td>' + windowResetCell(a.long) + '</td>' +
-      '<td><span class="score">' + esc(fmtScore(a.score)) + '</span></td>' +
-      '<td>' + rank + '</td>' +
-      '<td>' + statusBadge(a.status) + '</td>' +
-      '<td><span class="cell-main">' + esc(sourceText(a.source)) + '</span></td>' +
-      '<td>' + upd + '</td>' +
-      '<td>' + nextHtml + '</td>' +
-      '<td class="reason-cell">' + (reason ? '<span class="reason-text" title="' + esc(reason) + '">' + esc(reason) + '</span>' : '<span class="reason-empty">—</span>') + failureSub + '</td>' +
-      '<td><button class="row-action" type="button" data-action="refresh-account" data-key="' + esc(a.key) + '" data-refresh-button aria-label="' + esc(T('refreshOneAria', { name: a.name })) + '" title="' + esc(T('refreshOne')) + '"><span class="btn-spinner" aria-hidden="true"></span>' + icon('refresh') + '</button></td>' +
-      '</tr>';
+      '<td class="col-name"><button class="account-link" type="button" data-action="open-account" data-key="' + esc(a.key) + '" title="' + esc(T('detailsFor', { name: a.name })) + '"><span class="link-name">' + esc(a.name) + '</span>' + icon('chevronRight') + '</button><span class="cell-sub">' + esc(planText(a.plan)) + '</span></td>' +
+      '<td>' + (ranked ? '<span class="rank' + (a.rank === 1 ? ' first' : '') + '">#' + esc(a.rank) + '</span><span class="score">' + esc(fmtScore(a.score)) + '</span>' : '<span class="account-ref-muted">—</span>') + '</td>' +
+      '<td class="quota-cell">' + windowCell(a.short, cfg.protect ? cfg.threshold : 10) + '</td>' +
+      '<td class="quota-cell">' + windowCell(a.long, 10) + '</td>' +
+      '<td class="status-cell">' + statusBadge(a.status) + (reason && reason !== statusText(a.status) ? '<span class="cell-sub"' + (a.failure ? ' data-tip="' + esc(T('factFailure') + ': ' + a.failure) + '"' : '') + '>' + esc(reason) + '</span>' : '') + '</td>' +
+      '<td><span class="prio' + (a.priority != null && a.priority === topPriority ? ' top' : '') + '">' + (a.priority != null ? esc(a.priority) : '—') + '</span></td>' +
+      '<td class="time-cell"><span title="' + esc(fmtFull(a.updated)) + '">' + esc(fmtAgo(a.updated)) + '</span></td>' +
+      '<td><button class="row-action" type="button" data-action="refresh-account" data-key="' + esc(a.key) + '" data-refresh-button aria-label="' + esc(T('refreshOneAria', { name: a.name })) + '" title="' + esc(T('refreshOne')) + '"><span class="btn-spinner" aria-hidden="true"></span>' + icon('refresh') + '</button></td></tr>';
   }
   function renderAccountsTable() {
     var st = state.ui.state;
@@ -2781,17 +3097,12 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     }
     var topPriority = null;
     st.accounts.forEach(function (a) { if (a.priority != null && (topPriority == null || a.priority > topPriority)) topPriority = a.priority; });
-    var labels = T('accountCols');
     var visibleKeys = list.map(function (a) { return a.key; });
     var allSelected = visibleKeys.length > 0 && visibleKeys.every(function (k) { return !!state.ui.accounts.selected[k]; });
     var someSelected = visibleKeys.some(function (k) { return !!state.ui.accounts.selected[k]; });
-    var html = '<div class="table-scroll"><table class="data-table accounts-table"><caption class="sr-only">' + esc(T('accountsTitle')) + '</caption><thead><tr>' +
+    var html = '<div class="table-scroll"><table class="data-table accounts-table"><caption class="sr-only">' + esc(T('navAccounts')) + '</caption><thead><tr>' +
       '<th scope="col" class="col-check"><input type="checkbox" id="accounts-check-all"' + (allSelected ? ' checked' : '') + ' aria-label="' + esc(T('selectAllAria')) + '"></th>';
-    labels.forEach(function (label, i) {
-      var cls = i === 0 ? 'col-name' : '';
-      html += sortThHtml(label, ACCOUNT_COL_KEYS[i], 'accounts-col-' + i, cls);
-    });
-    html += '</tr></thead><tbody>';
+    html += ACCOUNT_COLS.map(sortThHtml).join('') + '<th scope="col"><span class="sr-only">' + esc(T('refreshOne')) + '</span></th></tr></thead><tbody>';
     list.forEach(function (a) { html += accountRowHtml(a, topPriority); });
     html += '</tbody></table></div>';
     root.innerHTML = html;
@@ -2810,14 +3121,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     var sig = state.ui.lang;
     if (sig !== historyControlsSig) {
       historyControlsSig = sig;
-      var modeSel = $('history-mode');
-      if (modeSel) {
-        modeSel.innerHTML = [['all', T('historyModeAll')], ['native', T('modeNative')], ['observe', T('modeObserve')], ['pace', T('modePace')]].map(function (p) {
-          return '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>';
-        }).join('');
-        modeSel.value = state.ui.history.mode;
-        modeSel.setAttribute('aria-label', T('filterModeAria'));
-      }
       var outSel = $('history-outcome');
       if (outSel) {
         outSel.innerHTML = [['all', T('outcomeAll')], ['observe', T('outcomeObserve')], ['pace', T('outcomePace')], ['fallback', T('outcomeFallback')], ['affinity', T('outcomeAffinity')], ['native', T('outcomeNative')]].map(function (p) {
@@ -2827,8 +3130,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
         outSel.setAttribute('aria-label', T('filterOutcomeAria'));
       }
     } else {
-      var ms = $('history-mode');
-      if (ms) ms.value = state.ui.history.mode;
       var os = $('history-outcome');
       if (os) os.value = state.ui.history.outcome;
     }
@@ -2863,10 +3164,8 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   }
   function filterHistory(events) {
     var q = state.ui.history.q.trim().toLowerCase();
-    var mode = state.ui.history.mode;
     var outcome = state.ui.history.outcome;
     return events.filter(function (e) {
-      if (mode !== 'all' && asText(e.mode) !== mode) return false;
       if (outcome === 'observe' && asText(e.mode) !== 'observe') return false;
       if (outcome === 'pace' && asText(e.mode) !== 'pace') return false;
       if (outcome === 'native' && asText(e.mode) !== 'native') return false;
@@ -2879,9 +3178,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       return true;
     }).sort(function (a, b) { return (asNum(b.at) || 0) - (asNum(a.at) || 0); });
   }
-  function historyFilterActive() {
-    return state.ui.history.q.trim() !== '' || state.ui.history.mode !== 'all' || state.ui.history.outcome !== 'all';
-  }
+  function historyFilterActive() { return state.ui.history.q.trim() !== '' || state.ui.history.outcome !== 'all'; }
   function renderHistoryTable() {
     var st = state.ui.state;
     var root = $('history-table-root');
@@ -2900,44 +3197,13 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (countEl) countEl.textContent = T('historyCount', { n: total });
     if (!total) {
       var filtered = historyFilterActive() && st.events.length > 0;
-      root.innerHTML = '<div class="table-empty"><div class="table-empty-icon">' + icon('history') + '</div><strong>' + esc(T('historyEmptyTitle')) + '</strong><p>' + esc(filtered ? T('historyEmptyFilteredText') : T('historyEmptyText')) + '</p>' +
-        (filtered ? '<button class="btn" type="button" data-action="clear-history-filters">' + esc(T('clearHistoryFilters')) + '</button>' : '') + '</div>';
+      root.innerHTML = filtered ? emptyHtml('search', T('historyEmptyTitle'), '', '<button class="btn" type="button" data-action="clear-history-filters">' + esc(T('clearFilters')) + '</button>') : emptyHtml('history', T('recentEmpty'), T('recentEmptyHint'));
       pager.innerHTML = '';
       updateOverflowHint(root);
       restoreFocus(pager, historyFocus);
       return;
     }
-    var resolve = buildRefResolver();
-    var labels = T('historyCols');
-    var html = '<div class="table-scroll"><table class="data-table history-table"><caption class="sr-only">' + esc(T('historyTitle')) + '</caption><thead><tr>' +
-      labels.map(function (l) { return '<th scope="col">' + esc(l) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    slice.forEach(function (e) {
-      var at = asTs(e.at);
-      var rec = asText(e.recommended), act = asText(e.actual);
-      var mode = asText(e.mode);
-      var reason = eventReason(e);
-      var fb = eventFallbackText(e);
-      var diff = mode !== 'native' && differentKnownAccounts(rec, act, resolve);
-      var fallbackCell = fb || (e.fallback === true ? T('fallbackGeneric') : '');
-      var actualHtml = act ? '<div class="actual-line"><span class="account-ref" title="' + esc(act) + '">' + esc(act) + '</span>' +
-        (diff ? '<span class="mismatch" title="' + esc(T('mismatchTip')) + '">' + icon('arrowRight') + esc(T('mismatchKnown')) + '</span>' : '') + '</div>' :
-        '<span class="account-ref-muted">' + esc(T('hostActualMissing')) + '</span>';
-      html += '<tr>' +
-        '<td class="time-cell"><span class="time-main" title="' + esc(fmtFull(at)) + '">' + esc(fmtDateTime(at, true)) + '</span><span class="time-sub">' + esc(fmtAgo(at)) + '</span></td>' +
-        '<td class="model-cell">' + esc(asText(e.model) || '—') + '</td>' +
-        '<td class="num">' + (asNum(e.count) != null ? esc(asNum(e.count)) : '—') + '</td>' +
-        '<td>' + (asNum(e.priority) != null ? '<span class="prio">' + esc(asNum(e.priority)) + '</span>' : '<span class="account-ref-muted">—</span>') + '</td>' +
-        '<td>' + (rec ? '<span class="account-ref recommended" title="' + esc(rec) + '">' + esc(rec) + '</span>' : '<span class="account-ref-muted">—</span>') + '</td>' +
-        '<td class="actual-cell">' + actualHtml + '</td>' +
-        '<td>' + modeBadge(mode) + '</td>' +
-        '<td class="reason-cell">' + (reason ? '<span class="reason-text" title="' + esc(reason) + '">' + esc(reason) + '</span>' : '<span class="account-ref-muted">—</span>') + '</td>' +
-        '<td class="reason-cell">' + (fallbackCell ? '<span class="reason-text" title="' + esc(fallbackCell) + '">' + esc(fallbackCell) + '</span>' : '<span class="account-ref-muted">—</span>') + '</td>' +
-        '<td>' + (e.affinity === true ? '<span class="affinity-yield">' + esc(T('affinityYieldYes')) + '</span>' : '<span class="account-ref-muted">' + esc(T('affinityYieldNo')) + '</span>') + '</td>' +
-        '<td class="num">' + esc(fmtLatency(asNum(e.micros))) + '</td>' +
-        '</tr>';
-    });
-    html += '</tbody></table></div>';
-    root.innerHTML = html;
+    root.innerHTML = eventTableHtml(slice);
     updateOverflowHint(root);
     pager.innerHTML = '<span class="pagination-info">' + esc(T('pageInfo', { from: from, to: to, total: total })) + '</span>' +
       '<div class="pagination-actions"><button class="btn small" type="button" data-action="history-prev"' + (state.ui.history.page <= 1 ? ' disabled' : '') + '>' + icon('chevronLeft') + '<span>' + esc(T('prevPage')) + '</span></button>' +
@@ -2958,67 +3224,58 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
   }
   function fieldLabel(key) { return T('field' + key.charAt(0).toUpperCase() + key.slice(1)); }
   function helpLabel(key) { return T('help' + key.charAt(0).toUpperCase() + key.slice(1)); }
+  function numberInputHtml(f) {
+    var key = esc(f.key);
+    return '<div class="input-wrap"><input id="cfg-' + key + '" type="number" inputmode="decimal" data-config="' + key + '" min="' + esc(f.min) + '" max="' + esc(f.max) + '" step="' + (f.kind === 'int' ? '1' : 'any') + '" aria-label="' + esc(fieldLabel(f.key)) + '" aria-describedby="err-' + key + '"><span class="input-unit">' + esc(unitLabel(f.unit)) + '</span></div>';
+  }
+  function fieldErrorHtml(key) { return '<p class="field-error" id="err-' + esc(key) + '" data-error-for="' + esc(key) + '" aria-live="polite"></p>'; }
   function numberFieldHtml(f) {
-    var key = f.key;
-    var step = f.kind === 'int' ? '1' : '0.1';
-    return '<div class="field" data-field="' + esc(key) + '">' +
-      '<label for="cfg-' + esc(key) + '">' + esc(fieldLabel(key)) + '</label>' +
-      '<div class="input-wrap"><input id="cfg-' + esc(key) + '" type="number" inputmode="decimal" data-config="' + esc(key) + '" min="' + esc(f.min) + '" max="' + esc(f.max) + '" step="' + step + '" aria-describedby="help-' + esc(key) + ' err-' + esc(key) + '"><span class="input-unit">' + esc(unitLabel(f.unit)) + '</span></div>' +
-      '<p class="field-help" id="help-' + esc(key) + '">' + esc(helpLabel(key)) + '</p>' +
-      '<p class="field-error" id="err-' + esc(key) + '" data-error-for="' + esc(key) + '" aria-live="polite"></p>' +
-      '</div>';
+    return '<div class="field" data-field="' + esc(f.key) + '"><div class="field-label"><label for="cfg-' + esc(f.key) + '">' + esc(fieldLabel(f.key)) + '</label>' + tip(helpLabel(f.key)) + '</div>' + numberInputHtml(f) + fieldErrorHtml(f.key) + '</div>';
   }
-  function switchFieldHtml(key, helpKey, labelKey, disabled) {
-    return '<div class="field switch-field' + (disabled ? ' is-disabled' : '') + '" data-field="' + esc(key) + '">' +
-      '<div class="switch-copy"><label class="switch-label" for="cfg-' + esc(key) + '">' + esc(T(labelKey)) + '</label><span class="field-help" id="help-' + esc(key) + '">' + esc(T(helpKey)) + '</span></div>' +
-      '<label class="switch"><input id="cfg-' + esc(key) + '" type="checkbox" data-config="' + esc(key) + '" aria-label="' + esc(T(labelKey)) + '" aria-describedby="help-' + esc(key) + '"><span class="switch-track" aria-hidden="true"></span></label></div>';
+  function switchFieldHtml(key, extra) {
+    return '<div class="setting-row" data-field="' + esc(key) + '"><div class="setting-copy"><label for="cfg-' + esc(key) + '">' + esc(fieldLabel(key)) + '</label><span id="help-' + esc(key) + '">' + esc(helpLabel(key)) + '</span></div>' +
+      '<div class="setting-control">' + (extra || '') + '<label class="switch"><input id="cfg-' + esc(key) + '" type="checkbox" data-config="' + esc(key) + '" aria-label="' + esc(fieldLabel(key)) + '" aria-describedby="help-' + esc(key) + '"><span class="switch-track" aria-hidden="true"></span></label></div></div>';
   }
-  function modeCardHtml(mode, iconName, nameKey, tagKey, descKey) {
-    return '<label class="mode-card" data-mode-card="' + esc(mode) + '">' +
-      '<input type="radio" name="pace-working-mode" value="' + esc(mode) + '" data-config="mode">' +
-      '<span class="mode-top"><span class="mode-icon">' + icon(iconName) + '</span><span class="mode-radio" aria-hidden="true"></span></span>' +
-      '<span class="mode-name">' + esc(T(nameKey)) + '<span>' + esc(T(tagKey)) + '</span></span>' +
-      '<span class="mode-desc">' + esc(T(descKey)) + '</span></label>';
+  function modeCardHtml(mode, iconName, nameKey, descKey, tipKey) {
+    return '<div class="mode-card" data-mode-card="' + esc(mode) + '"><label><input type="radio" name="pace-working-mode" value="' + esc(mode) + '" data-config="mode">' +
+      '<span class="mode-icon">' + icon(iconName) + '</span><span class="mode-copy"><span class="mode-name">' + esc(T(nameKey)) + '</span><span class="mode-desc">' + esc(T(descKey)) + '</span></span></label>' + tip(T(tipKey)) + '</div>';
+  }
+  function settingsSection(id, title, help, body) {
+    return '<section class="card settings-section" aria-labelledby="sec-' + id + '">' + cardHead('sec-' + id, title, help) + '<div class="settings-section-body">' + body + '</div></section>';
+  }
+  function actionRowHtml(title, help, button) {
+    return '<div class="setting-row"><div class="setting-copy inline"><strong>' + esc(title) + '</strong>' + tip(help) + '</div>' + button + '</div>';
   }
   function renderSettingsOnce() {
     var root = $('settings-root');
-    var st = state.ui.state;
-    if (!root || !st) return;
-    if (state.ui.settingsBuiltLang === state.ui.lang) return;
+    if (!root || !state.ui.state || state.ui.settingsBuiltLang === state.ui.lang) return;
     state.ui.settingsBuiltLang = state.ui.lang;
-    var refreshFields = FIELD_DEFS.filter(function (f) { return f.group === 'refresh'; });
-    var scheduleFields = FIELD_DEFS.filter(function (f) { return f.group === 'schedule'; });
-    var recordFields = FIELD_DEFS.filter(function (f) { return f.group === 'records'; });
-    var html = '<div class="settings-form">';
-    // Mode
-    html += '<section class="card settings-section" aria-labelledby="sec-mode-title"><div class="settings-section-head"><div><h2 class="settings-section-title" id="sec-mode-title"><span class="sec-icon">' + icon('playback') + '</span>' + esc(T('secMode')) + '</h2><p class="settings-section-desc">' + esc(T('secModeDesc')) + '</p></div></div>' +
-      '<div class="settings-section-body"><div class="mode-grid" role="radiogroup" aria-label="' + esc(T('secMode')) + '">' +
-      modeCardHtml('native', 'shield', 'modeNative', 'modeNativeTag', 'modeNativeDesc') +
-      modeCardHtml('observe', 'eye', 'modeObserve', 'modeObserveTag', 'modeObserveDesc') +
-      modeCardHtml('pace', 'gauge', 'modePace', 'modePaceTag', 'modePaceDesc') +
-      '</div><p class="mode-hint">' + icon('info') + ' ' + esc(T('modeHint')) + '</p></div></section>';
-    // Refresh
-    html += '<section class="card settings-section" aria-labelledby="sec-refresh-title"><div class="settings-section-head"><div><h2 class="settings-section-title" id="sec-refresh-title"><span class="sec-icon">' + icon('refresh') + '</span>' + esc(T('secRefresh')) + '</h2><p class="settings-section-desc">' + esc(T('secRefreshDesc')) + '</p></div></div>' +
-      '<div class="settings-section-body"><div class="form-grid">' + refreshFields.map(numberFieldHtml).join('') +
-      switchFieldHtml('startupRefresh', 'helpStartupRefresh', 'fieldStartupRefresh', false) + '</div></div></section>';
-    // Schedule
-    html += '<section class="card settings-section" aria-labelledby="sec-schedule-title"><div class="settings-section-head"><div><h2 class="settings-section-title" id="sec-schedule-title"><span class="sec-icon">' + icon('sliders') + '</span>' + esc(T('secSchedule')) + '</h2><p class="settings-section-desc">' + esc(T('secScheduleDesc')) + '</p></div></div>' +
-      '<div class="settings-section-body"><div class="form-grid">' +
-      switchFieldHtml('protect', 'helpProtect', 'fieldProtect', false) + scheduleFields.map(function (f) { return f.key === 'protect' ? '' : numberFieldHtml(f); }).join('') + '</div></div></section>';
-    // Records
-    html += '<section class="card settings-section" aria-labelledby="sec-record-title"><div class="settings-section-head"><div><h2 class="settings-section-title" id="sec-record-title"><span class="sec-icon">' + icon('database') + '</span>' + esc(T('secRecord')) + '</h2><p class="settings-section-desc">' + esc(T('secRecordDesc')) + '</p></div></div>' +
-      '<div class="settings-section-body"><div class="form-grid">' + recordFields.map(numberFieldHtml).join('') + '</div></div></section>';
-    // Actions
-    html += '<section class="card settings-section" aria-labelledby="sec-actions-title"><div class="settings-section-head"><div><h2 class="settings-section-title" id="sec-actions-title"><span class="sec-icon">' + icon('shieldCheck') + '</span>' + esc(T('secActions')) + '</h2><p class="settings-section-desc">' + esc(T('secActionsDesc')) + '</p></div></div>' +
-      '<div class="settings-section-body"><div class="action-list">' +
-      '<div class="action-row"><div class="action-copy"><strong>' + esc(T('restoreTitle')) + '</strong><p>' + esc(T('restoreText')) + '</p></div><button class="btn secondary" type="button" data-action="restore-native" data-restore-button><span class="btn-spinner" aria-hidden="true"></span><span class="btn-icon">' + icon('shield') + '</span><span>' + esc(T('restoreButton')) + '</span></button></div>' +
-      '<div class="action-row"><div class="action-copy"><strong>' + esc(T('clearTitle')) + '</strong><p>' + esc(T('clearText')) + '</p></div><button class="btn danger" type="button" data-action="clear-history" data-clear-button><span class="btn-spinner" aria-hidden="true"></span><span class="btn-icon">' + icon('trash') + '</span><span>' + esc(T('clearButton')) + '</span></button></div>' +
-      '</div></div></section>';
-    // Savebar
-    html += '<div class="savebar" role="group" aria-label="' + esc(T('save')) + '"><div id="save-state" class="save-state"><span class="save-dot" aria-hidden="true"></span><span id="save-text" role="status" aria-live="polite"></span></div>' +
+    var fields = function (group) {
+      return FIELD_DEFS.filter(function (f) { return f.group === group && f.kind !== 'bool' && f.key !== 'threshold'; }).map(numberFieldHtml).join('');
+    };
+    var group = function (title, name) { return '<h3>' + esc(title) + '</h3><div class="form-grid">' + fields(name) + '</div>'; };
+    var html = '<div class="settings-form">' +
+      settingsSection('mode', T('secMode'), '', '<div class="mode-grid" role="radiogroup" aria-labelledby="sec-mode">' +
+        modeCardHtml('observe', 'eye', 'modeObserve', 'modeObserveDesc', 'tipObserve') +
+        modeCardHtml('pace', 'gauge', 'modePace', 'modePaceDesc', 'tipPace') +
+        modeCardHtml('native', 'shield', 'modeNative', 'modeNativeDesc', 'tipNative') + '</div>') +
+      settingsSection('quota', T('secQuota'), '',
+        '<div class="setting-row"><div class="setting-copy inline"><strong id="freq-label">' + esc(T('frequency')) + '</strong>' + tip(T('tipFrequency')) + '</div>' +
+        '<div class="segmented" role="radiogroup" aria-labelledby="freq-label">' + ['eco', 'balanced', 'fast', 'custom'].map(function (name) {
+          return '<label><input type="radio" name="pace-frequency" value="' + name + '" data-frequency><span>' + esc(T({ eco: 'freqEco', balanced: 'freqBalanced', fast: 'freqFast', custom: 'freqCustom' }[name])) + '</span></label>';
+        }).join('') + '</div></div>' +
+        switchFieldHtml('protect', '<div class="inline-number"><span>' + esc(T('fieldThreshold')) + '</span>' + numberInputHtml(FIELD_BY_KEY.threshold) + '</div>') + fieldErrorHtml('threshold') +
+        switchFieldHtml('startupRefresh')) +
+      '<details class="card settings-section advanced" id="settings-advanced"><summary><span class="card-title">' + esc(T('advanced')) + '</span>' + icon('chevronDown') + '</summary><div class="settings-section-body">' +
+        group(T('secRefresh'), 'refresh') + group(T('secSchedule'), 'schedule') + group(T('secRecord'), 'records') +
+        actionRowHtml(T('clearTitle'), T('clearText'), '<button class="btn danger" type="button" data-action="clear-history" data-clear-button><span class="btn-spinner" aria-hidden="true"></span><span>' + esc(T('clearButton')) + '</span></button>') + '</div></details>' +
+      settingsSection('scenario', T('secScenario'), T('tipScenario'), '<ul class="scenario-list">' + SCENARIOS.map(function (item, i) {
+        return '<li><div><strong>' + esc(T('scene' + item.key)) + '</strong><span>' + esc(T('scene' + item.key + 'Do')) + '</span></div>' +
+          (item.patch ? '<button type="button" class="btn small" data-action="apply-scenario" data-key="' + i + '">' + esc(T('apply')) + '</button>' : tip(T('tipRole'))) + '</li>';
+      }).join('') + '</ul>') +
+      '<div class="savebar" id="savebar" role="group" aria-label="' + esc(T('save')) + '"><div id="save-state" class="save-state"><span class="save-dot" aria-hidden="true"></span><span id="save-text" role="status" aria-live="polite"></span></div>' +
       '<div class="save-actions"><button class="btn" type="button" data-action="discard-settings" data-discard-button>' + esc(T('discard')) + '</button>' +
-      '<button class="btn primary" type="button" data-action="save-settings" data-save-button><span class="btn-spinner" aria-hidden="true"></span><span id="save-label">' + esc(T('save')) + '</span></button></div></div>';
-    html += '</div>';
+      '<button class="btn primary" type="button" data-action="save-settings" data-save-button><span class="btn-spinner" aria-hidden="true"></span><span id="save-label">' + esc(T('save')) + '</span></button></div></div></div>';
     root.innerHTML = html;
     syncSettingsInputs();
   }
@@ -3050,9 +3307,16 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (thresholdInput) {
       var protectOff = !draft.protect;
       thresholdInput.disabled = protectOff;
-      var field = thresholdInput.closest('.field');
+      var field = thresholdInput.closest('.inline-number');
       if (field) field.classList.toggle('is-disabled', protectOff);
     }
+    var frequency = currentFrequency(draft);
+    root.querySelectorAll('[data-frequency]').forEach(function (input) { input.checked = input.value === frequency; });
+    root.querySelectorAll('[data-action="apply-scenario"]').forEach(function (button) {
+      var active = matchesPatch(draft, SCENARIOS[Number(button.getAttribute('data-key'))].patch);
+      button.disabled = active;
+      button.textContent = active ? T('applied') : T('apply');
+    });
     var errors = validateDraft();
     FIELD_DEFS.forEach(function (f) {
       if (f.kind === 'bool') return;
@@ -3076,11 +3340,13 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     state.ui.settingsDirty = dirty;
     var errs = errors || validateDraft();
     var invalid = Object.keys(errs).length > 0;
-    var busy = state.ui.saving || state.ui.restoring;
+    if (invalid && Object.keys(errs).some(function (k) { return k !== 'threshold'; })) $('settings-advanced').open = true;
+    var busy = state.ui.saving;
+    $('savebar').hidden = !dirty && !busy;
     var saveState = $('save-state');
     var saveText = $('save-text');
     if (saveText) {
-      if (state.ui.saving || state.ui.restoring) saveText.textContent = T('savingSummary');
+      if (state.ui.saving) saveText.textContent = T('savingSummary');
       else if (invalid) saveText.textContent = T('invalidSummary');
       else if (dirty) saveText.textContent = T('unsaved');
       else saveText.textContent = T('allSaved');
@@ -3098,11 +3364,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     }
     var discardBtn = root.querySelector('[data-discard-button]');
     if (discardBtn) discardBtn.disabled = !dirty || busy || state.ui.clearing;
-    var restoreBtn = root.querySelector('[data-restore-button]');
-    if (restoreBtn) {
-      restoreBtn.disabled = busy || state.ui.clearing;
-      restoreBtn.classList.toggle('is-busy', state.ui.restoring);
-    }
     var clearBtn = root.querySelector('[data-clear-button]');
     if (clearBtn) {
       clearBtn.disabled = state.ui.clearing || busy;
@@ -3115,6 +3376,11 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     else refreshSettingsControls();
   }
   function onSettingsInput(target) {
+    if (target && target.matches('[data-frequency]')) {
+      if (target.value === 'custom') $('settings-advanced').open = true;
+      else fillDraft(FREQUENCIES[target.value]);
+      return;
+    }
     if (!target || !target.matches || !target.matches('[data-config]')) return;
     var key = target.getAttribute('data-config');
     if (key === 'mode') {
@@ -3185,7 +3451,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     var cfg = state.ui.state.config;
     var label = kind === 'short' ? T('windowShortLabel') : T('windowLongLabel');
     if (!win) {
-      return '<div class="window-card"><div class="window-head"><span>' + esc(label) + '</span></div><div class="window-big unavailable">' + esc(T('noData')) + '</div><div class="window-empty-note">' + esc(T('windowUnknownNote')) + '</div></div>';
+      return '<div class="window-card"><div class="window-head"><span>' + esc(label) + '</span>' + tip(T('windowUnknownNote')) + '</div><div class="window-big unavailable">' + esc(T('noData')) + '</div></div>';
     }
     var low = kind === 'short' ? (cfg.protect ? cfg.threshold : 10) : 10;
     var pct = win.remaining;
@@ -3197,34 +3463,20 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     } else {
       var diff = ts - nowSec();
       var main = diff > 0 ? T('windowResetsIn', { duration: fmtDuration(diff) }) : T('windowEnded');
-      resetBlock = '<div class="window-reset"><span' + (diff <= 0 ? ' class="affinity-yield"' : '') + '>' + esc(main) + '</span><small>' + esc(T('windowResetAtLabel') + ' · ' + fmtDateTime(ts, true)) + '</small></div>';
+      resetBlock = '<div class="window-reset"><span' + (diff <= 0 ? ' class="affinity-yield"' : '') + '>' + esc(main) + '</span><small>' + esc(fmtDateTime(ts)) + '</small></div>';
     }
-    var note = pct == null ? '<div class="window-empty-note">' + esc(T('windowUnknownNote')) + '</div>' : '';
     return '<div class="window-card"><div class="window-head"><span>' + esc(label) + '</span></div>' + big +
-      (pct != null ? meter(pct, toneFor(pct, low, 30), fmtPct(pct)) : '') + note + resetBlock + '</div>';
+      (pct != null ? meter(pct, toneFor(pct, low, 30), fmtPct(pct)) : '') + resetBlock + '</div>';
   }
   function drawerPaceHtml(a) {
-    var cfg = state.ui.state.config;
-    var w = a.long;
-    var rem = w ? w.remaining : null;
-    var ts = windowResetAt(w);
-    if (rem == null || ts == null) {
-      return '<p>' + esc(T('drawerScoreUnavailable')) + '</p><p>' + esc(T('drawerFormulaNote')) + '</p>';
-    }
-    var sec = ts - nowSec();
-    if (sec <= 0) {
-      return '<p>' + esc(T('drawerFormulaResetDue')) + '</p>';
-    }
-    var hours = sec / 3600;
-    var denom = Math.max(hours, cfg.minimumHours);
-    var base = denom > 0 ? rem / denom : null;
-    var formula = T('drawerBaseFormula', { remaining: fmtScore(rem), hours: fmtScore(hours), min: fmtScore(cfg.minimumHours), base: fmtScore(base) });
-    var compare = '';
-    if (a.score != null && base != null) {
-      var tol = Math.max(0.02, Math.abs(base) * 0.01);
-      compare = Math.abs(a.score - base) <= tol ? T('drawerScoreMatches') : T('drawerScoreDiff', { score: fmtScore(a.score) });
-    }
-    return '<span class="formula">' + esc(formula) + '</span><p>' + esc(compare) + ' ' + esc(T('drawerFormulaNote')) + '</p>';
+    var min = state.ui.state.config.minimumHours, w = a.long;
+    var rem = w ? w.remaining : null, ts = windowResetAt(w);
+    if (rem == null || ts == null) return '<p>' + esc(T('drawerScoreUnavailable')) + '</p>';
+    var hours = (ts - nowSec()) / 3600;
+    if (hours <= 0) return '<p>' + esc(T('resetDue')) + '</p>';
+    var base = rem / Math.max(hours, min);
+    var adjusted = a.score != null && Math.abs(a.score - base) > Math.max(0.02, Math.abs(base) * 0.01);
+    return '<strong class="score-big">' + esc(fmtScore(a.score != null ? a.score : base)) + '</strong><span class="formula">' + esc(T('drawerBaseFormula', { remaining: fmtScore(rem), hours: fmtScore(Math.max(hours, min)) })) + '</span>' + (adjusted ? tip(T('drawerScoreDiff')) : '');
   }
   function drawerHistoryLegend(points) {
     var hasShort = points.some(function (p) { return p.short != null; });
@@ -3258,7 +3510,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     var points = h.points || [];
     var hasAny = points.some(function (p) { return p.short != null || p.long != null; });
     if (!points.length || !hasAny) {
-      box.innerHTML = '<div class="drawer-chart-empty">' + icon('trend') + '<strong>' + esc(T('drawerHistoryEmpty')) + '</strong><span>' + esc(T('drawerHistoryEmptyHint')) + '</span></div>';
+      box.innerHTML = '<div class="drawer-chart-empty">' + icon('trend') + '<span>' + esc(T('drawerHistoryEmpty')) + '</span></div>';
       if (legendEl) legendEl.innerHTML = '';
       return;
     }
@@ -3282,56 +3534,36 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       focusHistory = active.closest && active.closest('#drawer-history-chart') !== null;
     }
     var a = currentDrawerAccount();
-    var eyebrow = $('drawer-eyebrow'), title = $('drawer-title'), subtitle = $('drawer-subtitle');
+    var title = $('drawer-title'), subtitle = $('drawer-subtitle');
     var refreshBtn = $('drawer-refresh'), refreshLabel = $('drawer-refresh-label');
     if (refreshLabel) refreshLabel.textContent = T('refreshDrawer');
-    eyebrow.textContent = T('drawerDetailsEyebrow');
     if (!a) {
       title.textContent = T('drawerMissingTitle');
       subtitle.innerHTML = '';
-      body.innerHTML = '<div class="table-empty"><div class="table-empty-icon">' + icon('accounts') + '</div><strong>' + esc(T('drawerMissingTitle')) + '</strong><p>' + esc(T('drawerMissingText')) + '</p></div>';
+      body.innerHTML = '<div class="table-empty"><div class="table-empty-icon">' + icon('accounts') + '</div><strong>' + esc(T('drawerMissingTitle')) + '</strong></div>';
       if (refreshBtn) refreshBtn.disabled = true;
       return;
     }
     title.textContent = a.name;
     subtitle.innerHTML = '<span class="plan-text">' + esc(planText(a.plan)) + '</span>' + statusBadge(a.status);
     if (refreshBtn) refreshBtn.disabled = state.ui.refreshing;
-    var cfg = state.ui.state.config;
     var reason = reasonText(a.reason, false);
-    var html = '';
-    // Quota windows
-    html += '<section class="drawer-section" aria-label="' + esc(T('windowShortLabel') + ' / ' + T('windowLongLabel')) + '"><div class="drawer-section-title"><span>' + esc(T('windowShortLabel') + ' · ' + T('windowLongLabel')) + '</span></div><div class="window-grid">' +
-      windowCardHtml(a.short, 'short') + windowCardHtml(a.long, 'long') + '</div></section>';
-    // Why
-    html += '<section class="drawer-section"><div class="drawer-section-title"><span>' + esc(T('drawerWhy')) + '</span><span>' + esc(T('drawerWhyHint')) + '</span></div>' +
-      '<div class="drawer-callout">' + icon('info') + '<div><strong>' + esc(reason || T('noneRecorded')) + '</strong>' +
-      (a.failure ? '<span>' + esc(T('factFailure') + ': ' + a.failure) + '</span>' : '') + '</div></div></section>';
-    // Pace formula
-    html += '<section class="drawer-section"><div class="drawer-section-title"><span>' + esc(T('drawerPaceTitle')) + '</span><span>' + esc(T('drawerPaceHint')) + '</span></div><div class="drawer-formula">' + drawerPaceHtml(a) + '</div></section>';
-    // Facts
-    var updHtml = a.updated != null ? '<span title="' + esc(fmtFull(a.updated)) + '">' + esc(fmtDateTime(a.updated) + ' · ' + fmtAgo(a.updated)) + '</span>' : '—';
-    var nextObj = fmtNext(a.next);
-    var nextHtml = a.next != null ? '<span title="' + esc(nextObj.title) + '">' + esc(fmtDateTime(a.next) + ' · ' + nextObj.text) + '</span>' : '—';
-    var prioHtml = a.priority != null ? '<span class="prio">' + esc(a.priority) + '</span>' : '—';
-    var rankHtml = (a.rank != null && a.rank > 0) ? '<span class="rank' + (a.rank === 1 ? ' first' : '') + '">#' + esc(fmtScore(a.rank)) + '</span>' : '—';
-    var scoreHtml = '<span class="score">' + esc(fmtScore(a.score)) + '</span>';
-    html += '<section class="drawer-section"><div class="drawer-section-title"><span>' + esc(T('drawerDetailsEyebrow')) + '</span></div><dl class="facts">' +
-      '<div class="fact"><dt>' + esc(T('factPriority')) + '</dt><dd>' + prioHtml + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factRank')) + '</dt><dd>' + rankHtml + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factScore')) + '</dt><dd>' + scoreHtml + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factStatus')) + '</dt><dd>' + statusBadge(a.status) + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factSource')) + '</dt><dd>' + esc(sourceText(a.source)) + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factConfidence')) + '</dt><dd>' + esc(confidenceText(a.confidence)) + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factUpdated')) + '</dt><dd>' + updHtml + '</dd></div>' +
-      '<div class="fact"><dt>' + esc(T('factNextRefresh')) + '</dt><dd>' + nextHtml + '</dd></div>' +
-      '<div class="fact wide"><dt>' + esc(T('factSelected')) + '</dt><dd>' + (a.selected != null ? esc(T('selectedCount', { n: a.selected })) : '—') + '</dd></div>' +
-      '<div class="fact wide"><dt>' + esc(T('factFailure')) + '</dt><dd class="' + (a.failure ? 'failure' : '') + '">' + esc(a.failure || T('noneRecorded')) + '</dd></div>' +
-      '<div class="fact wide"><dt>' + esc(T('factKey')) + '</dt><dd class="mono">' + esc(a.key) + '</dd></div>' +
-      '</dl></section>';
-    // History
-    html += '<section class="drawer-section"><div class="drawer-section-title"><span>' + esc(T('drawerHistoryTitle')) + '</span><span>' + esc(T('drawerHistoryDesc')) + '</span></div>' +
-      '<div id="drawer-history-legend"></div><div id="drawer-history-chart" class="drawer-chart-box"><div class="drawer-chart-empty"><span class="spinner" aria-hidden="true"></span><span>' + esc(T('boot')) + '</span></div></div></section>';
-    html += '<p class="drawer-footnote">' + esc(T('drawerFootnote')) + '</p>';
+    var moreOpen = !!body.querySelector('.drawer-more[open]') && body.getAttribute('data-key') === a.key;
+    body.setAttribute('data-key', a.key);
+    var next = fmtNext(a.next);
+    var section = function (title, help, content) { return '<section class="drawer-section"><div class="drawer-section-title"><span>' + esc(title) + '</span>' + (help ? tip(help) : '') + '</div>' + content + '</section>'; };
+    var fact = function (label, value, help) { return '<div class="fact"><dt>' + esc(label) + (help ? tip(help) : '') + '</dt><dd>' + value + '</dd></div>'; };
+    var html = '<div class="window-grid">' + windowCardHtml(a.short, 'short') + windowCardHtml(a.long, 'long') + '</div>' +
+      '<div class="drawer-callout">' + icon('info') + '<div><strong>' + esc(reason || T('noneRecorded')) + '</strong>' + (a.failure ? '<span>' + esc(T('factFailure') + ': ' + a.failure) + '</span>' : '') + '</div></div>' +
+      section(T('colRank'), T('tipRank', { min: state.ui.state.config.minimumHours }), '<div class="drawer-formula">' + (a.rank > 0 ? '<span class="rank' + (a.rank === 1 ? ' first' : '') + '">#' + esc(a.rank) + '</span>' : '') + drawerPaceHtml(a) + '</div>') +
+      section(T('drawerHistoryTitle'), '', '<div id="drawer-history-legend"></div><div id="drawer-history-chart" class="drawer-chart-box"></div>') +
+      '<details class="drawer-more"' + (moreOpen ? ' open' : '') + '><summary>' + esc(T('moreInfo')) + icon('chevronDown') + '</summary><dl class="facts">' +
+      fact(T('colPriority'), a.priority != null ? esc(a.priority) : '—', T('tipPriority')) +
+      fact(T('factSelected'), a.selected != null ? esc(T('selectedCount', { n: a.selected })) : '—') +
+      fact(T('factUpdated'), esc(fmtAgo(a.updated)) + (a.source ? ' · ' + esc(sourceText(a.source)) : '')) +
+      fact(T('factNextRefresh'), '<span title="' + esc(next.title) + '">' + esc(next.text) + '</span>') +
+      fact(T('factConfidence'), esc(confidenceText(a.confidence)), T('tipConfidence')) +
+      fact(T('factKey'), '<span class="mono">' + esc(a.key) + '</span>') + '</dl></details>';
     body.innerHTML = html;
     renderDrawerHistory();
     if (focusAction) {
@@ -3379,11 +3611,17 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     if (active.id) return { id: active.id };
     if (active.hasAttribute('data-sort-key')) return { sort: active.getAttribute('data-sort-key') };
     if (active.hasAttribute('data-account-check')) return { check: active.getAttribute('data-account-check') };
+    if (active.hasAttribute('data-tip')) return { tip: active.getAttribute('data-tip') };
     if (active.hasAttribute('data-action')) return { action: active.getAttribute('data-action'), key: active.getAttribute('data-key') || '' };
     return null;
   }
   function restoreFocus(root, spec) {
     if (!root || !spec) return;
+    if (spec.tip) {
+      var same = Array.prototype.find.call(root.querySelectorAll('[data-tip]'), function (el) { return el.getAttribute('data-tip') === spec.tip; });
+      if (same) same.focus({ preventScroll: true });
+      return;
+    }
     var sel = '';
     try {
       if (spec.id) sel = '#' + (window.CSS && CSS.escape ? CSS.escape(spec.id) : spec.id);
@@ -3413,6 +3651,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       return true;
     }
     if (action === 'retry-load' || action === 'reload-state') { loadState({ userInitiated: true }); return true; }
+    if (action === 'go-settings') { setPage('settings'); return true; }
     if (action === 'go-history') { setPage('history'); return true; }
     if (action === 'open-account') { openDrawer(el.getAttribute('data-key')); return true; }
     if (action === 'close-drawer') { closeDrawer(); return true; }
@@ -3434,7 +3673,7 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       return true;
     }
     if (action === 'clear-history-filters') {
-      state.ui.history.q = ''; state.ui.history.mode = 'all'; state.ui.history.outcome = 'all'; state.ui.history.page = 1;
+      state.ui.history.q = ''; state.ui.history.outcome = 'all'; state.ui.history.page = 1;
       historyControlsSig = '';
       updateHistoryControls();
       renderHistoryTable();
@@ -3449,7 +3688,11 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       return true;
     }
     if (action === 'save-settings') { saveSettings(); return true; }
-    if (action === 'restore-native') { restoreNative(); return true; }
+    if (action === 'apply-scenario') {
+      fillDraft(SCENARIOS[Number(el.getAttribute('data-key'))].patch);
+      toast(T('scenarioFilled'), 'info');
+      return true;
+    }
     if (action === 'clear-history') { clearHistory(); return true; }
     return false;
   }
@@ -3524,9 +3767,6 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
     });
     $('history-search').addEventListener('input', function (e) {
       state.ui.history.q = e.target.value; state.ui.history.page = 1; renderHistoryTable();
-    });
-    $('history-mode').addEventListener('change', function (e) {
-      state.ui.history.mode = e.target.value; state.ui.history.page = 1; renderHistoryTable();
     });
     $('history-outcome').addEventListener('change', function (e) {
       state.ui.history.outcome = e.target.value; state.ui.history.page = 1; renderHistoryTable();
@@ -3604,12 +3844,13 @@ th[aria-sort="ascending"] .sort-both, th[aria-sort="descending"] .sort-both { di
       window.addEventListener('resize', mirrorHost);
     }
     bindEvents();
+    bindTips();
     applyLanguage(resolveLanguage());
     applyTheme(resolveTheme());
     loadState();
     setInterval(function () {
       if (document.hidden) return;
-      if (state.ui.saving || state.ui.restoring || state.ui.clearing || state.ui.refreshing) return;
+      if (state.ui.saving || state.ui.clearing || state.ui.refreshing) return;
       if (!state.ui.state) return; // fatal view retries are user initiated
       loadState({ quiet: true });
     }, POLL_MS);

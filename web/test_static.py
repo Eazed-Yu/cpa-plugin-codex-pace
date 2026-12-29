@@ -42,7 +42,7 @@ zh = set(re.findall(key_pattern, zh_block)) | set(re.findall(r"([A-Za-z0-9_]+)\s
 en = set(re.findall(key_pattern, en_block)) | set(re.findall(r"([A-Za-z0-9_]+)\s*:\s*\[", en_block))
 if zh != en:
     fail(f"translation keys differ: zh-only={sorted(zh - en)} en-only={sorted(en - zh)}")
-used = set(re.findall(r"\bT\('([A-Za-z0-9_]+)'", APP)) - {"field", "help"}
+used = set(re.findall(r"\bT\('([A-Za-z0-9_]+)'", APP)) - {"field", "help", "scene"}
 missing = sorted(used - zh)
 if missing:
     fail(f"missing translation keys: {missing}")

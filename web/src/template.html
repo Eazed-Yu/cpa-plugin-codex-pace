@@ -17,7 +17,6 @@
         <h1 id="brand-title">Codex 额度调度</h1>
         <div class="summary-line">
           <span id="live-state" class="live-state" hidden><span class="live-dot" aria-hidden="true"></span><span id="live-state-text"></span></span>
-          <span id="brand-sub"></span>
         </div>
       </div>
       <nav id="tabs" class="tabs" role="tablist" aria-label="Codex Pace" hidden>
@@ -57,7 +56,6 @@
         <section id="page-overview" class="page" role="tabpanel" aria-labelledby="tab-overview"></section>
 
         <section id="page-accounts" class="page" role="tabpanel" aria-labelledby="tab-accounts" hidden>
-          <div id="accounts-notice" class="notice-stack" hidden></div>
           <div class="card table-card">
             <div class="table-toolbar" role="search">
               <label class="search-box" for="accounts-search">
@@ -72,7 +70,6 @@
                 <select id="accounts-tier" aria-label="按优先级筛选"></select>
                 <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
               </div>
-              <span class="toolbar-hint" id="accounts-hint"></span>
               <div class="toolbar-actions">
                 <span id="accounts-count" class="result-count"></span>
                 <button id="btn-refresh-selected" class="btn secondary" type="button" data-refresh-button data-action="refresh-selected" hidden>
@@ -97,10 +94,6 @@
                 <input id="history-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型、账号或原因" aria-label="搜索调度历史">
               </label>
               <div class="select-box">
-                <select id="history-mode" aria-label="按调度模式筛选"></select>
-                <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
-              </div>
-              <div class="select-box">
                 <select id="history-outcome" aria-label="按调度结果筛选"></select>
                 <span class="select-chevron" data-icon="chevronDown" aria-hidden="true"></span>
               </div>
@@ -115,7 +108,7 @@
         </section>
 
         <section id="page-settings" class="page" role="tabpanel" aria-labelledby="tab-settings" hidden>
-          <div id="settings-context" class="runtime-context"></div>
+          <div id="settings-context" class="notice-stack"></div>
           <div id="settings-root"></div>
         </section>
       </div>
@@ -127,7 +120,6 @@
     <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
       <header class="drawer-head">
         <div class="drawer-head-text">
-          <span id="drawer-eyebrow" class="drawer-eyebrow"></span>
           <h2 id="drawer-title"></h2>
           <p id="drawer-subtitle" class="drawer-subtitle"></p>
         </div>
@@ -155,6 +147,7 @@
     </div>
   </dialog>
 
+  <div id="tooltip" class="tooltip" role="tooltip" popover="manual"></div>
   <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
   <script>/*__APP__*/</script>
 </body>
