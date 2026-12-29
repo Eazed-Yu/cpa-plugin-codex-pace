@@ -33,6 +33,6 @@ The plugin never writes auth files, registers a separate session store, changes 
 
 ## Development
 
-Go 1.26.10, CGO, GCC, Make, Python 3.11+, OpenSSL, and an arm64 cross compiler for releases (plus Node.js / npm when editing `web/src`). `make web` rebuilds the single-file `web/dist/index.html` embedded by Go. Run `make test-race vet`, `make bench`, `make integration` and `make release`. The integration target builds the pinned, unmodified official host unless `CPA_BIN` is supplied, then uses synthetic accounts and loopback TLS fixtures. Output: `dist/cpa-codex-pace_0.1.2_linux_{amd64,arm64}.zip` and `dist/checksums.txt`. See [configuration](docs/configuration.md), [UI details](docs/ui.md) and [release instructions](docs/release.md).
+Go 1.26.10, CGO, GCC, Make, Python 3.11+, OpenSSL, and an arm64 cross compiler for releases (plus Node.js / npm when editing `web/src`). `make web` rebuilds the single-file `web/dist/index.html` embedded by Go. Run `make test-race vet`, `make bench`, `make integration` and `make release`. The integration target builds the pinned, unmodified official host unless `CPA_BIN` is supplied, then uses synthetic accounts and loopback TLS fixtures. Output: `dist/cpa-codex-pace_0.1.3_linux_{amd64,arm64}.zip` and `dist/checksums.txt`. See [configuration](docs/configuration.md), [UI details](docs/ui.md) and [release instructions](docs/release.md).
 
 MIT for this project; third-party components retain their [own notices](third_party/licenses.md).
