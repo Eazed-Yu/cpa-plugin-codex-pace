@@ -1151,7 +1151,8 @@ def rebind_matrix(root,proxy,mock):
 
 def pinned_callback_suite(root,proxy,mock):
     # This separate, test-only native plugin knows only CPA's public callbacks.
-    subprocess.run(["go","build","-buildmode=c-shared","-o",str(root/"pace-test-probe.so"),"./integration/probe"],
+    subprocess.run(["go", "build", "-buildvcs=false", "-buildmode=c-shared", "-o",
+                    str(root / "pace-test-probe.so"), "./integration/probe"],
                    cwd=ROOT,check=True,env=dict(os.environ,CGO_ENABLED="1"))
     accounts={k+".json":{"email":k+"@example.test","account_id":"acc-"+k,"priority":p}
               for k,p in [("a",100),("b",100),("c",-100)]}

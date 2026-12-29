@@ -24,6 +24,6 @@
 
 ## 尚未验证
 
-- 真实 Codex 订阅、将来可能变化的上游接口、长期生产流量、真实 Sentinel、远程 Home、不同 CPA 版本、跨域 CPAMC 和物理 ARM 机器未验证。没有线上发布或 Store 注册。GitHub Actions 工作流已写入，未在远端运行。
+- 真实 Codex 订阅、将来可能变化的上游接口、长期生产流量、真实 Sentinel、远程 Home、不同 CPA 版本、跨域 CPAMC 和物理 ARM 机器未验证。以上是本地验收结果；远端构建以 [GitHub Actions](https://github.com/Eazed-Yu/cpa-plugin-codex-pace/actions) 为准，发布状态见 [Releases](https://github.com/Eazed-Yu/cpa-plugin-codex-pace/releases)。尚未上架官方 Store。
 - 真实 WebSocket 连接/重放、流式故障后的所有路径、跨模型的 `session-affinity-rebind-on-models`、500 与 429 策略差异、TTL 长时间自然过期没有逐项执行；此类请求不使用自建绑定，普通角色不接管有亲和或续接标记的请求。Advisor 只响应原生选择器邀请。
 - UI 指示反映最近一次可识别的调用，不是全局配置实时镜像。账号文件热替换与名册读取存在时间差。后台数据可能延迟，SQLite 异常时让行。`native` 是插件不干预，不保证恢复未加载插件时的 manager fast path，宿主禁用插件才能对此做严格对照。
