@@ -45,10 +45,10 @@
 
 ## 开发、验证与发布
 
-需要 Go 1.26.10、CGO、GCC、Make、Python 3.11+、OpenSSL；交叉构建还需 `gcc-aarch64-linux-gnu libc6-dev-arm64-cross`。已提交内嵌资源，不需要 npm 或 CDN。
+需要 Go 1.26.10、CGO、GCC、Make、Python 3.11+、OpenSSL；交叉构建还需 `gcc-aarch64-linux-gnu libc6-dev-arm64-cross`；修改前端时需 Node.js / npm。已提交单文件内嵌产物 `web/dist/index.html`，Go 编译不需要 npm 或 CDN。
 
 ```sh
-make web              # 修改 web/src 后生成 web/index.html
+make web              # 修改 web/src 后重新打包 web/dist/index.html
 make test-race vet
 make bench
 make integration      # 下载并构建固定 commit 或使用已有 CPA_BIN

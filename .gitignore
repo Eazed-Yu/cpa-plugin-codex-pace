@@ -6,6 +6,7 @@
 /plugins/
 /config.yaml
 /node_modules/
+/web/node_modules/
 .env
 *.db
 *.db-*

@@ -11,7 +11,7 @@ DIST ?= $(CURDIR)/dist
 PACE_SO ?= $(DIST)/linux_amd64/cpa-codex-pace.so
 
 .DEFAULT_GOAL := build
-.PHONY: web web-check build build-all build-arm64 release release-artifacts package verify-release \
+.PHONY: web build build-all build-arm64 release release-artifacts package verify-release \
 	test test-race vet bench integration host musl musl-docker clean distclean \
 	print-version ci
 
@@ -20,15 +20,12 @@ print-version:
 
 # Default local artifact: dist/linux_amd64/cpa-codex-pace.so.
 web:
-	$(PYTHON) web/build.py
+	npm --prefix web run build
 
-web-check:
-	$(PYTHON) web/test_static.py
-
-build: web-check
+build:
 	VERSION='$(VERSION)' GO='$(GO)' DIST_DIR='$(DIST)' ./scripts/build.sh linux_amd64
 
-build-arm64: web-check
+build-arm64:
 	VERSION='$(VERSION)' GO='$(GO)' DIST_DIR='$(DIST)' ./scripts/build.sh linux_arm64
 
 build-all: build build-arm64

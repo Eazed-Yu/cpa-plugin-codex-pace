@@ -16,19 +16,6 @@
 
 公开资源只有页面和 `licenses.txt`，不返回账号或配置。所有数据写读都经过同源 CPA Management API，页面 CSP 限制 `connect-src` 和 `frame-ancestors` 为自身来源。CPAMC 若勾选记住密码，按当前官方管理文档读取同源 `cli-proxy-auth`；未保存时可为当前页临时输入管理密码，离开页面失效。插件不另存密码。只安装信任的插件，管理站点对外应使用 HTTPS。跨域独立托管面板不属于验证范围。
 
-## 复现
+## 构建
 
-`web/src/{template.html,style.css,app.js}` 是源文件。修改后运行 `make web web-check`。`web/test_static.py` 检查两种语言、接口、字段、合并结果和外部资源，Node 存在时还检查语法。
-
-```sh
-make host build
-work=$(mktemp -d)
-curl -fLsS https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/v1.29.9/management.html -o "$work/management.html"
-echo "63930daf9177d0796772922d5192db6db75cada7b6415b529a4a21c0fb5e675a  $work/management.html" | sha256sum -c -
-npm install --prefix "$work" playwright@1.63.0
-"$work/node_modules/.bin/playwright" install chromium
-NODE_PATH="$work/node_modules" CPAMC_HTML="$work/management.html" PACE_PANEL_ONLY=1 \
-  PACE_SCREENSHOTS="$work" python3 integration/host.py
-```
-
-浏览器仅将 `/management.html` 映射到未修改的官方文件，其余页面、插件资源和数据由真实 CPA 提供，浏览器禁止外部请求。脚本实际登录、从侧栏进入，检查三个主题与宿主背景一致、搜索及抽屉、历史表、设置保存与窄屏不产生页面级横向滚动。`CHROME_PATH` 可指定浏览器。去掉 `PACE_PANEL_ONLY` 会继续全部宿主用例。浏览器测试不在日常 Go CI 的必需依赖中。
+前端位于 `web/`，采用 React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui (Base UI) + Vite (`vite-plugin-singlefile`)。修改源码后运行 `npm --prefix web install`（首次）和 `make web`，生成单文件 `web/dist/index.html` 并由 `management.go` 内嵌到插件动态库中。所有脚本与样式均内联打包，不引用外部 CDN 或 WebFont。

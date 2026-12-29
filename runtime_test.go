@@ -280,7 +280,7 @@ func TestManagementAndRoleRegistration(t *testing.T) {
 	}
 	req = api.ManagementRequest{Method: "GET", Path: publicPath}
 	resp := e.manage(req)
-	if resp.StatusCode != 200 || bytes.Contains(resp.Body, []byte("/*__APP__*/")) {
+	if resp.StatusCode != 200 || !bytes.Contains(resp.Body, []byte(`<div id="root"></div>`)) || !bytes.Contains(resp.Body, []byte("<script")) {
 		t.Fatal("missing embedded page")
 	}
 	req.Path = publicPath + "/state"

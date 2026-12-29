@@ -18,7 +18,7 @@ const prefix = "/plugins/" + pluginID
 const publicPath = "/v0/resource" + prefix + "/index.html"
 const managementPath = "/v0/management" + prefix
 
-//go:embed web/index.html
+//go:embed web/dist/index.html
 var page []byte
 
 // Bundle the notices with the installed library, even when the Store extracts

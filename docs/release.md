@@ -18,7 +18,7 @@
 
 ## 2. 本机构建
 
-要求：Go **1.26.10**、GNU make、Bash、Python 3.11+、CGO 编译器。`make build` 会检查 web/index.html 与源码一致，修改 web/src 后先 `make web`。设置 `GITHUB_REPOSITORY=owner/cpa-plugin-codex-pace` 后构建脚本写入实际仓库链接，Actions 自动提供；未设置时默认使用 `Eazed-Yu/cpa-plugin-codex-pace`。
+要求：Go **1.26.10**、GNU make、Bash、Python 3.11+、CGO 编译器；修改前端时需要 Node.js / npm。`web/dist/index.html` 已作为单文件构建产物提交到仓库，修改 `web/src` 后先运行 `make web`。设置 `GITHUB_REPOSITORY=owner/cpa-plugin-codex-pace` 后构建脚本写入实际仓库链接，Actions 自动提供；未设置时默认使用 `Eazed-Yu/cpa-plugin-codex-pace`。
 
 - Debian/Ubuntu amd64：`sudo apt-get install -y build-essential python3`
 - Debian/Ubuntu 交叉编译 arm64：`sudo apt-get install -y gcc-aarch64-linux-gnu libc6-dev-arm64-cross`

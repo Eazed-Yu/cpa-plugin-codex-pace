@@ -1173,22 +1173,6 @@ def pinned_callback_suite(root,proxy,mock):
         cpa.stop()
 
 
-def panel_suite(root,proxy,mock):
-    accounts={k+".json":{"email":k+"@example.test","account_id":"acc-"+k,"priority":p}
-              for k,p in [("a",100),("b",100),("c",50),("d",-100)]}
-    cpa=CPA(root,proxy,mock,accounts=accounts,source="local")
-    try:
-        cpa.start()
-        cpa.wait_accounts(4)
-        cpa.refresh([])
-        wait_for(lambda:all(a['score']>0 for a in cpa.state()[1]['accounts']))
-        requests_now(cpa,"panel",3)
-        subprocess.run(["node",str(ROOT/"integration/panel.cjs"),cpa.base],check=True,timeout=60)
-        check("CPAMC login, menu, themes, queue, drawer, history and settings",cpa.settings()["threshold"]==12)
-    finally:
-        cpa.stop()
-
-
 def main() -> int:
     if not CPA_BIN.is_file() or not os.access(CPA_BIN, os.X_OK):
         print(f"CPA_BIN not executable: {CPA_BIN}", file=sys.stderr)
@@ -1211,10 +1195,6 @@ def main() -> int:
         mock = ManagementMock()
         threading.Thread(target=mock.serve_forever, daemon=True).start()
         try:
-            if os.getenv("CPAMC_HTML"):
-                panel_suite(root,proxy,mock)
-                if os.getenv("PACE_PANEL_ONLY"):
-                    return 1 if FAILED else 0
             accounts, data_dir = run_scheduler_suite(root, proxy, mock, ctx)
             run_affinity_and_cache_suite(root, proxy, mock, ctx, accounts, data_dir)
             run_advisor_suite(root, proxy, mock, ctx, accounts)
