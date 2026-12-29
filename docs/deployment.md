@@ -8,7 +8,7 @@
    ```sh
    set -eu
    case $(uname -m) in x86_64) arch=amd64;; aarch64|arm64) arch=arm64;; *) exit 1;; esac
-   archive="cpa-codex-pace_0.1.0_linux_${arch}.zip"
+   archive="cpa-codex-pace_0.1.1_linux_${arch}.zip"
    grep -F "  $archive" checksums.txt | sha256sum -c -
    unzip -o "$archive" cpa-codex-pace.so
    install -Dm755 cpa-codex-pace.so /opt/cli-proxy-api/plugins/cpa-codex-pace.so

@@ -4,7 +4,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 PLATFORM=${1:-linux_amd64}
-VERSION=${VERSION:-0.1.0}
+VERSION=${VERSION:-0.1.1}
 VERSION=${VERSION#v}
 GO=${GO:-go}
 DIST_DIR=${DIST_DIR:-"$ROOT/dist"}

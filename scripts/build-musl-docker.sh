@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-VERSION=${VERSION:-0.1.0}
+VERSION=${VERSION:-0.1.1}
 VERSION=${VERSION#v}
 DIST_DIR=${DIST_DIR:-"$ROOT/dist"}
 DOCKER=${DOCKER:-docker}

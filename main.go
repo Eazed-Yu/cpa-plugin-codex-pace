@@ -15,7 +15,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-var version = "0.1.0"
+var version = "0.1.1"
 
 // Set via -X main.repository=https://github.com/<owner>/cpa-plugin-codex-pace for releases.
 var repository = "https://github.com/Eazed-Yu/cpa-plugin-codex-pace"
