@@ -1,8 +1,14 @@
 import type { ComponentType } from "react"
-import { EyeIcon, GaugeIcon, ShieldIcon } from "lucide-react"
+import { EyeIcon, GaugeIcon, ShieldAlertIcon, ShieldIcon } from "lucide-react"
 import { cn } from "cn"
-import { HelpTip } from "@/components/common/help-tip"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { InfoIconTip, SignalTag } from "@/components/common/signal-tag"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import {
   Field,
   FieldContent,
@@ -14,16 +20,19 @@ import {
 } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { useI18n, type TranslationKey } from "@/i18n"
-import type { WorkingMode } from "@/lib/types"
+import { runtimeSummary } from "@/lib/runtime"
+import type { PaceState, WorkingMode } from "@/lib/types"
 
 interface ModeSectionProps {
+  state: PaceState
   mode: WorkingMode
   onModeChange: (mode: WorkingMode) => void
 }
 
 const MODE_OPTIONS: ReadonlyArray<{
   value: WorkingMode
-  icon: ComponentType
+  icon: ComponentType<{ className?: string }>
+  tone: "info" | "success" | "neutral"
   nameKey: TranslationKey
   descKey: TranslationKey
   tipKey: TranslationKey
@@ -31,6 +40,7 @@ const MODE_OPTIONS: ReadonlyArray<{
   {
     value: "observe",
     icon: EyeIcon,
+    tone: "info",
     nameKey: "modeObserve",
     descKey: "modeObserveDesc",
     tipKey: "tipObserve",
@@ -38,6 +48,7 @@ const MODE_OPTIONS: ReadonlyArray<{
   {
     value: "pace",
     icon: GaugeIcon,
+    tone: "success",
     nameKey: "modePace",
     descKey: "modePaceDesc",
     tipKey: "tipPace",
@@ -45,19 +56,33 @@ const MODE_OPTIONS: ReadonlyArray<{
   {
     value: "native",
     icon: ShieldIcon,
+    tone: "neutral",
     nameKey: "modeNative",
     descKey: "modeNativeDesc",
     tipKey: "tipNative",
   },
 ]
 
-export function ModeSection({ mode, onModeChange }: ModeSectionProps) {
+export function ModeSection({ state, mode, onModeChange }: ModeSectionProps) {
   const { t } = useI18n()
+  const rt = runtimeSummary(state, t)
+  const roleWarning = rt.alert && state.storage !== "error" && state.rosterFresh
 
   return (
-    <Card>
+    <Card id="settings-mode">
       <CardHeader>
-        <CardTitle className="text-base font-bold">{t("secMode")}</CardTitle>
+        <CardTitle className="text-[15px] font-bold">{t("secMode")}</CardTitle>
+        {roleWarning && (
+          <CardAction>
+            <SignalTag
+              label={t("tagRoleMismatch")}
+              tone="warning"
+              icon={ShieldAlertIcon}
+              hoverTitle={rt.label}
+              hoverDescription={rt.desc}
+            />
+          </CardAction>
+        )}
       </CardHeader>
       <CardContent>
         <FieldSet>
@@ -75,6 +100,13 @@ export function ModeSection({ mode, onModeChange }: ModeSectionProps) {
               const Icon = opt.icon
               const selected = mode === opt.value
               const id = `cfg-mode-${opt.value}`
+              const iconSelectedCls =
+                opt.tone === "success"
+                  ? "border-success/30 bg-success/10 text-success"
+                  : opt.tone === "info"
+                    ? "border-info/30 bg-info/10 text-info"
+                    : "border-primary/30 bg-primary/10 text-primary"
+
               return (
                 <div
                   key={opt.value}
@@ -90,29 +122,29 @@ export function ModeSection({ mode, onModeChange }: ModeSectionProps) {
                     className="flex min-w-0 flex-1 cursor-pointer items-start gap-2.5 border-0 bg-transparent p-0 font-normal"
                   >
                     <Field orientation="horizontal" className="items-start gap-2.5 p-0">
-                      <RadioGroupItem id={id} value={opt.value} className="mt-0.5" />
+                      <RadioGroupItem id={id} value={opt.value} className="mt-1" />
                       <span
                         className={cn(
-                          "mt-0.5 hidden size-6 shrink-0 place-items-center rounded-md border sm:grid [&_svg]:size-3.5",
+                          "mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border",
                           selected
-                            ? "border-primary/30 bg-card text-info"
+                            ? iconSelectedCls
                             : "bg-surface-subtle text-muted-foreground"
                         )}
                         aria-hidden="true"
                       >
-                        <Icon />
+                        <Icon className="size-3.5" />
                       </span>
                       <FieldContent className="gap-0.5">
-                        <FieldTitle className="text-xs font-semibold text-foreground">
+                        <FieldTitle className="text-[13px] font-semibold text-foreground">
                           {t(opt.nameKey)}
                         </FieldTitle>
-                        <FieldDescription className="text-[11.5px] leading-relaxed">
+                        <FieldDescription className="text-[11.5px] leading-snug">
                           {t(opt.descKey)}
                         </FieldDescription>
                       </FieldContent>
                     </Field>
                   </FieldLabel>
-                  <HelpTip text={t(opt.tipKey)} className="mt-0.5" />
+                  <InfoIconTip text={t(opt.tipKey)} className="mt-0.5" />
                 </div>
               )
             })}

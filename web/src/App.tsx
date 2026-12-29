@@ -4,7 +4,6 @@ import { AccountsPage } from "@/components/accounts/accounts-page"
 import { HistoryPage } from "@/components/history/history-page"
 import { AppHeader } from "@/components/layout/app-header"
 import { FatalView } from "@/components/layout/fatal-view"
-import { GlobalErrorBanner } from "@/components/layout/global-error-banner"
 import { OverviewPage } from "@/components/overview/overview-page"
 import { SettingsPage } from "@/components/settings/settings-page"
 import { Spinner } from "@/components/ui/spinner"
@@ -15,7 +14,13 @@ import { useAccountHistory } from "@/hooks/use-account-history"
 import { usePaceState } from "@/hooks/use-pace-state"
 import { useTheme } from "@/hooks/use-theme"
 import { I18nProvider, useI18n } from "@/i18n"
-import type { PageId } from "@/lib/types"
+import type {
+  AccountSortKey,
+  AccountsFilterPreset,
+  PageId,
+  SettingsJumpOptions,
+  SortDir,
+} from "@/lib/types"
 
 function PaceConsole() {
   const { t } = useI18n()
@@ -23,6 +28,14 @@ function PaceConsole() {
   const [page, setPage] = useState<PageId>("overview")
   const [historyPage, setHistoryPage] = useState(1)
   const [drawerKey, setDrawerKey] = useState<string | null>(null)
+  const [settingsAdvancedOpen, setSettingsAdvancedOpen] = useState(false)
+
+  // Accounts filters lifted so Overview KPI tiles can drill down directly.
+  const [acctQuery, setAcctQuery] = useState("")
+  const [acctStatus, setAcctStatus] = useState("all")
+  const [acctTier, setAcctTier] = useState("all")
+  const [acctSortKey, setAcctSortKey] = useState<AccountSortKey>("rank")
+  const [acctSortDir, setAcctSortDir] = useState<SortDir>("asc")
 
   const drawerKeyRef = useRef(drawerKey)
   const history = useAccountHistory(drawerKey)
@@ -55,12 +68,48 @@ function PaceConsole() {
     })
   }, [])
 
+  const jumpToAccounts = useCallback(
+    (preset: AccountsFilterPreset) => {
+      if (preset.query !== undefined) setAcctQuery(preset.query)
+      else setAcctQuery("")
+      if (preset.status !== undefined) setAcctStatus(preset.status)
+      if (preset.tier !== undefined) setAcctTier(preset.tier)
+      else setAcctTier("all")
+      if (preset.sortKey !== undefined) setAcctSortKey(preset.sortKey)
+      if (preset.sortDir !== undefined) setAcctSortDir(preset.sortDir)
+      navigate("accounts")
+    },
+    [navigate]
+  )
+
+  const jumpToSettings = useCallback(
+    (opts?: SettingsJumpOptions) => {
+      if (opts?.openAdvanced) setSettingsAdvancedOpen(true)
+      navigate("settings")
+      if (opts?.section) {
+        const targetId = `settings-${opts.section}`
+        window.requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          })
+        })
+      }
+    },
+    [navigate]
+  )
+
+  const resetAccountFilters = useCallback(() => {
+    setAcctQuery("")
+    setAcctStatus("all")
+    setAcctTier("all")
+  }, [])
+
   const drawerAccount = useMemo(() => {
     if (!drawerKey || !pace.state) return null
     return pace.state.accounts.find((a) => a.key === drawerKey) ?? null
   }, [drawerKey, pace.state])
 
-  const ready = Boolean(pace.state)
   const syncFailed = Boolean(
     pace.globalError || pace.fatal || (pace.state && !pace.state.rosterFresh)
   )
@@ -89,8 +138,9 @@ function PaceConsole() {
         className="gap-0"
       >
         <AppHeader
-          ready={ready}
-          hasSyncState={ready || Boolean(pace.fatal)}
+          state={pace.state}
+          globalError={pace.globalError}
+          hasSyncState={Boolean(pace.state || pace.fatal)}
           syncFailed={syncFailed}
           lastStateAt={pace.lastStateAt}
           page={page}
@@ -99,19 +149,14 @@ function PaceConsole() {
           )}
           refreshing={pace.refreshing}
           onRefreshAll={() => void pace.refreshQuotas([])}
+          onRetrySync={() => void pace.loadState({ userInitiated: true })}
+          onJumpSettings={jumpToSettings}
           embedded={embedded}
           theme={theme}
           onToggleTheme={toggleTheme}
         />
 
-        <main id="main" tabIndex={-1} className="w-full pt-5 outline-none">
-          {pace.state && pace.globalError && (
-            <GlobalErrorBanner
-              error={pace.globalError}
-              onRetry={() => void pace.loadState({ userInitiated: true })}
-            />
-          )}
-
+        <main id="main" tabIndex={-1} className="w-full pt-4 outline-none">
           {!pace.state && pace.booting && (
             <div className="flex min-h-[44vh] flex-col items-center justify-center gap-2.5 text-xs text-muted-foreground">
               <Spinner className="size-6 text-info" />
@@ -132,15 +177,30 @@ function PaceConsole() {
               <TabsContent value="overview">
                 <OverviewPage
                   state={pace.state}
-                  onGoSettings={() => navigate("settings")}
+                  onJumpSettings={jumpToSettings}
+                  onJumpAccounts={jumpToAccounts}
                   onGoHistory={() => navigate("history")}
+                  onOpenAccount={setDrawerKey}
                 />
               </TabsContent>
 
               <TabsContent value="accounts">
                 <AccountsPage
                   state={pace.state}
+                  query={acctQuery}
+                  statusFilter={acctStatus}
+                  tierFilter={acctTier}
+                  sortKey={acctSortKey}
+                  sortDir={acctSortDir}
                   refreshing={pace.refreshing}
+                  onQueryChange={setAcctQuery}
+                  onStatusChange={setAcctStatus}
+                  onTierChange={setAcctTier}
+                  onSortChange={(key, dir) => {
+                    setAcctSortKey(key)
+                    setAcctSortDir(dir)
+                  }}
+                  onResetFilters={resetAccountFilters}
                   onRefresh={(keys) => void pace.refreshQuotas(keys)}
                   onReload={() => void pace.loadState({ userInitiated: true })}
                   onOpenAccount={setDrawerKey}
@@ -152,6 +212,7 @@ function PaceConsole() {
                   state={pace.state}
                   page={historyPage}
                   onPageChange={setHistoryPage}
+                  onOpenAccount={setDrawerKey}
                 />
               </TabsContent>
 
@@ -159,9 +220,12 @@ function PaceConsole() {
                 <SettingsPage
                   state={pace.state}
                   draft={pace.draft}
+                  savedConfig={pace.savedConfig}
                   dirty={pace.settingsDirty}
                   saving={pace.saving}
                   clearing={pace.clearing}
+                  advancedOpen={settingsAdvancedOpen}
+                  onAdvancedOpenChange={setSettingsAdvancedOpen}
                   onUpdateDraft={pace.updateDraft}
                   onDiscard={pace.discardSettings}
                   onSave={() => void pace.saveSettings()}
@@ -195,7 +259,7 @@ function PaceConsole() {
 export function App() {
   return (
     <I18nProvider>
-      <TooltipProvider delay={150}>
+      <TooltipProvider delay={120}>
         <Toaster>
           <PaceConsole />
         </Toaster>

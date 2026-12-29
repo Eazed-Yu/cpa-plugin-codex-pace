@@ -1,15 +1,13 @@
 import { useMemo } from "react"
 import {
-  InfoIcon,
+  AlertTriangleIcon,
   RefreshCwIcon,
   TrendingUpIcon,
   UsersIcon,
   XIcon,
 } from "lucide-react"
-import { HelpTip } from "@/components/common/help-tip"
 import { LineChart } from "@/components/common/line-chart"
-import { StatusBadge } from "@/components/common/status-badge"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { InfoIconTip, SignalTag } from "@/components/common/signal-tag"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -24,7 +22,7 @@ import {
 } from "@/components/ui/sheet"
 import { Spinner } from "@/components/ui/spinner"
 import { useI18n } from "@/i18n"
-import { planText, reasonText } from "@/lib/format"
+import { planText, reasonText, statusText, statusTone } from "@/lib/format"
 import type { AccountRow, HistoryPoint, PaceConfig } from "@/lib/types"
 import { AccountFacts } from "./account-facts"
 import { AccountPaceFormula, AccountWindowCard } from "./account-window-card"
@@ -80,19 +78,44 @@ export function AccountDrawer({
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="w-full max-w-none gap-0 sm:max-w-[540px]"
+        className="w-full max-w-none gap-0 sm:max-w-[520px]"
       >
         <SheetHeader className="pace-drawer-header flex-row items-start justify-between gap-3 border-b bg-card px-5 py-4">
-          <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex min-w-0 flex-col gap-2">
             <SheetTitle className="text-lg font-bold break-words">
               {account ? account.name : t("drawerMissingTitle")}
             </SheetTitle>
             {account ? (
-              <SheetDescription className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="rounded-md font-semibold">
-                  {planText(account.plan)}
-                </Badge>
-                <StatusBadge status={account.status} />
+              <SheetDescription className="flex flex-wrap items-center gap-1.5">
+                {account.plan && (
+                  <Badge variant="outline" className="rounded-md font-semibold">
+                    {planText(account.plan)}
+                  </Badge>
+                )}
+                <SignalTag
+                  label={statusText(account.status, t)}
+                  tone={statusTone(account.status)}
+                  dot={!account.failure}
+                  icon={account.failure ? AlertTriangleIcon : undefined}
+                  hoverTitle={statusText(account.status, t)}
+                  hoverDescription={reason || t("noneRecorded")}
+                  hoverMeta={
+                    account.failure ? (
+                      <div className="rounded-md bg-destructive/10 px-2 py-1 font-mono text-[11px] text-destructive">
+                        {t("factFailure")}: {account.failure}
+                      </div>
+                    ) : undefined
+                  }
+                  className="h-5.5 px-2 text-[11px]"
+                />
+                {account.priority != null && (
+                  <Badge
+                    variant="secondary"
+                    className="rounded-md font-mono text-[11px]"
+                  >
+                    P{account.priority}
+                  </Badge>
+                )}
               </SheetDescription>
             ) : (
               <SheetDescription className="sr-only">
@@ -132,22 +155,10 @@ export function AccountDrawer({
                 <AccountWindowCard win={account.long} kind="long" config={config} />
               </div>
 
-              <Alert variant="subtle">
-                <InfoIcon />
-                <AlertTitle className="text-xs font-semibold">
-                  {reason || t("noneRecorded")}
-                </AlertTitle>
-                {account.failure && (
-                  <AlertDescription className="text-[11px]">
-                    {t("factFailure")}: {account.failure}
-                  </AlertDescription>
-                )}
-              </Alert>
-
               <section className="flex flex-col gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                   <span>{t("colRank")}</span>
-                  <HelpTip text={t("tipRank", { min: config.minimumHours })} />
+                  <InfoIconTip text={t("tipRank", { min: config.minimumHours })} />
                 </div>
                 <div className="rounded-lg border bg-popover px-3 py-2.5">
                   <AccountPaceFormula account={account} config={config} />

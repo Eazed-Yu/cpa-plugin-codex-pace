@@ -166,6 +166,19 @@ export type AccountSortKey =
 
 export type SortDir = "asc" | "desc"
 
+export interface AccountsFilterPreset {
+  status?: string
+  tier?: string
+  sortKey?: AccountSortKey
+  sortDir?: SortDir
+  query?: string
+}
+
+export interface SettingsJumpOptions {
+  openAdvanced?: boolean
+  section?: "mode" | "quota" | "advanced" | "scenario"
+}
+
 export type HistoryOutcomeFilter =
   | "all"
   | "observe"

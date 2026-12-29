@@ -1,5 +1,4 @@
-import { useMemo, useState } from "react"
-import { SettingsContextNotices } from "@/components/common/runtime-notices"
+import { useMemo } from "react"
 import { useI18n } from "@/i18n"
 import { validateDraft } from "@/lib/runtime"
 import type { PaceConfig, PaceState } from "@/lib/types"
@@ -12,9 +11,12 @@ import { ScenariosSection } from "./scenarios-section"
 interface SettingsPageProps {
   state: PaceState
   draft: PaceConfig
+  savedConfig: PaceConfig
   dirty: boolean
   saving: boolean
   clearing: boolean
+  advancedOpen: boolean
+  onAdvancedOpenChange: (open: boolean) => void
   onUpdateDraft: (patch: Partial<PaceConfig>) => void
   onDiscard: () => void
   onSave: () => void
@@ -24,16 +26,18 @@ interface SettingsPageProps {
 export function SettingsPage({
   state,
   draft,
+  savedConfig,
   dirty,
   saving,
   clearing,
+  advancedOpen,
+  onAdvancedOpenChange,
   onUpdateDraft,
   onDiscard,
   onSave,
   onClearHistory,
 }: SettingsPageProps) {
   const { t } = useI18n()
-  const [advancedOpen, setAdvancedOpen] = useState(false)
 
   const errors = useMemo(() => validateDraft(draft, t), [draft, t])
   const errorKeys = Object.keys(errors)
@@ -42,44 +46,43 @@ export function SettingsPage({
   const effectiveAdvancedOpen = advancedOpen || hasAdvancedError
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <SettingsContextNotices state={state} />
+    <div className="flex min-w-0 flex-col gap-4">
+      <ModeSection
+        state={state}
+        mode={draft.mode}
+        onModeChange={(mode) => onUpdateDraft({ mode })}
+      />
 
-      <div className="flex flex-col gap-3.5">
-        <ModeSection
-          mode={draft.mode}
-          onModeChange={(mode) => onUpdateDraft({ mode })}
-        />
+      <ScenariosSection draft={draft} onApplyPatch={onUpdateDraft} />
 
-        <QuotaSection
-          draft={draft}
-          thresholdError={errors.threshold}
-          onUpdateDraft={onUpdateDraft}
-          onOpenAdvanced={() => setAdvancedOpen(true)}
-        />
+      <QuotaSection
+        draft={draft}
+        thresholdError={errors.threshold}
+        onUpdateDraft={onUpdateDraft}
+        onOpenAdvanced={() => onAdvancedOpenChange(true)}
+      />
 
-        <AdvancedSection
-          open={effectiveAdvancedOpen}
-          draft={draft}
-          errors={errors}
-          clearing={clearing}
-          saving={saving}
-          onOpenChange={setAdvancedOpen}
-          onUpdateDraft={onUpdateDraft}
-          onClearHistory={onClearHistory}
-        />
+      <AdvancedSection
+        open={effectiveAdvancedOpen}
+        draft={draft}
+        errors={errors}
+        clearing={clearing}
+        saving={saving}
+        onOpenChange={onAdvancedOpenChange}
+        onUpdateDraft={onUpdateDraft}
+        onClearHistory={onClearHistory}
+      />
 
-        <ScenariosSection draft={draft} onApplyPatch={onUpdateDraft} />
-
-        <SaveBar
-          dirty={dirty}
-          invalid={invalid}
-          saving={saving}
-          clearing={clearing}
-          onDiscard={onDiscard}
-          onSave={onSave}
-        />
-      </div>
+      <SaveBar
+        draft={draft}
+        savedConfig={savedConfig}
+        dirty={dirty}
+        invalid={invalid}
+        saving={saving}
+        clearing={clearing}
+        onDiscard={onDiscard}
+        onSave={onSave}
+      />
     </div>
   )
 }

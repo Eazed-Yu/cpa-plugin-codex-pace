@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { HelpTip } from "@/components/common/help-tip"
+import { InfoIconTip } from "@/components/common/signal-tag"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import {
   InputGroup,
@@ -20,7 +20,7 @@ const UNIT_KEYS: Record<FieldUnit, TranslationKey> = {
   records: "unitRecords",
 }
 
-const FIELD_LABEL_KEYS: Record<NumericConfigKey, TranslationKey> = {
+export const FIELD_LABEL_KEYS: Record<NumericConfigKey, TranslationKey> = {
   refreshMinutes: "fieldRefreshMinutes",
   idleMinutes: "fieldIdleMinutes",
   ttlMinutes: "fieldTtlMinutes",
@@ -128,11 +128,11 @@ export function NumericField({ def, value, error, onChange }: NumericFieldProps)
 
   return (
     <Field data-invalid={error ? "true" : undefined}>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1">
         <FieldLabel htmlFor={`cfg-${def.key}`} className="text-xs font-medium">
           {label}
         </FieldLabel>
-        <HelpTip text={help} />
+        <InfoIconTip text={help} />
       </div>
       <NumericInput
         def={def}

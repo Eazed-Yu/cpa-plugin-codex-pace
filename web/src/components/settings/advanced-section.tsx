@@ -1,6 +1,6 @@
 import { ChevronDownIcon, Trash2Icon } from "lucide-react"
 import { cn } from "cn"
-import { HelpTip } from "@/components/common/help-tip"
+import { InfoIconTip } from "@/components/common/signal-tag"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,11 +25,7 @@ import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
 import { useI18n, type TranslationKey } from "@/i18n"
 import { NUMERIC_FIELD_DEFS } from "@/lib/constants"
-import type {
-  FieldGroupId,
-  NumericConfigKey,
-  PaceConfig,
-} from "@/lib/types"
+import type { FieldGroupId, NumericConfigKey, PaceConfig } from "@/lib/types"
 import { NumericField } from "./numeric-field"
 
 interface AdvancedSectionProps {
@@ -62,17 +58,17 @@ export function AdvancedSection({
   const { t } = useI18n()
 
   return (
-    <Card className="gap-0">
+    <Card id="settings-advanced" className="gap-0">
       <Collapsible open={open} onOpenChange={onOpenChange}>
         <CollapsibleTrigger
           render={
             <button
               type="button"
-              className="flex w-full items-center justify-between px-4 py-1 text-left focus-visible:outline-none"
+              className="flex w-full items-center justify-between px-4 py-0.5 text-left focus-visible:outline-none"
             />
           }
         >
-          <span className="font-heading text-base font-bold text-foreground">
+          <span className="font-heading text-[15px] font-bold text-foreground">
             {t("advanced")}
           </span>
           <ChevronDownIcon
@@ -117,10 +113,10 @@ export function AdvancedSection({
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5">
-                <strong className="text-[13.5px] font-semibold">
+                <strong className="text-[13px] font-semibold">
                   {t("clearTitle")}
                 </strong>
-                <HelpTip text={t("clearText")} />
+                <InfoIconTip text={t("clearText")} />
               </div>
 
               <AlertDialog>
@@ -129,6 +125,7 @@ export function AdvancedSection({
                     <Button
                       type="button"
                       variant="destructive"
+                      size="sm"
                       disabled={clearing || saving}
                     />
                   }

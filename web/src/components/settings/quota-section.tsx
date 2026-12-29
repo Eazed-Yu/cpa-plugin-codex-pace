@@ -1,9 +1,8 @@
-import { HelpTip } from "@/components/common/help-tip"
+import { InfoIconTip } from "@/components/common/signal-tag"
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Field,
-  FieldContent,
-  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -12,6 +11,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useI18n, type TranslationKey } from "@/i18n"
 import { FIELD_BY_KEY, FREQUENCIES } from "@/lib/constants"
 import { currentFrequency } from "@/lib/runtime"
@@ -28,11 +28,12 @@ interface QuotaSectionProps {
 const FREQ_ITEMS: ReadonlyArray<{
   value: FrequencyPreset
   labelKey: TranslationKey
+  badge?: string
 }> = [
-  { value: "eco", labelKey: "freqEco" },
-  { value: "balanced", labelKey: "freqBalanced" },
-  { value: "fast", labelKey: "freqFast" },
-  { value: "custom", labelKey: "freqCustom" },
+  { value: "eco", labelKey: "freqEcoShort", badge: "60m" },
+  { value: "balanced", labelKey: "freqBalancedShort", badge: "30m" },
+  { value: "fast", labelKey: "freqFastShort", badge: "10m" },
+  { value: "custom", labelKey: "freqCustomShort" },
 ]
 
 export function QuotaSection({
@@ -45,9 +46,9 @@ export function QuotaSection({
   const frequency = currentFrequency(draft)
 
   return (
-    <Card>
+    <Card id="settings-quota">
       <CardHeader>
-        <CardTitle className="text-base font-bold">{t("secQuota")}</CardTitle>
+        <CardTitle className="text-[15px] font-bold">{t("secQuota")}</CardTitle>
       </CardHeader>
       <CardContent>
         <FieldGroup className="gap-4">
@@ -56,11 +57,12 @@ export function QuotaSection({
             className="items-start justify-between gap-3 sm:items-center"
           >
             <div className="flex items-center gap-1.5">
-              <FieldTitle id="freq-label" className="text-[13.5px] font-semibold">
+              <FieldTitle id="freq-label" className="text-[13px] font-semibold">
                 {t("frequency")}
               </FieldTitle>
-              <HelpTip text={t("tipFrequency")} />
+              <InfoIconTip text={t("tipFrequency")} />
             </div>
+
             <ToggleGroup
               aria-labelledby="freq-label"
               variant="outline"
@@ -77,16 +79,38 @@ export function QuotaSection({
               }}
               className="w-full sm:w-auto"
             >
-              {FREQ_ITEMS.map((item) => (
-                <ToggleGroupItem
-                  key={item.value}
-                  value={item.value}
-                  size="sm"
-                  className="flex-1 text-xs sm:flex-none sm:px-3"
-                >
-                  {t(item.labelKey)}
-                </ToggleGroupItem>
-              ))}
+              {FREQ_ITEMS.map((item) => {
+                const detail =
+                  item.value !== "custom"
+                    ? t("freqDetail", {
+                        refresh: FREQUENCIES[item.value].refreshMinutes,
+                        idle: FREQUENCIES[item.value].idleMinutes,
+                        ttl: FREQUENCIES[item.value].ttlMinutes,
+                      })
+                    : t("advanced")
+
+                return (
+                  <Tooltip key={item.value}>
+                    <TooltipTrigger
+                      render={
+                        <ToggleGroupItem
+                          value={item.value}
+                          size="sm"
+                          className="flex-1 gap-1.5 text-xs sm:flex-none sm:px-3"
+                        >
+                          <span>{t(item.labelKey)}</span>
+                          {item.badge && (
+                            <span className="font-mono text-[10.5px] opacity-65">
+                              {item.badge}
+                            </span>
+                          )}
+                        </ToggleGroupItem>
+                      }
+                    />
+                    <TooltipContent>{detail}</TooltipContent>
+                  </Tooltip>
+                )
+              })}
             </ToggleGroup>
           </Field>
 
@@ -98,19 +122,22 @@ export function QuotaSection({
               data-invalid={thresholdError ? "true" : undefined}
               className="items-start justify-between gap-3 sm:items-center"
             >
-              <FieldContent>
+              <div className="flex flex-wrap items-center gap-1.5">
                 <FieldLabel
                   htmlFor="cfg-protect"
-                  className="text-[13.5px] font-semibold"
+                  className="text-[13px] font-semibold"
                 >
                   {t("fieldProtect")}
                 </FieldLabel>
-                <FieldDescription id="help-protect" className="text-xs">
-                  {t("helpProtect")}
-                </FieldDescription>
-              </FieldContent>
+                <InfoIconTip text={t("helpProtect")} />
+                {draft.protect && Number.isFinite(draft.threshold) && (
+                  <Badge variant="warning" className="h-5 px-1.5 text-[10.5px]">
+                    {t("protectThresholdChip", { pct: draft.threshold })}
+                  </Badge>
+                )}
+              </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3.5">
                 <div
                   data-disabled={!draft.protect ? "true" : undefined}
                   className="flex items-center gap-2 text-xs text-muted-foreground data-[disabled=true]:opacity-50"
@@ -128,7 +155,6 @@ export function QuotaSection({
                 <Switch
                   id="cfg-protect"
                   checked={draft.protect}
-                  aria-describedby="help-protect"
                   onCheckedChange={(checked) => onUpdateDraft({ protect: checked })}
                 />
               </div>
@@ -146,21 +172,23 @@ export function QuotaSection({
             orientation="horizontal"
             className="items-center justify-between gap-3"
           >
-            <FieldContent>
+            <div className="flex items-center gap-1.5">
               <FieldLabel
                 htmlFor="cfg-startupRefresh"
-                className="text-[13.5px] font-semibold"
+                className="text-[13px] font-semibold"
               >
                 {t("fieldStartupRefresh")}
               </FieldLabel>
-              <FieldDescription id="help-startupRefresh" className="text-xs">
-                {t("helpStartupRefresh")}
-              </FieldDescription>
-            </FieldContent>
+              <InfoIconTip text={t("helpStartupRefresh")} />
+              {draft.startupRefresh && (
+                <Badge variant="info" className="h-5 px-1.5 text-[10.5px]">
+                  {t("startupRefreshChip")}
+                </Badge>
+              )}
+            </div>
             <Switch
               id="cfg-startupRefresh"
               checked={draft.startupRefresh}
-              aria-describedby="help-startupRefresh"
               onCheckedChange={(checked) =>
                 onUpdateDraft({ startupRefresh: checked })
               }

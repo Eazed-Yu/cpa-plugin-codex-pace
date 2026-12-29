@@ -25,7 +25,17 @@ import { AccountsToolbar } from "./accounts-toolbar"
 
 interface AccountsPageProps {
   state: PaceState
+  query: string
+  statusFilter: string
+  tierFilter: string
+  sortKey: AccountSortKey
+  sortDir: SortDir
   refreshing: boolean
+  onQueryChange: (value: string) => void
+  onStatusChange: (value: string) => void
+  onTierChange: (value: string) => void
+  onSortChange: (key: AccountSortKey, dir: SortDir) => void
+  onResetFilters: () => void
   onRefresh: (keys: string[]) => void
   onReload: () => void
   onOpenAccount: (key: string) => void
@@ -37,17 +47,22 @@ function defaultSortDir(key: AccountSortKey): SortDir {
 
 export function AccountsPage({
   state,
+  query,
+  statusFilter,
+  tierFilter,
+  sortKey,
+  sortDir,
   refreshing,
+  onQueryChange,
+  onStatusChange,
+  onTierChange,
+  onSortChange,
+  onResetFilters,
   onRefresh,
   onReload,
   onOpenAccount,
 }: AccountsPageProps) {
   const { lang, t } = useI18n()
-  const [query, setQuery] = useState("")
-  const [statusFilter, setStatusFilter] = useState("all")
-  const [tierFilter, setTierFilter] = useState("all")
-  const [sortKey, setSortKey] = useState<AccountSortKey>("rank")
-  const [sortDir, setSortDir] = useState<SortDir>("asc")
   const [selectedRaw, setSelectedRaw] = useState<Set<string>>(() => new Set())
 
   const validKeys = useMemo(
@@ -77,6 +92,8 @@ export function AccountsPage({
       : tierFilter
 
   const topPriority = priorities.length > 0 ? priorities[0] : null
+  const hasActiveFilters =
+    query.trim() !== "" || statusFilter !== "all" || effectiveTier !== "all"
 
   const statusItems = useMemo(
     () =>
@@ -169,10 +186,9 @@ export function AccountsPage({
 
   const handleSort = (key: AccountSortKey) => {
     if (sortKey === key) {
-      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"))
+      onSortChange(key, sortDir === "asc" ? "desc" : "asc")
     } else {
-      setSortKey(key)
-      setSortDir(defaultSortDir(key))
+      onSortChange(key, defaultSortDir(key))
     }
   }
 
@@ -208,7 +224,7 @@ export function AccountsPage({
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-4">
       <Card className="gap-0 p-0">
         <AccountsToolbar
           query={query}
@@ -219,11 +235,13 @@ export function AccountsPage({
           shownCount={filteredAndSorted.length}
           totalCount={state.accounts.length}
           selectedCount={selectedKeys.size}
+          hasActiveFilters={hasActiveFilters}
           refreshEnabled={state.refreshEnabled}
           refreshing={refreshing}
-          onQueryChange={setQuery}
-          onStatusChange={setStatusFilter}
-          onTierChange={setTierFilter}
+          onQueryChange={onQueryChange}
+          onStatusChange={onStatusChange}
+          onTierChange={onTierChange}
+          onResetFilters={onResetFilters}
           onRefreshSelected={handleRefreshSelected}
           onRefreshAll={() => onRefresh([])}
         />
@@ -274,15 +292,7 @@ export function AccountsPage({
               <EmptyTitle>{t("emptyFilteredTitle")}</EmptyTitle>
             </EmptyHeader>
             <EmptyContent>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  setQuery("")
-                  setStatusFilter("all")
-                  setTierFilter("all")
-                }}
-              >
+              <Button type="button" variant="outline" onClick={onResetFilters}>
                 {t("clearFilters")}
               </Button>
             </EmptyContent>

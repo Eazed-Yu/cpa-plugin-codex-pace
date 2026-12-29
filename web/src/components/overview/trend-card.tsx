@@ -1,8 +1,15 @@
 import { useMemo } from "react"
-import { TrendingUpIcon } from "lucide-react"
-import { HelpTip } from "@/components/common/help-tip"
+import { TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 import { LineChart } from "@/components/common/line-chart"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { InfoIconTip } from "@/components/common/signal-tag"
+import { Badge } from "@/components/ui/badge"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import {
   Empty,
   EmptyDescription,
@@ -25,13 +32,40 @@ export function TrendCard({ trend }: { trend: TrendPoint[] }) {
     [t]
   )
 
+  const latest = trend.length > 0 ? trend[trend.length - 1].remaining : null
+  const prev = trend.length >= 2 ? trend[trend.length - 2].remaining : null
+  const delta = latest != null && prev != null ? latest - prev : null
+
   return (
-    <Card className="flex min-h-76 flex-col">
+    <Card className="flex min-h-72 flex-col">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base font-bold">
+        <CardTitle className="flex items-center gap-1.5 text-[15px] font-bold">
           <span>{t("trendTitle")}</span>
-          <HelpTip text={t("trendDesc")} />
+          <InfoIconTip text={t("trendDesc")} />
         </CardTitle>
+        {latest != null && (
+          <CardAction>
+            <div className="flex items-center gap-1.5">
+              <Badge variant="info" className="tabular-nums">
+                {t("latestPct", { pct: fmtPct(latest) })}
+              </Badge>
+              {delta != null && Math.abs(delta) >= 0.5 && (
+                <Badge
+                  variant={delta > 0 ? "success" : "secondary"}
+                  className="tabular-nums"
+                >
+                  {delta > 0 ? (
+                    <TrendingUpIcon data-icon="inline-start" />
+                  ) : (
+                    <TrendingDownIcon data-icon="inline-start" />
+                  )}
+                  {delta > 0 ? "+" : ""}
+                  {Math.round(delta)}%
+                </Badge>
+              )}
+            </div>
+          </CardAction>
+        )}
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-center">
         {trend.length >= 2 ? (
@@ -39,11 +73,11 @@ export function TrendCard({ trend }: { trend: TrendPoint[] }) {
             rows={rows}
             series={series}
             area
-            height={224}
+            height={216}
             ariaLabel={t("trendAria", { n: trend.length })}
           />
         ) : (
-          <Empty className="py-8">
+          <Empty className="py-6">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <TrendingUpIcon />

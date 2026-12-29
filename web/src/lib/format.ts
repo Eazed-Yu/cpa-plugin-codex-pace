@@ -72,6 +72,17 @@ export function fmtDuration(sec: number, t: TranslateFn): string {
   return t("durationMinutes", { m: mins })
 }
 
+export function fmtDurationShort(sec: number, t: TranslateFn): string {
+  const s = Math.max(0, Math.round(sec))
+  if (s < 60) return t("durationShortUnderMin")
+  const days = Math.floor(s / 86400)
+  const hours = Math.floor((s % 86400) / 3600)
+  const mins = Math.floor((s % 3600) / 60)
+  if (days > 0) return t("durationShortDays", { d: days, h: hours })
+  if (hours > 0) return t("durationShortHours", { h: hours, m: mins })
+  return t("durationShortMinutes", { m: mins })
+}
+
 export function windowResetAt(w: QuotaWindow | null): number | null {
   if (!w) return null
   const r = asTs(w.reset)

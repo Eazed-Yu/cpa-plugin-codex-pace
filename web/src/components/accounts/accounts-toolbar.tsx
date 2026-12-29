@@ -1,4 +1,5 @@
-import { RefreshCwIcon, SearchIcon } from "lucide-react"
+import { RefreshCwIcon, RotateCcwIcon, SearchIcon } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   InputGroup,
@@ -30,11 +31,13 @@ interface AccountsToolbarProps {
   shownCount: number
   totalCount: number
   selectedCount: number
+  hasActiveFilters: boolean
   refreshEnabled: boolean
   refreshing: boolean
   onQueryChange: (value: string) => void
   onStatusChange: (value: string) => void
   onTierChange: (value: string) => void
+  onResetFilters: () => void
   onRefreshSelected: () => void
   onRefreshAll: () => void
 }
@@ -48,11 +51,13 @@ export function AccountsToolbar({
   shownCount,
   totalCount,
   selectedCount,
+  hasActiveFilters,
   refreshEnabled,
   refreshing,
   onQueryChange,
   onStatusChange,
   onTierChange,
+  onResetFilters,
   onRefreshSelected,
   onRefreshAll,
 }: AccountsToolbarProps) {
@@ -63,7 +68,7 @@ export function AccountsToolbar({
       role="search"
       className="flex flex-wrap items-center gap-2 border-b px-3.5 py-3"
     >
-      <InputGroup className="min-w-48 flex-1 basis-56 sm:max-w-80">
+      <InputGroup className="min-w-44 flex-1 basis-52 sm:max-w-72">
         <InputGroupAddon align="inline-start">
           <SearchIcon />
         </InputGroupAddon>
@@ -106,7 +111,7 @@ export function AccountsToolbar({
           if (v) onTierChange(v)
         }}
       >
-        <SelectTrigger aria-label={t("filterTierAria")} className="min-w-32">
+        <SelectTrigger aria-label={t("filterTierAria")} className="min-w-28">
           <SelectValue />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={false}>
@@ -120,10 +125,23 @@ export function AccountsToolbar({
         </SelectContent>
       </Select>
 
+      {hasActiveFilters && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={onResetFilters}
+          className="text-muted-foreground"
+        >
+          <RotateCcwIcon data-icon="inline-start" />
+          {t("activeFiltersClear")}
+        </Button>
+      )}
+
       <div className="ml-auto flex flex-wrap items-center gap-2">
-        <span className="text-xs whitespace-nowrap tabular-nums text-muted-foreground">
+        <Badge variant="secondary" className="tabular-nums">
           {t("displayCount", { shown: shownCount, total: totalCount })}
-        </span>
+        </Badge>
 
         {refreshEnabled && selectedCount > 0 && (
           <Button

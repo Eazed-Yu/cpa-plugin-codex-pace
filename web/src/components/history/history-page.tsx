@@ -3,9 +3,10 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   HistoryIcon,
+  RotateCcwIcon,
   SearchIcon,
 } from "lucide-react"
-import { HistoryNotices } from "@/components/common/runtime-notices"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
@@ -21,15 +22,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useI18n } from "@/i18n"
 import { asNum, asText } from "@/lib/api"
 import { PAGE_SIZE } from "@/lib/constants"
@@ -42,9 +36,15 @@ interface HistoryPageProps {
   state: PaceState
   page: number
   onPageChange: (page: number) => void
+  onOpenAccount: (key: string) => void
 }
 
-export function HistoryPage({ state, page, onPageChange }: HistoryPageProps) {
+export function HistoryPage({
+  state,
+  page,
+  onPageChange,
+  onOpenAccount,
+}: HistoryPageProps) {
   const { t } = useI18n()
   const [query, setQuery] = useState("")
   const [outcome, setOutcome] = useState<HistoryOutcomeFilter>("all")
@@ -52,8 +52,8 @@ export function HistoryPage({ state, page, onPageChange }: HistoryPageProps) {
   const outcomeItems = useMemo(
     () => [
       { value: "all" as const, label: t("outcomeAll") },
-      { value: "observe" as const, label: t("outcomeObserve") },
       { value: "pace" as const, label: t("outcomePace") },
+      { value: "observe" as const, label: t("outcomeObserve") },
       { value: "fallback" as const, label: t("outcomeFallback") },
       { value: "affinity" as const, label: t("outcomeAffinity") },
       { value: "native" as const, label: t("outcomeNative") },
@@ -103,16 +103,20 @@ export function HistoryPage({ state, page, onPageChange }: HistoryPageProps) {
 
   const filterActive = query.trim() !== "" || outcome !== "all"
 
-  return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <HistoryNotices state={state} />
+  const resetFilters = () => {
+    setQuery("")
+    setOutcome("all")
+    onPageChange(1)
+  }
 
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
       <Card className="gap-0 p-0">
         <div
           role="search"
           className="flex flex-wrap items-center gap-2 border-b px-3.5 py-3"
         >
-          <InputGroup className="min-w-48 flex-1 basis-56 sm:max-w-80">
+          <InputGroup className="min-w-44 flex-1 basis-52 sm:max-w-72">
             <InputGroupAddon align="inline-start">
               <SearchIcon />
             </InputGroupAddon>
@@ -130,40 +134,59 @@ export function HistoryPage({ state, page, onPageChange }: HistoryPageProps) {
             />
           </InputGroup>
 
-          <Select
-            items={outcomeItems}
-            value={outcome}
-            onValueChange={(v) => {
-              if (v) {
-                setOutcome(v)
+          <ToggleGroup
+            variant="outline"
+            spacing={0}
+            aria-label={t("filterOutcomeAria")}
+            value={[outcome]}
+            onValueChange={(vals) => {
+              const next = vals[0] as HistoryOutcomeFilter | undefined
+              if (next) {
+                setOutcome(next)
                 onPageChange(1)
               }
             }}
+            className="flex-wrap"
           >
-            <SelectTrigger aria-label={t("filterOutcomeAria")} className="min-w-36">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent alignItemWithTrigger={false}>
-              <SelectGroup>
-                {outcomeItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+            {outcomeItems.map((item) => (
+              <ToggleGroupItem
+                key={item.value}
+                value={item.value}
+                size="sm"
+                className="px-2.5 text-xs"
+              >
+                {item.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+
+          {filterActive && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={resetFilters}
+              className="text-muted-foreground"
+            >
+              <RotateCcwIcon data-icon="inline-start" />
+              {t("activeFiltersClear")}
+            </Button>
+          )}
 
           <div className="ml-auto flex items-center gap-2">
-            <span className="text-xs whitespace-nowrap tabular-nums text-muted-foreground">
+            <Badge variant="secondary" className="tabular-nums">
               {t("historyCount", { n: total })}
-            </span>
+            </Badge>
           </div>
         </div>
 
         {total > 0 ? (
           <>
-            <EventsTable events={slice} accounts={state.accounts} />
+            <EventsTable
+              events={slice}
+              accounts={state.accounts}
+              onOpenAccount={onOpenAccount}
+            />
             <p className="border-t px-3.5 py-2 text-[11px] text-muted-foreground lg:hidden">
               {t("historyScrollHint")}
             </p>
@@ -223,15 +246,7 @@ export function HistoryPage({ state, page, onPageChange }: HistoryPageProps) {
             </EmptyHeader>
             {filterActive && state.events.length > 0 && (
               <EmptyContent>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    setQuery("")
-                    setOutcome("all")
-                    onPageChange(1)
-                  }}
-                >
+                <Button type="button" variant="outline" onClick={resetFilters}>
                   {t("clearFilters")}
                 </Button>
               </EmptyContent>

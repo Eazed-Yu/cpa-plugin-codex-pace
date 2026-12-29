@@ -1,8 +1,8 @@
 import { useMemo } from "react"
 import { ChevronRightIcon, HistoryIcon } from "lucide-react"
-import { HelpTip } from "@/components/common/help-tip"
-import { RuntimeNotices } from "@/components/common/runtime-notices"
+import { InfoIconTip } from "@/components/common/signal-tag"
 import { EventsTable } from "@/components/history/events-table"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/card"
 import {
   Empty,
-  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
@@ -21,7 +20,11 @@ import {
 import { useI18n } from "@/i18n"
 import { asNum } from "@/lib/api"
 import { accountCounts } from "@/lib/runtime"
-import type { PaceState } from "@/lib/types"
+import type {
+  AccountsFilterPreset,
+  PaceState,
+  SettingsJumpOptions,
+} from "@/lib/types"
 import { DistributionCard } from "./distribution-card"
 import { HeroCard } from "./hero-card"
 import { StatsCard } from "./stats-card"
@@ -29,14 +32,18 @@ import { TrendCard } from "./trend-card"
 
 interface OverviewPageProps {
   state: PaceState
-  onGoSettings: () => void
+  onJumpSettings: (opts?: SettingsJumpOptions) => void
+  onJumpAccounts: (preset: AccountsFilterPreset) => void
   onGoHistory: () => void
+  onOpenAccount: (key: string) => void
 }
 
 export function OverviewPage({
   state,
-  onGoSettings,
+  onJumpSettings,
+  onJumpAccounts,
   onGoHistory,
+  onOpenAccount,
 }: OverviewPageProps) {
   const { t } = useI18n()
   const counts = useMemo(() => accountCounts(state), [state])
@@ -49,21 +56,29 @@ export function OverviewPage({
   )
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <RuntimeNotices state={state} />
-      <HeroCard state={state} onGoSettings={onGoSettings} />
-      <StatsCard counts={counts} />
+    <div className="flex min-w-0 flex-col gap-4">
+      <HeroCard state={state} onJumpSettings={onJumpSettings} />
+      <StatsCard counts={counts} onJumpAccounts={onJumpAccounts} />
 
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
         <TrendCard trend={state.trend} />
-        <DistributionCard distribution={state.distribution} />
+        <DistributionCard
+          distribution={state.distribution}
+          accounts={state.accounts}
+          onOpenAccount={onOpenAccount}
+        />
       </div>
 
       <Card className="gap-0 pb-0">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-base font-bold">
+          <CardTitle className="flex items-center gap-2 text-[15px] font-bold">
             <span>{t("recentTitle")}</span>
-            <HelpTip text={t("recentDesc")} />
+            <InfoIconTip text={t("recentDesc")} />
+            {state.events.length > 0 && (
+              <Badge variant="secondary" className="tabular-nums">
+                {state.events.length}
+              </Badge>
+            )}
           </CardTitle>
           {recentEvents.length > 0 && (
             <CardAction>
@@ -82,15 +97,18 @@ export function OverviewPage({
         </CardHeader>
         <CardContent className="p-0">
           {recentEvents.length > 0 ? (
-            <EventsTable events={recentEvents} accounts={state.accounts} />
+            <EventsTable
+              events={recentEvents}
+              accounts={state.accounts}
+              onOpenAccount={onOpenAccount}
+            />
           ) : (
-            <Empty className="py-10">
+            <Empty className="py-8">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <HistoryIcon />
                 </EmptyMedia>
                 <EmptyTitle>{t("recentEmpty")}</EmptyTitle>
-                <EmptyDescription>{t("recentEmptyHint")}</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}

@@ -1,14 +1,17 @@
 import {
+  AlertTriangleIcon,
   ArrowDownIcon,
   ArrowUpDownIcon,
   ArrowUpIcon,
   ChevronRightIcon,
   RefreshCwIcon,
+  RepeatIcon,
+  ShieldAlertIcon,
+  SparklesIcon,
 } from "lucide-react"
 import { cn } from "cn"
-import { HelpTip } from "@/components/common/help-tip"
 import { QuotaMeter } from "@/components/common/quota-meter"
-import { StatusBadge } from "@/components/common/status-badge"
+import { InfoIconTip, SignalTag } from "@/components/common/signal-tag"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -25,12 +28,17 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useI18n, type TranslationKey } from "@/i18n"
 import {
+  confidenceText,
   fmtAgo,
   fmtFull,
   fmtScore,
+  nowSec,
   planText,
   reasonText,
+  sourceText,
   statusText,
+  statusTone,
+  windowResetAt,
 } from "@/lib/format"
 import type { AccountRow, AccountSortKey, PaceConfig, SortDir } from "@/lib/types"
 
@@ -59,10 +67,85 @@ const COLUMNS: ReadonlyArray<{
   { key: "rank", label: "colRank", tip: "tipRank" },
   { key: "shortRemaining", label: "windowShortLabel", tip: "tipShort" },
   { key: "longRemaining", label: "windowLongLabel", tip: "tipLong" },
-  { key: "status", label: "colStatus", tip: "tipStatus" },
+  { key: "status", label: "colStatus" },
   { key: "priority", label: "colPriority", tip: "tipPriority" },
   { key: "updated", label: "factUpdated" },
 ]
+
+function ConfidenceBars({ confidence }: { confidence: string | number | null }) {
+  const s = typeof confidence === "string" ? confidence.toLowerCase() : ""
+  const level =
+    s === "high" ? 3 : s === "medium" || s === "med" ? 2 : s === "low" ? 1 : 0
+  const activeColor =
+    level === 3 ? "bg-success" : level === 2 ? "bg-info" : level === 1 ? "bg-warning" : "bg-muted-foreground/30"
+
+  return (
+    <span className="inline-flex items-end gap-0.5" aria-hidden="true">
+      {[1, 2, 3].map((bar) => (
+        <span
+          key={bar}
+          className={cn(
+            "w-0.5 rounded-full",
+            bar === 1 ? "h-1.5" : bar === 2 ? "h-2.5" : "h-3.5",
+            bar <= level ? activeColor : "bg-border"
+          )}
+        />
+      ))}
+    </span>
+  )
+}
+
+function ReasonChip({ account }: { account: AccountRow }) {
+  const { t } = useI18n()
+  const raw = account.reason.toLowerCase()
+
+  if (raw === "short_protection" || raw === "short_protected") {
+    return (
+      <Badge variant="warning" className="h-5 gap-1 px-1.5 text-[10.5px]">
+        <ShieldAlertIcon className="size-3" />
+        {t("tagShortProtect")}
+      </Badge>
+    )
+  }
+  if (raw === "tie_rotation" || raw === "tie") {
+    return (
+      <Badge variant="info" className="h-5 gap-1 px-1.5 text-[10.5px]">
+        <RepeatIcon className="size-3" />
+        {t("tagTieRotate")}
+      </Badge>
+    )
+  }
+  if (raw === "lower_priority") {
+    return (
+      <Badge variant="secondary" className="h-5 gap-1 px-1.5 text-[10.5px]">
+        <ArrowDownIcon className="size-3" />
+        {t("tagLowerTier")}
+      </Badge>
+    )
+  }
+  if (raw === "highest_pace" && account.rank === 1) {
+    return (
+      <Badge variant="success" className="h-5 gap-1 px-1.5 text-[10.5px]">
+        <SparklesIcon className="size-3" />
+        {t("tagTopPick")}
+      </Badge>
+    )
+  }
+  return null
+}
+
+function formulaHint(account: AccountRow, minHours: number, t: ReturnType<typeof useI18n>["t"]): string {
+  const rem = account.long?.remaining
+  const ts = windowResetAt(account.long)
+  if (rem == null || ts == null) return t("drawerScoreUnavailable")
+  const hours = (ts - nowSec()) / 3600
+  if (hours <= 0) return t("resetDue")
+  const clamped = Math.max(hours, minHours)
+  return `${t("drawerBaseFormula", {
+    remaining: fmtScore(rem),
+    hours: fmtScore(clamped),
+  })} = ${fmtScore(account.score ?? rem / clamped)}`
+}
 
 export function AccountsTable({
   accounts,
@@ -90,11 +173,11 @@ export function AccountsTable({
   const shortLow = config.protect ? config.threshold : 10
 
   return (
-    <Table className="min-w-[960px] text-xs">
+    <Table className="min-w-[920px] text-xs">
       <TableCaption className="sr-only">{t("navAccounts")}</TableCaption>
       <TableHeader>
         <TableRow className="bg-surface-subtle hover:bg-surface-subtle">
-          <TableHead className="w-10 bg-surface-subtle pl-3.5 pr-1 md:sticky md:left-0">
+          <TableHead className="w-10 bg-surface-subtle pr-1 pl-3.5 md:sticky md:left-0">
             <Checkbox
               checked={allSelected}
               indeterminate={someSelected}
@@ -128,7 +211,7 @@ export function AccountsTable({
                     "w-52 min-w-44 border-r md:sticky md:left-10"
                 )}
               >
-                <div className="inline-flex items-center gap-1.5">
+                <div className="inline-flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => onSort(col.key)}
@@ -143,7 +226,7 @@ export function AccountsTable({
                       aria-hidden="true"
                     />
                   </button>
-                  {tipText && <HelpTip text={tipText} />}
+                  {tipText && <InfoIconTip text={tipText} />}
                 </div>
               </TableHead>
             )
@@ -159,7 +242,7 @@ export function AccountsTable({
         {accounts.map((a) => {
           const selected = selectedKeys.has(a.key)
           const reason = reasonText(a.reason, false, t)
-          const showReason = Boolean(reason && reason !== statusText(a.status, t))
+          const tone = statusTone(a.status)
           const ranked = a.rank != null && a.rank > 0
           const isTopPriority = a.priority != null && a.priority === topPriority
           const stickyBg = selected ? "bg-accent/60" : "bg-card"
@@ -172,7 +255,7 @@ export function AccountsTable({
             >
               <TableCell
                 className={cn(
-                  "w-10 pl-3.5 pr-1 md:sticky md:left-0",
+                  "w-10 pr-1 pl-3.5 md:sticky md:left-0",
                   stickyBg
                 )}
               >
@@ -191,36 +274,52 @@ export function AccountsTable({
                   stickyBg
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenAccount(a.key)}
-                  title={t("detailsFor", { name: a.name })}
-                  className="group/link inline-flex max-w-full items-center gap-1 text-left text-[12.5px] font-semibold text-foreground hover:text-info focus-visible:underline focus-visible:outline-none"
-                >
-                  <span className="truncate">{a.name}</span>
-                  <ChevronRightIcon
-                    className="size-3.5 shrink-0 text-muted-foreground/70 group-hover/link:text-info"
-                    aria-hidden="true"
-                  />
-                </button>
-                <span className="block text-[11px] text-muted-foreground">
-                  {planText(a.plan)}
-                </span>
+                <div className="flex flex-col items-start gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenAccount(a.key)}
+                    title={t("detailsFor", { name: a.name })}
+                    className="group/link inline-flex max-w-full items-center gap-1 text-left text-[12.5px] font-semibold text-foreground hover:text-info focus-visible:underline focus-visible:outline-none"
+                  >
+                    <span className="truncate">{a.name}</span>
+                    <ChevronRightIcon
+                      className="size-3.5 shrink-0 text-muted-foreground/70 group-hover/link:text-info"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {a.plan && (
+                    <Badge
+                      variant="outline"
+                      className="h-4.5 rounded-md px-1.5 text-[10px] font-medium text-muted-foreground"
+                    >
+                      {planText(a.plan)}
+                    </Badge>
+                  )}
+                </div>
               </TableCell>
 
               <TableCell className="px-3 py-2.5">
                 {ranked ? (
-                  <div className="inline-flex items-center gap-2 tabular-nums">
-                    <Badge
-                      variant={a.rank === 1 ? "success" : "secondary"}
-                      className="rounded-md px-1.5 font-mono text-[11px]"
-                    >
-                      #{a.rank}
-                    </Badge>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {fmtScore(a.score)}
-                    </span>
-                  </div>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <div className="inline-flex cursor-default items-center gap-1.5 tabular-nums">
+                          <Badge
+                            variant={a.rank === 1 ? "success" : "secondary"}
+                            className="rounded-md px-1.5 font-mono text-[11px]"
+                          >
+                            #{a.rank}
+                          </Badge>
+                          <span className="font-mono text-xs text-muted-foreground">
+                            {fmtScore(a.score)}
+                          </span>
+                        </div>
+                      }
+                    />
+                    <TooltipContent className="font-mono text-[11px]">
+                      {formulaHint(a, config.minimumHours, t)}
+                    </TooltipContent>
+                  </Tooltip>
                 ) : (
                   <span className="text-muted-foreground/70">—</span>
                 )}
@@ -234,28 +333,27 @@ export function AccountsTable({
                 <QuotaMeter win={a.long} lowThreshold={10} />
               </TableCell>
 
-              <TableCell className="max-w-56 px-3 py-2.5 whitespace-normal">
-                <div className="flex flex-col items-start gap-1">
-                  <StatusBadge status={a.status} />
-                  {showReason &&
-                    (a.failure ? (
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <span className="cursor-help text-[11px] text-muted-foreground underline decoration-border decoration-dotted underline-offset-4">
-                              {reason}
-                            </span>
-                          }
-                        />
-                        <TooltipContent className="max-w-72 leading-relaxed">
+              <TableCell className="px-3 py-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <SignalTag
+                    label={statusText(a.status, t)}
+                    tone={tone}
+                    dot={!a.failure}
+                    icon={a.failure ? AlertTriangleIcon : undefined}
+                    hoverTitle={statusText(a.status, t)}
+                    hoverDescription={reason || t("noneRecorded")}
+                    hoverMeta={
+                      a.failure ? (
+                        <div className="rounded-md bg-destructive/10 px-2 py-1 font-mono text-[11px] text-destructive">
                           {t("factFailure")}: {a.failure}
-                        </TooltipContent>
-                      </Tooltip>
-                    ) : (
-                      <span className="text-[11px] text-muted-foreground">
-                        {reason}
-                      </span>
-                    ))}
+                        </div>
+                      ) : undefined
+                    }
+                    actionHint={t("clickToDetails")}
+                    onClick={() => onOpenAccount(a.key)}
+                    className="h-5.5 px-2 text-[11px]"
+                  />
+                  <ReasonChip account={a} />
                 </div>
               </TableCell>
 
@@ -269,9 +367,27 @@ export function AccountsTable({
               </TableCell>
 
               <TableCell className="px-3 py-2.5 whitespace-nowrap text-muted-foreground">
-                <span title={fmtFull(a.updated, lang)}>
-                  {fmtAgo(a.updated, t, lang)}
-                </span>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <span className="inline-flex cursor-default items-center gap-1.5">
+                        <ConfidenceBars confidence={a.confidence} />
+                        <span>{fmtAgo(a.updated, t, lang)}</span>
+                      </span>
+                    }
+                  />
+                  <TooltipContent className="flex flex-col gap-0.5 text-[11px]">
+                    {a.updated != null && (
+                      <span className="tabular-nums">{fmtFull(a.updated, lang)}</span>
+                    )}
+                    <span>{t("sourceLabel", { source: sourceText(a.source, t) })}</span>
+                    <span>
+                      {t("confidenceLabel", {
+                        level: confidenceText(a.confidence, t),
+                      })}
+                    </span>
+                  </TooltipContent>
+                </Tooltip>
               </TableCell>
 
               {refreshEnabled && (

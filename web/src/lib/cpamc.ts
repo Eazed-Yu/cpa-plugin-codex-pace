@@ -151,6 +151,5 @@ export function resolveLanguage(hostRoot: HTMLElement | null): Language {
   const own = readOwnLanguage()
   if (own) return own
   if (cp) return cp
-  const nav = navigator.languages?.[0] || navigator.language || "zh-CN"
-  return nav.toLowerCase().startsWith("zh") ? "zh" : "en"
+  return "zh"
 }
