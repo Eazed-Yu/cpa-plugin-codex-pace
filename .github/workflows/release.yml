@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verify and build release assets
+    runs-on: ubuntu-24.04
+    container: golang:1.26.10-bookworm
+    timeout-minutes: 45
+    env:
+      CGO_ENABLED: "1"
+      GOTOOLCHAIN: local
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+
+      - name: Install compilers and integration tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl git make python3 openssl \
+            gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          rm -rf /var/lib/apt/lists/*
+
+      - name: Require tag to match Makefile VERSION
+        run: |
+          version=$(make -s print-version)
+          test "v${version}" = "${GITHUB_REF_NAME}" || {
+            echo "tag ${GITHUB_REF_NAME} does not match Makefile VERSION=${version}" >&2
+            exit 1
+          }
+
+      - name: Run race tests
+        run: make test-race
+
+      - name: Verify against official CPA v8.1.40
+        run: make integration
+
+      - name: Build zips and checksums
+        run: make release-artifacts
+
+      - name: Upload verified distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-pace-release-dist
+          if-no-files-found: error
+          retention-days: 3
+          path: |
+            dist/cpa-codex-pace_*_linux_*.zip
+            dist/checksums.txt
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out packaging scripts
+        uses: actions/checkout@v4
+
+      - name: Download verified distribution
+        uses: actions/download-artifact@v4
+        with:
+          name: codex-pace-release-dist
+          path: dist
+
+      - name: Re-check checksums and archive layout
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test "v$(make -s print-version)" = "${GITHUB_REF_NAME}"
+          ./scripts/verify-release.sh dist "${version}"
+
+      - name: Create release or update existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          assets=(dist/cpa-codex-pace_*_linux_*.zip dist/checksums.txt)
+          test "${#assets[@]}" -eq 3
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Codex Pace ${tag}" \
+              --generate-notes \
+              --verify-tag
+          fi

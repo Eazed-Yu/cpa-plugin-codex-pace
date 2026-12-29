@@ -1,0 +1,11 @@
+# Build-context exclusions, relative to the repository root (BuildKit reads the
+# adjacent Dockerfile.musl.dockerignore file).
+.cache
+.git
+.github
+dist
+*.zip
+*.so
+*.bin
+web/node_modules
+third_party/licenses

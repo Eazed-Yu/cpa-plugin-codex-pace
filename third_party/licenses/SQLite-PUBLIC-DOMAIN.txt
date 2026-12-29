@@ -1,0 +1,14 @@
+SQLite is in the Public Domain.
+
+The SQLite source code, including the amalgamation embedded by
+github.com/mattn/go-sqlite3, was dedicated to the public domain by its
+authors. The official project statement is available at:
+
+https://www.sqlite.org/copyright.html
+
+SQLite is not open source in the sense of the OSI license definitions;
+it is public domain. The MIT license in go-sqlite3-LICENSE.txt covers the
+Go binding and the authors' original wrapper code. Users may copy, modify,
+distribute and use SQLite for any purpose, commercial or non-commercial.
+No attribution is required, although the authors ask that credit be given
+where appropriate.

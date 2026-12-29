@@ -1,0 +1,24 @@
+# Merge into an existing deployment. Prepare config.yaml, auths/, plugins/ and
+# secrets/management-key first. Publish only to loopback by default.
+services:
+  cpa:
+    image: eceasy/cli-proxy-api:v8.1.40
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8317:8317'
+    environment:
+      PACE_DATA_DIR: /var/lib/codex-pace
+      PACE_MANAGEMENT_URL: http://127.0.0.1:8317
+      PACE_MANAGEMENT_KEY_FILE: /run/secrets/management-key
+    secrets:
+      - management-key
+    volumes:
+      - ./config.yaml:/CLIProxyAPI/config.yaml
+      - ./auths:/root/.cli-proxy-api
+      - ./plugins:/CLIProxyAPI/plugins
+      - pace-data:/var/lib/codex-pace
+secrets:
+  management-key:
+    file: ./secrets/management-key
+volumes:
+  pace-data:

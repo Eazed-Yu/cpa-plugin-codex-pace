@@ -1,0 +1,23 @@
+# Local build and verification output.
+/dist/
+/data/
+/auths/
+/secrets/
+/plugins/
+/config.yaml
+/node_modules/
+.env
+*.db
+*.db-*
+__pycache__/
+/.cache/
+/third_party/licenses/generated/
+
+# Go, editor and operating-system files.
+*.test
+*.out
+*.h
+coverage.*
+.DS_Store
+.idea/
+.vscode/

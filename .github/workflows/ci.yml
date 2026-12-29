@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Linux build, tests and real-host integration
+    runs-on: ubuntu-24.04
+    container: golang:1.26.10-bookworm
+    timeout-minutes: 45
+    env:
+      CGO_ENABLED: "1"
+      GOTOOLCHAIN: local
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install compilers and integration tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl git make python3 openssl \
+            gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+          rm -rf /var/lib/apt/lists/*
+
+      - name: Unit tests with race detector
+        run: make test-race
+
+      - name: Static analysis
+        run: make vet
+
+      - name: Build both Linux architectures
+        run: make build-all
+
+      - name: Exercise the official CPA host
+        run: make integration
+
+      - name: Package and validate Store release layout
+        run: make release-artifacts
+
+      - name: Scheduler benchmark (test log)
+        run: make bench
+
+      - name: Upload Linux plugins and zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-pace-linux-plugins
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/linux_amd64/cpa-codex-pace.so
+            dist/linux_arm64/cpa-codex-pace.so
+            dist/cpa-codex-pace_*_linux_*.zip
+            dist/checksums.txt
