@@ -128,7 +128,13 @@ export function StatusStrip({
           hoverTitle={t("droppedText", { n: state.dropped })}
           hoverDescription={t("droppedTip")}
           actionHint={t("clickToRecords")}
-          onClick={() => onJumpSettings({ openAdvanced: true, section: "advanced" })}
+          onClick={() =>
+            onJumpSettings({
+              openAdvanced: true,
+              section: "advanced",
+              field: "cfg-retentionDays",
+            })
+          }
         />
       )}
     </div>

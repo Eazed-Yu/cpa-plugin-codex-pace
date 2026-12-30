@@ -3,6 +3,11 @@ import { asText } from "./normalize"
 import type { AffinityState, StatusTone, WorkingMode } from "./types"
 
 const STATUS_KEYS: Record<string, TranslationKey> = {
+  all: "statusAll",
+  available: "statusAvailable",
+  exhausted: "statExhausted",
+  outdated: "statStale",
+  reset_soon: "statReset",
   fresh: "statusFresh",
   aging: "statusAging",
   stale: "statusStale",

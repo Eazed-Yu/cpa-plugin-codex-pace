@@ -176,6 +176,7 @@ export interface AccountsFilterPreset {
 
 export interface SettingsJumpOptions {
   openAdvanced?: boolean
+  field?: `cfg-${NumericConfigKey}`
   section?: "mode" | "quota" | "advanced" | "scenario"
 }
 

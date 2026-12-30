@@ -1,7 +1,6 @@
 import type { ComponentType, ReactNode } from "react"
 import {
   AlertCircleIcon,
-  ArrowUpRightIcon,
   BanIcon,
   CheckCircle2Icon,
   TimerIcon,
@@ -9,11 +8,7 @@ import {
 import { cn } from "cn"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card"
+import { ActionHoverCard } from "@/components/common/action-hover-card"
 import { useI18n } from "@/i18n"
 import { fmtDurationShort, fmtFull, nowSec } from "@/lib/format"
 import type { AccountCounts, AccountsFilterPreset } from "@/lib/types"
@@ -60,59 +55,52 @@ function MetricTile({
             : "border-border bg-surface-subtle text-muted-foreground"
 
   return (
-    <HoverCard>
-      <HoverCardTrigger
-        render={
-          <button
-            type="button"
-            onClick={onClick}
-            className="group/tile flex min-w-0 flex-col gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-none"
-          />
-        }
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-xs font-medium text-muted-foreground">
-            {label}
-          </span>
-          <span
-            className={cn(
-              "grid size-6 shrink-0 place-items-center rounded-md border",
-              iconCls
-            )}
-            aria-hidden="true"
-          >
-            <Icon className="size-3.5" />
-          </span>
-        </div>
-
-        <div
-          className={cn(
-            "text-[26px] leading-none font-bold tabular-nums",
-            valueTone === "destructive" && "text-destructive",
-            valueTone === "warning" && "text-warning"
-          )}
+    <ActionHoverCard
+      actionLabel={actionHint}
+      onAction={onClick}
+      trigger={
+        <button
+          type="button"
+          className="group/tile flex min-w-0 flex-col gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:outline-none"
         >
-          {value}
-        </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-xs font-medium text-muted-foreground">
+              {label}
+            </span>
+            <span
+              className={cn(
+                "grid size-6 shrink-0 place-items-center rounded-md border",
+                iconCls
+              )}
+              aria-hidden="true"
+            >
+              <Icon className="size-3.5" />
+            </span>
+          </div>
 
-        <div className="mt-auto flex min-h-5 flex-wrap items-center gap-1.5">
-          {footer}
-        </div>
-      </HoverCardTrigger>
+          <div
+            className={cn(
+              "text-[26px] leading-none font-bold tabular-nums",
+              valueTone === "destructive" && "text-destructive",
+              valueTone === "warning" && "text-warning"
+            )}
+          >
+            {value}
+          </div>
 
-      <HoverCardContent align="start" className="flex flex-col gap-2">
-        <div className="flex flex-col gap-1">
-          <div className="font-semibold text-foreground">{hoverTitle}</div>
-          <p className="leading-relaxed text-muted-foreground">
-            {hoverDescription}
-          </p>
-        </div>
-        <div className="flex items-center justify-between border-t pt-1.5 text-[11px] font-medium text-info">
-          <span>{actionHint}</span>
-          <ArrowUpRightIcon className="size-3 shrink-0" aria-hidden="true" />
-        </div>
-      </HoverCardContent>
-    </HoverCard>
+          <div className="mt-auto flex min-h-5 flex-wrap items-center gap-1.5">
+            {footer}
+          </div>
+        </button>
+      }
+    >
+      <div className="flex flex-col gap-1">
+        <div className="font-semibold text-foreground">{hoverTitle}</div>
+        <p className="leading-relaxed text-muted-foreground">
+          {hoverDescription}
+        </p>
+      </div>
+    </ActionHoverCard>
   )
 }
 
@@ -208,16 +196,7 @@ export function StatsCard({ counts, onJumpAccounts }: StatsCardProps) {
             long: counts.longExhausted,
           })}
           actionHint={t("clickToFilter")}
-          onClick={() =>
-            onJumpAccounts({
-              status:
-                counts.longExhausted > 0
-                  ? "exhausted_long"
-                  : counts.shortExhausted > 0
-                    ? "exhausted_short"
-                    : "all",
-            })
-          }
+          onClick={() => onJumpAccounts({ status: "exhausted" })}
         />
 
         <MetricTile
@@ -258,18 +237,7 @@ export function StatsCard({ counts, onJumpAccounts }: StatsCardProps) {
             failed: counts.refreshFailed,
           })}
           actionHint={t("clickToFilter")}
-          onClick={() =>
-            onJumpAccounts({
-              status:
-                counts.refreshFailed > 0
-                  ? "refresh_failed"
-                  : counts.stale > 0
-                    ? "stale"
-                    : counts.unknown > 0
-                      ? "unknown"
-                      : "all",
-            })
-          }
+          onClick={() => onJumpAccounts({ status: "outdated" })}
         />
 
         <MetricTile
@@ -297,13 +265,7 @@ export function StatsCard({ counts, onJumpAccounts }: StatsCardProps) {
           }
           hoverDescription={t("tipReset")}
           actionHint={t("clickToFilter")}
-          onClick={() =>
-            onJumpAccounts({
-              status: "all",
-              sortKey: "longRemaining",
-              sortDir: "asc",
-            })
-          }
+          onClick={() => onJumpAccounts({ status: "reset_soon" })}
         />
       </div>
     </Card>

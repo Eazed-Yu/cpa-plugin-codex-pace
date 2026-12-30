@@ -62,10 +62,9 @@ function PaceConsole() {
   })
 
   const navigate = useCallback((next: PageId) => {
-    setPage((prev) => {
-      if (prev !== next) window.scrollTo(0, 0)
-      return next
-    })
+    if (next === "history") setHistoryPage(1)
+    setPage(next)
+    window.scrollTo(0, 0)
   }, [])
 
   const jumpToAccounts = useCallback(
@@ -87,11 +86,11 @@ function PaceConsole() {
       if (opts?.openAdvanced) setSettingsAdvancedOpen(true)
       navigate("settings")
       if (opts?.section) {
-        const targetId = `settings-${opts.section}`
+        const targetId = opts.field ?? `settings-${opts.section}`
         window.requestAnimationFrame(() => {
           document.getElementById(targetId)?.scrollIntoView({
             behavior: "smooth",
-            block: "start",
+            block: opts.field ? "center" : "start",
           })
         })
       }

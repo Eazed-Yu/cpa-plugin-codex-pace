@@ -2,11 +2,7 @@ import type { ComponentType, ReactNode } from "react"
 import { ArrowUpRightIcon, InfoIcon } from "lucide-react"
 import { cn } from "cn"
 import { Badge } from "@/components/ui/badge"
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card"
+import { ActionHoverCard } from "@/components/common/action-hover-card"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { StatusTone } from "@/lib/types"
 
@@ -94,71 +90,61 @@ export function SignalTag({
   )
 
   return (
-    <HoverCard>
-      <HoverCardTrigger
-        render={
-          interactive ? (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                onClick?.()
-              }}
-              className="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    <ActionHoverCard
+      actionLabel={actionHint}
+      onAction={onClick}
+      align={align}
+      trigger={
+        interactive ? (
+          <button
+            type="button"
+            className="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Badge
+              variant={variant}
+              className={cn(
+                "h-6 cursor-pointer gap-1.5 px-2.5 text-[11.5px] font-medium transition-opacity hover:opacity-85",
+                className
+              )}
             >
-              <Badge
-                variant={variant}
-                className={cn(
-                  "h-6 cursor-pointer gap-1.5 px-2.5 text-[11.5px] font-medium transition-opacity hover:opacity-85",
-                  className
-                )}
-              >
-                {badgeInner}
-              </Badge>
-            </button>
-          ) : (
-            <span
-              tabIndex={0}
-              className="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              {badgeInner}
+            </Badge>
+          </button>
+        ) : (
+          <span
+            tabIndex={0}
+            className="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Badge
+              variant={variant}
+              className={cn(
+                "h-6 cursor-default gap-1.5 px-2.5 text-[11.5px] font-medium",
+                className
+              )}
             >
-              <Badge
-                variant={variant}
-                className={cn(
-                  "h-6 cursor-default gap-1.5 px-2.5 text-[11.5px] font-medium",
-                  className
-                )}
-              >
-                {badgeInner}
-              </Badge>
-            </span>
-          )
-        }
-      />
-      <HoverCardContent align={align} className="flex flex-col gap-2">
-        <div className="flex items-start gap-2">
-          {Icon && (
-            <span className={cn("mt-0.5 shrink-0", toneTextClass(tone))}>
-              <Icon className="size-3.5" />
-            </span>
-          )}
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <div className="font-semibold text-foreground">{hoverTitle}</div>
-            {hoverDescription && (
-              <p className="leading-relaxed text-muted-foreground">
-                {hoverDescription}
-              </p>
-            )}
-          </div>
-        </div>
-        {hoverMeta}
-        {actionHint && (
-          <div className="flex items-center justify-between border-t pt-1.5 text-[11px] font-medium text-info">
-            <span>{actionHint}</span>
-            <ArrowUpRightIcon className="size-3 shrink-0" aria-hidden="true" />
-          </div>
+              {badgeInner}
+            </Badge>
+          </span>
+        )
+      }
+    >
+      <div className="flex items-start gap-2">
+        {Icon && (
+          <span className={cn("mt-0.5 shrink-0", toneTextClass(tone))}>
+            <Icon className="size-3.5" />
+          </span>
         )}
-      </HoverCardContent>
-    </HoverCard>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="font-semibold text-foreground">{hoverTitle}</div>
+          {hoverDescription && (
+            <p className="leading-relaxed text-muted-foreground">
+              {hoverDescription}
+            </p>
+          )}
+        </div>
+      </div>
+      {hoverMeta}
+    </ActionHoverCard>
   )
 }
 

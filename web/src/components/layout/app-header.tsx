@@ -4,7 +4,7 @@ import { StatusStrip } from "@/components/common/status-strip"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { ActionHoverCard } from "@/components/common/action-hover-card"
 import { useI18n } from "@/i18n"
 import { fmtFull } from "@/lib/format"
 import type {
@@ -70,34 +70,32 @@ export function AppHeader({
           </h1>
 
           {hasSyncState && (
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    onClick={onRetrySync}
+            <ActionHoverCard
+              actionLabel={t("clickToRetry")}
+              onAction={onRetrySync}
+              trigger={
+                <button
+                  type="button"
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    syncFailed
+                      ? "border-warning/30 bg-warning/10 text-warning"
+                      : "border-border bg-card text-muted-foreground"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                      syncFailed
-                        ? "border-warning/30 bg-warning/10 text-warning"
-                        : "border-border bg-card text-muted-foreground"
+                      "size-1.5 rounded-full",
+                      syncFailed ? "bg-warning" : "bg-success"
                     )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-1.5 rounded-full",
-                        syncFailed ? "bg-warning" : "bg-success"
-                      )}
-                    />
-                    <span>{syncFailed ? t("syncStale") : t("syncOk")}</span>
-                  </button>
-                }
-              />
-              <TooltipContent>
-                {syncTime ? `${syncTime} · ${t("clickToRetry")}` : t("clickToRetry")}
-              </TooltipContent>
-            </Tooltip>
+                  />
+                  <span>{syncFailed ? t("syncStale") : t("syncOk")}</span>
+                </button>
+              }
+            >
+              {syncTime && <span>{syncTime}</span>}
+            </ActionHoverCard>
           )}
         </div>
 

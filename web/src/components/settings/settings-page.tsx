@@ -59,7 +59,12 @@ export function SettingsPage({
         draft={draft}
         thresholdError={errors.threshold}
         onUpdateDraft={onUpdateDraft}
-        onOpenAdvanced={() => onAdvancedOpenChange(true)}
+        onOpenAdvanced={() => {
+          onAdvancedOpenChange(true)
+          requestAnimationFrame(() => {
+            document.getElementById("cfg-refreshMinutes")?.focus()
+          })
+        }}
       />
 
       <AdvancedSection

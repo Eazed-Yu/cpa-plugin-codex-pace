@@ -100,6 +100,9 @@ export const SCENARIOS: readonly ScenarioDef[] = [
 export const ACCOUNT_STATUS_FILTERS = [
   "all",
   "available",
+  "exhausted",
+  "outdated",
+  "reset_soon",
   "fresh",
   "aging",
   "stale",

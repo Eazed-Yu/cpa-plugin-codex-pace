@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/empty"
 import { useI18n } from "@/i18n"
 import { ACCOUNT_STATUS_FILTERS } from "@/lib/constants"
-import { dateLocale, reasonText, sourceText, statusText } from "@/lib/format"
-import { isAvailableAccount } from "@/lib/runtime"
+import { dateLocale, nowSec, reasonText, sourceText, statusText } from "@/lib/format"
+import { isAvailableAccount, upcomingReset } from "@/lib/runtime"
 import type {
   AccountRow,
   AccountSortKey,
@@ -97,15 +97,7 @@ export function AccountsPage({
 
   const statusItems = useMemo(
     () =>
-      ACCOUNT_STATUS_FILTERS.map((s) => ({
-        value: s,
-        label:
-          s === "all"
-            ? t("statusAll")
-            : s === "available"
-              ? t("statusAvailable")
-              : statusText(s, t),
-      })),
+      ACCOUNT_STATUS_FILTERS.map((s) => ({ value: s, label: statusText(s, t) })),
     [t]
   )
 
@@ -122,9 +114,16 @@ export function AccountsPage({
 
   const filteredAndSorted = useMemo(() => {
     const q = query.trim().toLowerCase()
+    const now = nowSec()
     const list = state.accounts.filter((a) => {
       if (statusFilter === "available") {
         if (!isAvailableAccount(a)) return false
+      } else if (statusFilter === "exhausted") {
+        if (a.status !== "exhausted_short" && a.status !== "exhausted_long") return false
+      } else if (statusFilter === "outdated") {
+        if (!["stale", "unknown", "refresh_failed"].includes(a.status)) return false
+      } else if (statusFilter === "reset_soon") {
+        if (upcomingReset(a, now) == null) return false
       } else if (statusFilter !== "all" && a.status !== statusFilter) {
         return false
       }

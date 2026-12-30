@@ -118,6 +118,16 @@ export function runtimeSummary(st: PaceState, t: TranslateFn): RuntimeSummary {
   }
 }
 
+export function upcomingReset(a: AccountRow, now: number): number | null {
+  let nearest: number | null = null
+  for (const window of [a.short, a.long]) {
+    const ts = windowResetAt(window)
+    if (ts == null || ts <= now || ts > now + 3600) continue
+    if (nearest == null || ts < nearest) nearest = ts
+  }
+  return nearest
+}
+
 export function accountCounts(st: PaceState): AccountCounts {
   const counts: AccountCounts = {
     total: st.accounts.length,
@@ -138,20 +148,13 @@ export function accountCounts(st: PaceState): AccountCounts {
     if (a.status === "stale") counts.stale++
     if (a.status === "unknown") counts.unknown++
     if (a.status === "refresh_failed") counts.refreshFailed++
-    let resetsSoon = false
-    for (const w of [a.short, a.long]) {
-      const ts = windowResetAt(w)
-      if (ts != null) {
-        const diff = ts - now
-        if (diff > 0 && diff <= 3600) {
-          resetsSoon = true
-          if (counts.nearestReset == null || ts < counts.nearestReset) {
-            counts.nearestReset = ts
-          }
-        }
+    const reset = upcomingReset(a, now)
+    if (reset != null) {
+      counts.resetsSoon++
+      if (counts.nearestReset == null || reset < counts.nearestReset) {
+        counts.nearestReset = reset
       }
     }
-    if (resetsSoon) counts.resetsSoon++
   }
   return counts
 }

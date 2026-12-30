@@ -70,10 +70,9 @@ export function QuotaSection({
               value={[frequency]}
               onValueChange={(values) => {
                 const next = values[0] as FrequencyPreset | undefined
-                if (!next) return
-                if (next === "custom") {
+                if (next === "custom" || (!next && frequency === "custom")) {
                   onOpenAdvanced()
-                } else {
+                } else if (next) {
                   onUpdateDraft(FREQUENCIES[next])
                 }
               }}
