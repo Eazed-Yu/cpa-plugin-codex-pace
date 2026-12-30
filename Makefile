@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 .SHELLFLAGS := -eu -o pipefail -c
 
 PLUGIN_ID := cpa-codex-pace
-VERSION ?= 0.1.3
+VERSION ?= 0.1.4
 GO ?= go
 PYTHON ?= python3
 CPA_DIR ?= $(CURDIR)/.cache/CLIProxyAPI

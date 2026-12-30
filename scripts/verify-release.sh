@@ -4,7 +4,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 DIST_DIR=${1:-"${DIST_DIR:-$ROOT/dist}"}
-VERSION=${2:-"${VERSION:-0.1.3}"}
+VERSION=${2:-"${VERSION:-0.1.4}"}
 VERSION=${VERSION#v}
 PYTHON=${PYTHON:-python3}
 
